@@ -1,0 +1,4 @@
+/* Badge bump. Needs the variables from tokens.css. */
+.mi-badge{position:absolute;top:-4px;right:-6px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--accent);color:#fff;font-size:12px;line-height:20px;text-align:center}
+.mi-badge.is-bump{animation:mi-bump var(--dur-slow) var(--ease-spring)}
+@keyframes mi-bump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}

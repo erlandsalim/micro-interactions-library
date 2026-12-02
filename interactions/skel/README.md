@@ -1,0 +1,48 @@
+# Skeleton loader
+
+[Live demo](https://erlandsalim.github.io/micro-interactions-library/interactions/skel/) · [All interactions](../../README.md)
+
+
+- **Category:** Loading and progress
+- **Use for:** Lists, cards and dashboards loading for more than ~300ms.
+- **Avoid:** Loads under 300ms (it only flashes) and actions on a single button.
+- **Trigger:** System, data requested.
+- **Feedback:** Gentle pulse says 'content is coming, and it will look like this'.
+- **Timing:** `Pulse 1.35s loop, content fade --dur-base`
+- **Reduced motion:** Essential. aria-busy=true on the container while loading.
+
+**Rules**
+
+1. Wait 300ms before showing the skeleton.
+2. Skeleton matches the real layout: same rows, same sizes.
+3. Real content fades in over the skeleton, it does not jump.
+
+**Edge cases**
+
+- Load fails: replace skeleton with an error and retry, never an endless pulse.
+- Empty result: show the empty state, not a skeleton.
+
+## Files
+
+- `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
+- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `index.html`: the standalone demo page with the markup.
+
+## Markup
+
+```html
+<div class="col">
+<div class="list" id="d-skel" aria-busy="false">
+</div>
+<button class="b" id="d-skelb">Reload</button>
+</div>
+```
+
+## CSS
+
+```css
+.mi-skel{height:12px;border-radius:6px;background:var(--well);animation:mi-pulse calc(var(--dur-slower) * 3) ease-in-out infinite}
+@keyframes mi-pulse{50%{opacity:.45}}
+.mi-fade-in{animation:mi-fade var(--dur-base) var(--ease-out)}
+@keyframes mi-fade{from{opacity:0}}
+```

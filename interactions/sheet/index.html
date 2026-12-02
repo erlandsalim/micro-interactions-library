@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bottom sheet · Micro-interaction library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="style.css">
+<style>
+main{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,48px) 16px}
+.back{font-size:14px;color:var(--muted)}
+h1{font-size:clamp(30px,5vw,40px);line-height:1.1;margin:12px 0 4px}
+.cat{color:var(--muted);margin:0 0 20px}
+.stage{border:1px solid var(--line);border-radius:14px;min-height:280px}
+h2{font-size:20px;margin:28px 0 10px}
+dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px 14px;margin:0}
+dt{color:var(--muted)}dd{margin:0}dd ul{margin:0;padding-left:1.1em}
+pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font-size:13px;line-height:1.5}
+@media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../../#sheet">← All interactions</a>
+<h1>Bottom sheet</h1>
+<p class="cat">Enter and exit</p>
+<div class="stage"><div class="col"><button class="b" id="d-sheetb">Bank: <b id="d-bank">Choose</b></button></div><div class="mi-scrim" id="d-scrim"></div><div class="mi-sheet" id="d-sheet" role="dialog" aria-label="Choose bank"><i class="grab"></i><button data-bank="BCA">BCA</button><button data-bank="BNI">BNI</button><button data-bank="Mandiri">Mandiri</button></div></div>
+<h2>Spec</h2>
+<dl>
+<dt>Use for</dt><dd>Picking from a short list on mobile: bank, tenor, payment method.</dd>
+<dt>Avoid</dt><dd>Long forms or flows with several steps. Use a full screen.</dd>
+<dt>Trigger</dt><dd>Tap on a field or button that opens choices.</dd>
+<dt>Rules</dt><dd><ul><li>Scrim fades in while the sheet slides up from the bottom.</li><li>Tap on the scrim, swipe down or Esc closes it.</li><li>Choosing an option closes it and fills the field.</li></ul></dd>
+<dt>Feedback</dt><dd>Sheet rises from the edge it belongs to; the page dims behind it.</dd>
+<dt>Edge cases</dt><dd><ul><li>Content taller than 80% of the screen: the sheet scrolls inside, the page does not.</li><li>Focus moves into the sheet and returns to the trigger on close.</li></ul></dd>
+<dt>Timing</dt><dd><code>Enter --dur-slow --ease-out, exit --dur-base --ease-in</code></dd>
+<dt>Reduced motion</dt><dd>Essential context. Under reduced motion, fade instead of slide.</dd>
+</dl>
+<h2>CSS</h2>
+<pre>.mi-scrim{position:absolute;inset:0;background:rgba(10,12,14,.45);opacity:0;pointer-events:none;transition:opacity var(--dur-base) var(--ease-in)}
+.mi-sheet{position:absolute;left:0;right:0;bottom:0;padding:8px 12px 12px;border-radius:16px 16px 0 0;background:var(--panel);transform:translateY(100%);transition:transform var(--dur-base) var(--ease-in)}
+.mi-scrim.is-open{opacity:1;pointer-events:auto;transition:opacity var(--dur-slow) var(--ease-out)}
+.mi-sheet.is-open{transform:none;transition:transform var(--dur-slow) var(--ease-out)}</pre>
+<p class="back">Files for this pattern: <code>style.css</code>, <code>script.js</code> and the markup above. Timing comes from <a href="../../tokens.css">tokens.css</a>.</p>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

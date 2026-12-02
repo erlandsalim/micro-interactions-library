@@ -1,0 +1,6 @@
+/* Progress bar. Needs the variables from tokens.css. */
+.mi-bar{height:6px;border-radius:3px;background:var(--well);overflow:hidden}
+.mi-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width var(--dur-slow) var(--ease-move)}
+.mi-bar.is-done i{background:var(--ok)}
+.mi-bar.is-indet i{width:40%;animation:mi-indet 1.2s var(--ease-move) infinite}
+@keyframes mi-indet{from{transform:translateX(-100%)}to{transform:translateX(250%)}}

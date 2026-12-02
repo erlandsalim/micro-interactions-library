@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Micro-interaction library</title>
+<meta name="description" content="19 UI micro-interactions with live demos, specs for PRDs and copy-paste CSS. Plain HTML, CSS and JavaScript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/site.css">
+<style id="pcss"></style>
+</head>
+<body>
+<header class="band top">
+<div class="wrap">
+<div class="head">
+<div>
+<h1>Micro-interaction library</h1>
+<p>19 small moments that make an interface feel responsive. Each one has a live demo, a spec you can paste into a PRD, and CSS you can copy as is. Every timing comes from the tokens on this scale.</p>
+<div class="links"><a class="cp" href="https://github.com/erlandsalim/micro-interactions-library">View on GitHub</a><a class="cp" href="#tokens">Get the tokens</a></div>
+</div>
+<div class="readout" aria-live="polite"><b id="ro">220ms</b><span id="rol">--dur-base · toggles, tabs, exits</span></div>
+</div>
+<div class="fig"><svg id="ruler" role="img" aria-label="Duration scale from 0 to 500 milliseconds with motion tokens marked"></svg></div>
+<div class="tokrow" id="toks" aria-label="Pick a duration"></div>
+<div class="lanes" id="lanes"></div>
+<div class="row" style="margin-top:16px"><button class="b pri" id="play">Play easings</button><span class="note">Same duration, four curves. Watch where each dot spends its time.</span></div>
+</div>
+</header>
+
+<nav class="bar" aria-label="Library controls">
+<div class="wrap">
+<div class="cats" id="cats"></div>
+<label class="ctl"><button class="mi-switch" role="switch" aria-checked="true" id="motion"><span></span></button>Motion</label>
+<label class="ctl"><button class="mi-switch" role="switch" aria-checked="false" id="slow"><span></span></button>Slow-mo 3×</label>
+</div>
+</nav>
+
+<section class="band" aria-labelledby="rh">
+<div class="wrap">
+<h2 id="rh">Seven rules every pattern follows</h2>
+<ol class="rules" id="rules"></ol>
+</div>
+</section>
+
+<main class="band" style="padding-top:0" aria-labelledby="ph">
+<div class="wrap">
+<div class="row sb"><h2 id="ph">Patterns</h2><span class="note" id="cnt"></span></div>
+<div class="grid" id="grid"></div>
+</div>
+</main>
+
+<section class="band tokens" id="tokens" style="background:var(--alu)" aria-labelledby="th">
+<div class="wrap">
+<div class="row sb"><h2 id="th">Motion tokens</h2><button class="cp" id="cptok">Copy tokens CSS</button></div>
+<p class="note" style="max-width:70ch">Paste this once into your global stylesheet, or link <code>tokens.css</code>. Every pattern reads these variables, so changing one value retunes the whole product. Map the color variables to your own design system.</p>
+<pre id="tokpre"></pre>
+<p class="foot">Timing ranges follow Nielsen Norman Group guidance on UI animation, and each spec uses Dan Saffer's model of trigger, rules, feedback, and loops. Names and amounts in the demos are sample data. Made by <a href="https://github.com/erlandsalim">Erland Andriano</a>, MIT licensed.</p>
+</div>
+</section>
+
+<script src="assets/patterns.js"></script>
+<script src="assets/demos.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

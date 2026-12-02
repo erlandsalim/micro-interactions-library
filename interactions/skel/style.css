@@ -1,0 +1,5 @@
+/* Skeleton loader. Needs the variables from tokens.css. */
+.mi-skel{height:12px;border-radius:6px;background:var(--well);animation:mi-pulse calc(var(--dur-slower) * 3) ease-in-out infinite}
+@keyframes mi-pulse{50%{opacity:.45}}
+.mi-fade-in{animation:mi-fade var(--dur-base) var(--ease-out)}
+@keyframes mi-fade{from{opacity:0}}

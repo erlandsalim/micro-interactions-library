@@ -1,0 +1,105 @@
+# Micro-interaction library
+
+19 small UI moments, like a button reacting when tapped or a bar sliding in instead of popping up, each with a live demo, a written spec and copy-paste CSS.
+
+**[Open the live demo](https://erlandsalim.github.io/micro-interactions-library/)**
+
+Most micro-interaction collections give you the animation. This one also gives you the rules behind it: when to use it, when not to, what triggers it, what happens on a slow network or a double tap, and how it behaves for people who turn motion off. That makes it useful for product managers and designers writing specs, not only for engineers writing CSS.
+
+## What's inside
+
+| Interaction | Category | What it is for |
+| --- | --- | --- |
+| [Button press](interactions/press/) | Press and hover | Any tappable element: buttons, cards, list rows, icon buttons. |
+| [Hover lift](interactions/lift/) | Press and hover | Clickable cards and rows on desktop, so people know the whole block is a target. |
+| [Loading to success button](interactions/load/) | Buttons and actions | Any action that waits on a server: pay, disburse, submit, top up. |
+| [Copy to clipboard](interactions/copy/) | Buttons and actions | Virtual account numbers, referral codes, transaction IDs, API keys. |
+| [Toggle switch](interactions/switch/) | Selection | Settings that take effect immediately: auto-invest, notifications, biometric login. |
+| [Checkbox draw](interactions/check/) | Selection | Consent, terms agreement, multi-select lists. |
+| [Segmented control](interactions/seg/) | Selection | Switching views of the same data: 1M / 3M / 1Y, Active / Repaid, list / grid. |
+| [Toast slide-in](interactions/toast/) | Enter and exit | Confirming a low-risk action that just happened: saved, copied, sent. |
+| [Bottom sheet](interactions/sheet/) | Enter and exit | Picking from a short list on mobile: bank, tenor, payment method. |
+| [Dropdown menu](interactions/menu/) | Enter and exit | Sort, filter and overflow menus attached to a button. |
+| [Accordion expand](interactions/acc/) | Enter and exit | FAQs, fee breakdowns, optional detail under a summary. |
+| [Confirmation dialog](interactions/modal/) | Enter and exit | Destructive or costly actions: cancel funding, withdraw all, delete account. |
+| [Inline validation](interactions/valid/) | Forms | Fields with a format rule: NIK, phone, email, account number. |
+| [Floating label](interactions/float/) | Forms | Dense forms where space is tight but labels must stay visible. |
+| [Skeleton loader](interactions/skel/) | Loading and progress | Lists, cards and dashboards loading for more than ~300ms. |
+| [Progress bar](interactions/prog/) | Loading and progress | Uploads, multi-step processes, anything with a known percentage. |
+| [Number count-up](interactions/count/) | Loading and progress | A balance or total changing because of something that just happened: repayment received, top-up done. |
+| [Save to watchlist](interactions/like/) | Reactions and status | Bookmark, favourite, watchlist, like. |
+| [Badge bump](interactions/badge/) | Reactions and status | Unread counts on notifications, inbox, cart. |
+
+## How to use it
+
+1. **Add the tokens.** Link [`tokens.css`](tokens.css) once in your project. It holds every duration and easing curve, plus color variables you should map to your own design system.
+2. **Pick a pattern.** Open its folder in [`interactions/`](interactions/). Each folder has:
+   - `style.css`: the pattern's CSS, reading only from the tokens
+   - `script.js`: the behaviour, if the pattern needs any (plain JavaScript)
+   - `index.html`: a standalone demo with the markup
+   - `README.md`: the full spec
+3. **Copy the spec into your PRD.** On the live demo, every card has a *Copy spec* button that gives you the spec as markdown.
+
+No frameworks, no build step to use it, no dependencies.
+
+## Motion tokens
+
+| Token | Value | Used for |
+| --- | --- | --- |
+| `--dur-instant` | 100ms | Press feedback, hover color |
+| `--dur-fast` | 150ms | Hover, small menus, label moves |
+| `--dur-base` | 220ms | Toggles, checkboxes, tabs, exits |
+| `--dur-slow` | 300ms | Toasts, sheets, dialogs entering |
+| `--dur-slower` | 450ms | Large panels |
+| `--ease-out` | `cubic-bezier(.2,.8,.2,1)` | Things entering |
+| `--ease-in` | `cubic-bezier(.4,0,1,1)` | Things leaving |
+| `--ease-move` | `cubic-bezier(.4,0,.2,1)` | Things moving on screen |
+| `--ease-spring` | `cubic-bezier(.34,1.56,.64,1)` | Playful reactions only |
+
+## The seven rules
+
+1. **Every animation answers a question.** What happened, where did it go, or is it working. If removing it loses nothing, remove it.
+2. **Exit faster than enter.** Ease-out at full duration coming in, ease-in at about 70% going out.
+3. **Distance sets duration.** A button press is 100ms; a sheet crossing the screen is 300ms. Nothing goes past 500ms.
+4. **Frequency shortens it.** Something seen 50 times a day gets the quietest version.
+5. **Never block input.** Only lock what would cause a double submit.
+6. **Respect reduced motion.** Feedback stays (color, text, icons). Movement, bounce and shake go.
+7. **Truth before delight.** Never show success before the server confirms it, especially with money.
+
+## Project structure
+
+```
+index.html            gallery page (the live demo)
+tokens.css            motion and color tokens
+assets/
+  patterns.js         every pattern: spec, markup and CSS (the source of truth)
+  demos.js            demo behaviour for each pattern
+  base.css, site.css  page styles
+  app.js              gallery logic
+interactions/<name>/  one self-contained folder per pattern (generated)
+scripts/build.js      regenerates interactions/ and tokens.css
+```
+
+## Editing or adding a pattern
+
+Edit `assets/patterns.js` (and `assets/demos.js` if it needs JavaScript), then run:
+
+```bash
+node scripts/build.js
+```
+
+That rewrites `tokens.css` and every folder in `interactions/`. The gallery page reads `patterns.js` directly, so it updates without a build.
+
+Suggestions and pull requests are welcome. A new pattern needs all the spec fields, not only the animation.
+
+## Sources and credits
+
+- Dan Saffer, *Microinteractions* (O'Reilly), for the trigger, rules, feedback, loops and modes model used in every spec
+- Nielsen Norman Group articles on animation duration and purpose in UX
+- Inspired by [silvvrodriguez/micro-interactions-library](https://github.com/silvvrodriguez/micro-interactions-library)
+
+Names, amounts and account numbers in the demos are sample data.
+
+## License
+
+[MIT](LICENSE) © 2026 Erland Andriano
