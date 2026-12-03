@@ -83,3 +83,12 @@ pre{overflow-x:auto;margin:10px 0 0;padding:12px;border-radius:8px;background:va
 .spec .avoid{margin:0;font-size:15px;color:var(--muted)}
 .spec pre{margin:0}
 .mi-acc-b.is-open{grid-template-rows:1fr}
+
+/* The page uses its own patterns: hover lift + button press on every control */
+.head .cp,.tokrow .chip,.bar .chip,.acts .cp,#play,#cptok{transition:transform var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),background-color var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out)}
+@media (hover:hover){.head .cp:hover,.tokrow .chip:hover,.bar .chip:hover,.acts .cp:hover,#play:hover,#cptok:hover{transform:translateY(-2px);border-color:var(--ink)}}
+.head .cp:active,.tokrow .chip:active,.bar .chip:active,.acts .cp:active,#play:active,#cptok:active{transform:scale(.96);transition-duration:var(--dur-instant)}
+.tog svg,.more svg{transition:transform var(--dur-base) var(--ease-move)}
+.more.mi-acc-h{transition:color var(--dur-fast) var(--ease-out)}
+@media (hover:hover){.more.mi-acc-h[aria-expanded=false]:hover svg,.tog[aria-expanded=false]:hover svg{transform:translateY(2px)}}
+.ctl{cursor:pointer}

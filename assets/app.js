@@ -80,7 +80,10 @@ count();
 $("#cats").addEventListener("click", e => {
   const b = e.target.closest(".chip"); if (!b) return;
   document.querySelectorAll("#cats .chip").forEach(c => c.setAttribute("aria-pressed", c === b));
-  document.querySelectorAll(".card").forEach(c => { c.hidden = !(b.dataset.c === "All" || c.dataset.c === b.dataset.c); });
+  document.querySelectorAll(".card").forEach(c => {
+    c.hidden = !(b.dataset.c === "All" || c.dataset.c === b.dataset.c);
+    c.classList.remove("mi-fade-in"); if (!c.hidden) { void c.offsetWidth; c.classList.add("mi-fade-in"); }
+  });
   count();
 });
 
