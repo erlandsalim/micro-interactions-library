@@ -47,7 +47,7 @@
 </thead>
 <tbody>
 <tr class="mi-row" tabindex="0" aria-selected="false">
-<td>A2C-1042</td>
+<td>LN-1042</td>
 <td class="num">12.5%</td>
 <td>6 mo</td>
 <td class="go">
@@ -57,7 +57,7 @@
 </td>
 </tr>
 <tr class="mi-row" tabindex="0" aria-selected="false">
-<td>A2C-1043</td>
+<td>LN-1043</td>
 <td class="num">14.0%</td>
 <td>12 mo</td>
 <td class="go">
@@ -67,7 +67,7 @@
 </td>
 </tr>
 <tr class="mi-row" tabindex="0" aria-selected="false">
-<td>A2C-1047</td>
+<td>LN-1047</td>
 <td class="num">11.2%</td>
 <td>3 mo</td>
 <td class="go">
