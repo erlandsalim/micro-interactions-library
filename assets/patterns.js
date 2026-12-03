@@ -64,7 +64,7 @@ const PATTERNS = [
   edge:["Keyboard focus needs its own visible focus ring.","Large grids: do not lift neighbours or reflow the layout."],
   timing:"--dur-fast, --ease-out",
   a11y:"Non-essential. Off under reduced motion; border change stays.",
-  demo:`<div class="tile mi-lift" tabindex="0"><b>Loan A2C-1042</b><span>12.5% p.a. · 6 months · Grade B</span></div>`,
+  demo:`<div class="tile mi-lift" tabindex="0"><b>Loan LN-1042</b><span>12.5% p.a. · 6 months · Grade B</span></div>`,
   css:`.mi-lift{transition:transform var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
 @media (hover:hover){.mi-lift:hover{transform:translateY(-2px);border-color:var(--ink)}}`
 },
@@ -78,7 +78,7 @@ const PATTERNS = [
   edge:["Text selection: a drag inside a row selects text and does not trigger the row.","Links or buttons inside a row keep their own action and do not select the row.","Touch screens have no hover: show the chevron on every row instead.","Multi-select tables use a checkbox column, not row clicks alone."],
   timing:"Hover --dur-instant, chevron and select --dur-fast, --ease-out",
   a11y:"Essential. Tint and check carry the state; aria-selected on the row.",
-  demo:`<div class="col wide"><table class="mi-table" id="d-rows"><thead><tr><th>Loan</th><th>Rate</th><th>Tenor</th><th></th></tr></thead><tbody><tr class="mi-row" tabindex="0" aria-selected="false"><td>A2C-1042</td><td class="num">12.5%</td><td>6 mo</td><td class="go"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></td></tr><tr class="mi-row" tabindex="0" aria-selected="false"><td>A2C-1043</td><td class="num">14.0%</td><td>12 mo</td><td class="go"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></td></tr><tr class="mi-row" tabindex="0" aria-selected="false"><td>A2C-1047</td><td class="num">11.2%</td><td>3 mo</td><td class="go"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></td></tr></tbody></table><p class="msg" id="d-rowmsg" role="status">Hover a row, then click to select it.</p></div>`,
+  demo:`<div class="col wide"><table class="mi-table" id="d-rows"><thead><tr><th>Loan</th><th>Rate</th><th>Tenor</th><th></th></tr></thead><tbody><tr class="mi-row" tabindex="0" aria-selected="false"><td>LN-1042</td><td class="num">12.5%</td><td>6 mo</td><td class="go"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></td></tr><tr class="mi-row" tabindex="0" aria-selected="false"><td>LN-1043</td><td class="num">14.0%</td><td>12 mo</td><td class="go"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></td></tr><tr class="mi-row" tabindex="0" aria-selected="false"><td>LN-1047</td><td class="num">11.2%</td><td>3 mo</td><td class="go"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></td></tr></tbody></table><p class="msg" id="d-rowmsg" role="status">Hover a row, then click to select it.</p></div>`,
   css:`.mi-row{cursor:pointer;transition:background-color var(--dur-instant) var(--ease-out)}
 .mi-row .go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;opacity:0;transform:translateX(-4px);transition:opacity var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
 @media (hover:hover){.mi-row:hover{background:var(--well)}.mi-row:hover .go svg{opacity:1;transform:none}}
