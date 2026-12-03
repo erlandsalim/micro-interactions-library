@@ -10,33 +10,33 @@ Most micro-interaction collections give you the animation. This one also gives y
 
 | Interaction | Category | What it is for |
 | --- | --- | --- |
-| [Button press](interactions/press/) | Press and hover | Any tappable element: buttons, cards, list rows, icon buttons. |
-| [Hover lift](interactions/lift/) | Press and hover | Clickable cards and rows on desktop, so people know the whole block is a target. |
-| [Table row hover and select](interactions/row/) | Press and hover | Tables where clicking a row opens or selects it: loan lists, transactions, lender portfolios. |
-| [Filter option highlight](interactions/opt/) | Press and hover | Picking filter values from a fixed list: loan grade, tenor, status, bank. |
-| [Loading to success button](interactions/load/) | Buttons and actions | Any action that waits on a server: pay, disburse, submit, top up. |
-| [Copy to clipboard](interactions/copy/) | Buttons and actions | Virtual account numbers, referral codes, transaction IDs, API keys. |
-| [Toggle switch](interactions/switch/) | Selection | Settings that take effect immediately: auto-invest, notifications, biometric login. |
-| [Checkbox draw](interactions/check/) | Selection | Consent, terms agreement, multi-select lists. |
-| [Segmented control](interactions/seg/) | Selection | Switching views of the same data: 1M / 3M / 1Y, Active / Repaid, list / grid. |
+| [Button press](interactions/button-press/) | Press and hover | Any tappable element: buttons, cards, list rows, icon buttons. |
+| [Hover lift](interactions/hover-lift/) | Press and hover | Clickable cards and rows on desktop, so people know the whole block is a target. |
+| [Table row hover and select](interactions/table-row/) | Press and hover | Tables where clicking a row opens or selects it: loan lists, transactions, lender portfolios. |
+| [Filter option highlight](interactions/filter-option/) | Press and hover | Picking filter values from a fixed list: loan grade, tenor, status, bank. |
+| [Loading to success button](interactions/loading-button/) | Buttons and actions | Any action that waits on a server: pay, disburse, submit, top up. |
+| [Copy to clipboard](interactions/copy-to-clipboard/) | Buttons and actions | Virtual account numbers, referral codes, transaction IDs, API keys. |
+| [Toggle switch](interactions/toggle-switch/) | Selection | Settings that take effect immediately: auto-invest, notifications, biometric login. |
+| [Checkbox draw](interactions/checkbox/) | Selection | Consent, terms agreement, multi-select lists. |
+| [Segmented control](interactions/segmented-control/) | Selection | Switching views of the same data: 1M / 3M / 1Y, Active / Repaid, list / grid. |
 | [Toast slide-in](interactions/toast/) | Enter and exit | Confirming a low-risk action that just happened: saved, copied, sent. |
-| [Bottom sheet](interactions/sheet/) | Enter and exit | Picking from a short list on mobile: bank, tenor, payment method. |
-| [Dropdown menu](interactions/menu/) | Enter and exit | Sort, filter and overflow menus attached to a button. |
-| [Accordion expand](interactions/acc/) | Enter and exit | FAQs, fee breakdowns, optional detail under a summary. |
-| [Confirmation dialog](interactions/modal/) | Enter and exit | Destructive or costly actions: cancel funding, withdraw all, delete account. |
-| [Inline validation](interactions/valid/) | Forms | Fields with a format rule: NIK, phone, email, account number. |
-| [Floating label](interactions/float/) | Forms | Dense forms where space is tight but labels must stay visible. |
-| [Validate when typing stops](interactions/pause/) | Forms | Checks people want before moving on: bank account name lookup, referral code, NIK already registered. |
-| [OTP code input](interactions/otp/) | Forms | One-time codes from SMS, WhatsApp or email: login, transaction approval, changing a bank account. |
-| [Amount input formatting](interactions/money/) | Forms | Any Rupiah amount people type: top up, funding, withdrawal, loan amount. |
-| [Skeleton loader](interactions/skel/) | Loading and progress | Lists, cards and dashboards loading for more than ~300ms. |
-| [Progress bar](interactions/prog/) | Loading and progress | Uploads, multi-step processes, anything with a known percentage. |
-| [Number count-up](interactions/count/) | Loading and progress | A balance or total changing because of something that just happened: repayment received, top-up done. |
-| [Save to watchlist](interactions/like/) | Reactions and status | Bookmark, favourite, watchlist, like. |
-| [Badge bump](interactions/badge/) | Reactions and status | Unread counts on notifications, inbox, cart. |
-| [Pull to refresh](interactions/ptr/) | Gestures | Mobile feeds and lists where new items arrive: transactions, notifications, loan marketplace. Apps have no browser refresh button. |
-| [Drag to reorder](interactions/reorder/) | Gestures | Lists people order themselves: task queues, watchlists, saved bank accounts, dashboard widgets. |
-| [Swipe to reveal actions](interactions/swipe/) | Gestures | One quick action on mobile list rows: archive a notification, mark as read, remove from watchlist. |
+| [Bottom sheet](interactions/bottom-sheet/) | Enter and exit | Picking from a short list on mobile: bank, tenor, payment method. |
+| [Dropdown menu](interactions/dropdown-menu/) | Enter and exit | Sort, filter and overflow menus attached to a button. |
+| [Accordion expand](interactions/accordion/) | Enter and exit | FAQs, fee breakdowns, optional detail under a summary. |
+| [Confirmation dialog](interactions/confirmation-dialog/) | Enter and exit | Destructive or costly actions: cancel funding, withdraw all, delete account. |
+| [Inline validation](interactions/inline-validation/) | Forms | Fields with a format rule: NIK, phone, email, account number. |
+| [Floating label](interactions/floating-label/) | Forms | Dense forms where space is tight but labels must stay visible. |
+| [Validate when typing stops](interactions/validate-on-pause/) | Forms | Checks people want before moving on: bank account name lookup, referral code, NIK already registered. |
+| [OTP code input](interactions/otp-input/) | Forms | One-time codes from SMS, WhatsApp or email: login, transaction approval, changing a bank account. |
+| [Amount input formatting](interactions/amount-input/) | Forms | Any Rupiah amount people type: top up, funding, withdrawal, loan amount. |
+| [Skeleton loader](interactions/skeleton-loader/) | Loading and progress | Lists, cards and dashboards loading for more than ~300ms. |
+| [Progress bar](interactions/progress-bar/) | Loading and progress | Uploads, multi-step processes, anything with a known percentage. |
+| [Number count-up](interactions/number-count-up/) | Loading and progress | A balance or total changing because of something that just happened: repayment received, top-up done. |
+| [Save to watchlist](interactions/save-to-watchlist/) | Reactions and status | Bookmark, favourite, watchlist, like. |
+| [Badge bump](interactions/badge-bump/) | Reactions and status | Unread counts on notifications, inbox, cart. |
+| [Pull to refresh](interactions/pull-to-refresh/) | Gestures | Mobile feeds and lists where new items arrive: transactions, notifications, loan marketplace. Apps have no browser refresh button. |
+| [Drag to reorder](interactions/drag-to-reorder/) | Gestures | Lists people order themselves: task queues, watchlists, saved bank accounts, dashboard widgets. |
+| [Swipe to reveal actions](interactions/swipe-actions/) | Gestures | One quick action on mobile list rows: archive a notification, mark as read, remove from watchlist. |
 
 ## How to use it
 

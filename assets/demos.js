@@ -3,10 +3,10 @@
 if (typeof window !== "undefined") window.MI = window.MI || { T: ms => ms, off: () => matchMedia("(prefers-reduced-motion: reduce)").matches, k: () => 1 };
 
 const DEMOS = {
-press() {},
-lift() {},
+"button-press"() {},
+"hover-lift"() {},
 
-row() {
+"table-row"() {
   const t = document.querySelector("#d-rows"), m = document.querySelector("#d-rowmsg");
   const pick = r => {
     t.querySelectorAll(".mi-row").forEach(x => x.setAttribute("aria-selected", x === r));
@@ -23,7 +23,7 @@ row() {
   });
 },
 
-opt() {
+"filter-option"() {
   const box = document.querySelector("#d-opts"), m = document.querySelector("#d-optmsg");
   const opts = [...box.querySelectorAll(".mi-opt")], usable = opts.filter(o => o.getAttribute("aria-disabled") !== "true");
   let act = null;
@@ -43,7 +43,7 @@ opt() {
   box.addEventListener("blur", () => light(null));
 },
 
-load() {
+"loading-button"() {
   const $ = s => document.querySelector(s);
   const L = $("#d-load"), M = $("#d-loadmsg");
   L.addEventListener("click", () => {
@@ -57,7 +57,7 @@ load() {
   });
 },
 
-copy() {
+"copy-to-clipboard"() {
   const B = document.querySelector("#d-copy"), tip = B.nextElementSibling; let t;
   B.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText("8808081234567890"); tip.textContent = "Copied"; } catch (_) { tip.textContent = "Copied (demo)"; }
@@ -66,7 +66,7 @@ copy() {
   });
 },
 
-switch() {
+"toggle-switch"() {
   const S = document.querySelector("#d-sw");
   S.addEventListener("click", () => {
     const on = S.getAttribute("aria-checked") !== "true";
@@ -75,9 +75,9 @@ switch() {
   });
 },
 
-check() {},
+"checkbox"() {},
 
-seg() {
+"segmented-control"() {
   const seg = document.querySelector("#d-seg"), ind = seg.querySelector(".mi-seg-ind");
   const RET = { "1M": "1.04%", "3M": "3.18%", "6M": "6.41%", "1Y": "13.2%" };
   const pos = () => { const b = seg.querySelector("[aria-pressed=true]"); ind.style.width = b.offsetWidth + "px"; ind.style.transform = `translateX(${b.offsetLeft}px)`; };
@@ -99,7 +99,7 @@ toast() {
   document.querySelector("#d-undo").addEventListener("click", close);
 },
 
-sheet() {
+"bottom-sheet"() {
   const sh = document.querySelector("#d-sheet"), sc = document.querySelector("#d-scrim");
   const set = on => { sh.classList.toggle("is-open", on); sc.classList.toggle("is-open", on); };
   document.querySelector("#d-sheetb").addEventListener("click", () => set(true));
@@ -108,7 +108,7 @@ sheet() {
   document.addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
 },
 
-menu() {
+"dropdown-menu"() {
   const mb = document.querySelector("#d-menub"), mn = document.querySelector("#d-menu");
   const set = on => { mn.classList.toggle("is-open", on); mb.setAttribute("aria-expanded", on); };
   mb.addEventListener("click", e => { e.stopPropagation(); set(!mn.classList.contains("is-open")); });
@@ -117,19 +117,19 @@ menu() {
   document.addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
 },
 
-acc() {
+"accordion"() {
   const h = document.querySelector("#d-acc");
   h.addEventListener("click", () => h.setAttribute("aria-expanded", h.getAttribute("aria-expanded") !== "true"));
 },
 
-modal() {
+"confirmation-dialog"() {
   const md = document.querySelector("#d-mod");
   document.querySelector("#d-modb").addEventListener("click", () => { md.classList.add("is-open"); md.querySelector("[data-close]").focus(); });
   md.addEventListener("click", e => { if (e.target === md || e.target.closest("[data-close]")) md.classList.remove("is-open"); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") md.classList.remove("is-open"); });
 },
 
-valid() {
+"inline-validation"() {
   const nik = document.querySelector("#d-nik"), m = document.querySelector("#d-nikmsg");
   const bad = text => { nik.setAttribute("aria-invalid", "true"); m.style.color = "var(--err)"; m.textContent = text; };
   const check = submit => {
@@ -144,9 +144,9 @@ valid() {
   nik.addEventListener("input", () => { nik.removeAttribute("aria-invalid"); m.textContent = ""; });
 },
 
-float() {},
+"floating-label"() {},
 
-skel() {
+"skeleton-loader"() {
   const box = document.querySelector("#d-skel");
   const ROWS = [["Rina Hartono", "Repaid Rp 2.150.000", "On time"], ["CV Maju Jaya", "Funded Rp 25.000.000", "Active"], ["Budi Santoso", "Repaid Rp 980.000", "On time"]];
   const run = () => {
@@ -160,7 +160,7 @@ skel() {
   run(); document.querySelector("#d-skelb").addEventListener("click", run);
 },
 
-prog() {
+"progress-bar"() {
   const bar = document.querySelector("#d-bar"), pct = document.querySelector("#d-pct"); let t;
   document.querySelector("#d-progb").addEventListener("click", e => {
     clearInterval(t); let v = 0; const btn = e.currentTarget; bar.classList.remove("is-done"); btn.textContent = "Uploading";
@@ -173,7 +173,7 @@ prog() {
   });
 },
 
-count() {
+"number-count-up"() {
   const fmt = n => "Rp " + Math.round(n).toLocaleString("id-ID");
   let bal = 125400000, shown = bal, raf;
   document.querySelector("#d-balb").addEventListener("click", () => {
@@ -186,7 +186,7 @@ count() {
   });
 },
 
-like() {
+"save-to-watchlist"() {
   const b = document.querySelector("#d-like"); let n = 38;
   b.addEventListener("click", () => {
     const on = !b.classList.contains("is-on"); b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on);
@@ -194,14 +194,14 @@ like() {
   });
 },
 
-badge() {
+"badge-bump"() {
   const bd = document.querySelector("#d-badge"); let n = 2;
   document.querySelector("#d-badgeb").addEventListener("click", () => {
     n++; bd.textContent = n > 99 ? "99+" : n; bd.classList.remove("is-bump"); void bd.offsetWidth; bd.classList.add("is-bump");
   });
 },
 
-pause() {
+"validate-on-pause"() {
   const f = document.querySelector("#d-acct"), m = document.querySelector("#d-acctm");
   let wait, req = 0, last = "";
   const set = (st, html) => { m.dataset.st = st; m.innerHTML = html; st === "err" ? f.setAttribute("aria-invalid", "true") : f.removeAttribute("aria-invalid"); };
@@ -225,7 +225,7 @@ pause() {
   f.addEventListener("blur", () => check(true));
 },
 
-otp() {
+"otp-input"() {
   const input = document.querySelector("#d-otpi"), box = document.querySelector("#d-otp"), msg = document.querySelector("#d-otpm"), resend = document.querySelector("#d-otpr");
   const cells = [...box.querySelectorAll("span")], HINT = "Demo code: 123456";
   let tries = 3, timer, started = false;
@@ -269,7 +269,7 @@ otp() {
   resend.addEventListener("click", () => { tries = 3; input.disabled = false; input.value = ""; box.dataset.st = ""; say("New code sent. " + HINT); draw(); countdown(); input.focus(); });
 },
 
-money() {
+"amount-input"() {
   const f = document.querySelector("#d-amt"), m = document.querySelector("#d-amtm");
   const BAL = 125400000, DEF = "Min Rp 100.000 · Balance Rp 125.400.000", fmt = n => n.toLocaleString("id-ID");
   const check = final => {
@@ -290,7 +290,7 @@ money() {
   document.querySelectorAll("[data-amt]").forEach(b => b.addEventListener("click", () => { f.value = fmt(b.dataset.amt === "max" ? BAL : +b.dataset.amt); check(false); }));
 },
 
-ptr() {
+"pull-to-refresh"() {
   const frame = document.querySelector("#d-ptr"), list = document.querySelector("#d-ptrl"), ind = frame.querySelector(".mi-ptr-ind"), icon = ind.firstElementChild, status = document.querySelector("#d-ptrs");
   const row = r => `<div class="lr"><i class="av"></i><div class="t"><b>${r[0]}</b><span>${r[1]}</span></div><span class="k">${r[2]}</span></div>`;
   list.innerHTML = [["Rina Hartono", "Repaid Rp 2.150.000", "2m"], ["CV Maju Jaya", "Funded Rp 25.000.000", "1h"], ["Budi Santoso", "Repaid Rp 980.000", "3h"], ["Toko Sumber Rezeki", "Funded Rp 7.500.000", "5h"], ["Dewi Lestari", "Repaid Rp 1.200.000", "1d"]].map(row).join("");
@@ -329,7 +329,7 @@ ptr() {
   document.querySelector("#d-ptrb").addEventListener("click", refresh);
 },
 
-reorder() {
+"drag-to-reorder"() {
   const list = document.querySelector("#d-ro"), status = document.querySelector("#d-ros");
   const GRIP = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
   list.innerHTML = ["Verify KTP", "Check credit score", "Approve limit", "Send agreement"].map((t, i) => `<li data-n="${t}"><span class="k num">${i + 1}</span><span>${t}</span><button class="mi-grip" aria-label="Move ${t}. Use arrow keys.">${GRIP}</button></li>`).join("");
@@ -367,7 +367,7 @@ reorder() {
   });
 },
 
-swipe() {
+"swipe-actions"() {
   const list = document.querySelector("#d-swp"), status = document.querySelector("#d-swps"), W = 88;
   list.innerHTML = [["Repayment received", "Rp 2.150.000 from Rina Hartono"], ["New loan on marketplace", "CV Maju Jaya · 12.5% p.a."], ["Agreement signed", "Loan A2C-1042"]].map(r => `<div class="mi-swipe"><div><button class="act">Archive</button><div class="fg"><b>${r[0]}</b><span>${r[1]}</span></div></div></div>`).join("");
   const set = (r, open) => { r.classList.toggle("is-open", open); const f = r.querySelector(".fg"); f.classList.remove("is-drag"); f.style.transform = open ? `translateX(${-W}px)` : ""; };

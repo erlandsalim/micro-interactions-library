@@ -41,7 +41,7 @@ const RULES = [
 
 const PATTERNS = [
 {
-  id:"press", cat:"Press and hover", name:"Button press",
+  id:"button-press", cat:"Press and hover", name:"Button press",
   use:"Any tappable element: buttons, cards, list rows, icon buttons.",
   avoid:"Disabled elements, and text links inside paragraphs.",
   trigger:"Pointer or key down on the element.",
@@ -55,7 +55,7 @@ const PATTERNS = [
 .mi-press:active{transform:scale(.96)}`
 },
 {
-  id:"lift", cat:"Press and hover", name:"Hover lift",
+  id:"hover-lift", cat:"Press and hover", name:"Hover lift",
   use:"Clickable cards and rows on desktop, so people know the whole block is a target.",
   avoid:"Touch devices, and blocks that are not clickable.",
   trigger:"Mouse pointer enters the element.",
@@ -69,7 +69,7 @@ const PATTERNS = [
 @media (hover:hover){.mi-lift:hover{transform:translateY(-2px);border-color:var(--ink)}}`
 },
 {
-  id:"row", cat:"Press and hover", name:"Table row hover and select",
+  id:"table-row", cat:"Press and hover", name:"Table row hover and select",
   use:"Tables where clicking a row opens or selects it: loan lists, transactions, lender portfolios.",
   avoid:"Read-only tables. A hover highlight on rows that do nothing promises an action that never comes.",
   trigger:"Pointer enters a row (hover); click, tap or Enter on a row (select).",
@@ -88,7 +88,7 @@ const PATTERNS = [
 .mi-row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}`
 },
 {
-  id:"opt", cat:"Press and hover", name:"Filter option highlight",
+  id:"filter-option", cat:"Press and hover", name:"Filter option highlight",
   use:"Picking filter values from a fixed list: loan grade, tenor, status, bank.",
   avoid:"Free-text search. Use a search field with suggestions instead.",
   trigger:"Pointer moves over an option, or arrow keys move through the list.",
@@ -108,7 +108,7 @@ const PATTERNS = [
 .mi-opts:focus-visible{outline:2px solid var(--ink);outline-offset:2px}`
 },
 {
-  id:"load", cat:"Buttons and actions", name:"Loading to success button",
+  id:"loading-button", cat:"Buttons and actions", name:"Loading to success button",
   use:"Any action that waits on a server: pay, disburse, submit, top up.",
   avoid:"Instant local actions. Use plain press feedback instead.",
   trigger:"Tap on the button.",
@@ -125,7 +125,7 @@ const PATTERNS = [
 @keyframes mi-rot{to{transform:rotate(360deg)}}`
 },
 {
-  id:"copy", cat:"Buttons and actions", name:"Copy to clipboard",
+  id:"copy-to-clipboard", cat:"Buttons and actions", name:"Copy to clipboard",
   use:"Virtual account numbers, referral codes, transaction IDs, API keys.",
   avoid:"Long text people would rather select themselves.",
   trigger:"Tap on the copy icon.",
@@ -144,7 +144,7 @@ const PATTERNS = [
 .mi-tip.is-on{opacity:1;transform:none}`
 },
 {
-  id:"switch", cat:"Selection", name:"Toggle switch",
+  id:"toggle-switch", cat:"Selection", name:"Toggle switch",
   use:"Settings that take effect immediately: auto-invest, notifications, biometric login.",
   avoid:"Choices that need a Save button. Use a checkbox there.",
   trigger:"Tap on the switch or its label.",
@@ -164,7 +164,7 @@ const PATTERNS = [
 .mi-switch:focus-visible{outline:2px solid var(--ink);outline-offset:2px}`
 },
 {
-  id:"check", cat:"Selection", name:"Checkbox draw",
+  id:"checkbox", cat:"Selection", name:"Checkbox draw",
   use:"Consent, terms agreement, multi-select lists.",
   avoid:"Single on/off settings that apply instantly. Use a switch.",
   trigger:"Tap on the box or its label.",
@@ -183,7 +183,7 @@ const PATTERNS = [
 .mi-check input:focus-visible+.box{outline:2px solid var(--ink);outline-offset:2px}`
 },
 {
-  id:"seg", cat:"Selection", name:"Segmented control",
+  id:"segmented-control", cat:"Selection", name:"Segmented control",
   use:"Switching views of the same data: 1M / 3M / 1Y, Active / Repaid, list / grid.",
   avoid:"More than 5 options, or options that go to different pages.",
   trigger:"Tap on an option.",
@@ -212,7 +212,7 @@ const PATTERNS = [
 .mi-toast.is-open{opacity:1;visibility:visible;transform:none;transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out),visibility 0s}`
 },
 {
-  id:"sheet", cat:"Enter and exit", name:"Bottom sheet",
+  id:"bottom-sheet", cat:"Enter and exit", name:"Bottom sheet",
   use:"Picking from a short list on mobile: bank, tenor, payment method.",
   avoid:"Long forms or flows with several steps. Use a full screen.",
   trigger:"Tap on a field or button that opens choices.",
@@ -228,7 +228,7 @@ const PATTERNS = [
 .mi-sheet.is-open{transform:none;transition:transform var(--dur-slow) var(--ease-out)}`
 },
 {
-  id:"menu", cat:"Enter and exit", name:"Dropdown menu",
+  id:"dropdown-menu", cat:"Enter and exit", name:"Dropdown menu",
   use:"Sort, filter and overflow menus attached to a button.",
   avoid:"Primary navigation on mobile. Use a sheet.",
   trigger:"Tap on the menu button.",
@@ -242,7 +242,7 @@ const PATTERNS = [
 .mi-menu.is-open{opacity:1;visibility:visible;transform:none;transition:opacity var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out),visibility 0s}`
 },
 {
-  id:"acc", cat:"Enter and exit", name:"Accordion expand",
+  id:"accordion", cat:"Enter and exit", name:"Accordion expand",
   use:"FAQs, fee breakdowns, optional detail under a summary.",
   avoid:"Content most people need. Show it open.",
   trigger:"Tap on the header row.",
@@ -259,7 +259,7 @@ const PATTERNS = [
 .mi-acc-h[aria-expanded=true]+.mi-acc-b{grid-template-rows:1fr}`
 },
 {
-  id:"modal", cat:"Enter and exit", name:"Confirmation dialog",
+  id:"confirmation-dialog", cat:"Enter and exit", name:"Confirmation dialog",
   use:"Destructive or costly actions: cancel funding, withdraw all, delete account.",
   avoid:"Routine confirmations. Too many dialogs train people to click through.",
   trigger:"Tap on a destructive action.",
@@ -275,7 +275,7 @@ const PATTERNS = [
 .mi-modal.is-open .mi-dialog{transform:none;transition:transform var(--dur-base) var(--ease-out)}`
 },
 {
-  id:"valid", cat:"Forms", name:"Inline validation",
+  id:"inline-validation", cat:"Forms", name:"Inline validation",
   use:"Fields with a format rule: NIK, phone, email, account number.",
   avoid:"Validating on every keystroke. For live checks while typing, use Validate when typing stops.",
   trigger:"Leaving the field (blur) or tapping submit.",
@@ -291,7 +291,7 @@ const PATTERNS = [
 @keyframes mi-shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}`
 },
 {
-  id:"float", cat:"Forms", name:"Floating label",
+  id:"floating-label", cat:"Forms", name:"Floating label",
   use:"Dense forms where space is tight but labels must stay visible.",
   avoid:"Long labels that would not fit when shrunk.",
   trigger:"Focus on the field, or the field has a value.",
@@ -307,7 +307,7 @@ const PATTERNS = [
 .mi-float input:focus+label,.mi-float input:not(:placeholder-shown)+label{transform:translateY(-9px) scale(.78);color:var(--ink)}`
 },
 {
-  id:"pause", cat:"Forms", name:"Validate when typing stops",
+  id:"validate-on-pause", cat:"Forms", name:"Validate when typing stops",
   use:"Checks people want before moving on: bank account name lookup, referral code, NIK already registered.",
   avoid:"Simple format rules that can wait for blur, and paid lookups fired on every pause without a rate limit.",
   trigger:"No keystroke for 700ms, a paste, or leaving the field.",
@@ -326,7 +326,7 @@ const PATTERNS = [
 @keyframes mi-rot{to{transform:rotate(360deg)}}`
 },
 {
-  id:"otp", cat:"Forms", name:"OTP code input",
+  id:"otp-input", cat:"Forms", name:"OTP code input",
   use:"One-time codes from SMS, WhatsApp or email: login, transaction approval, changing a bank account.",
   avoid:"PINs people chose themselves (use a masked PIN pad), and codes longer than 8 characters.",
   trigger:"Screen opens with focus on the code field.",
@@ -350,7 +350,7 @@ const PATTERNS = [
 @keyframes mi-rot{to{transform:rotate(360deg)}}`
 },
 {
-  id:"money", cat:"Forms", name:"Amount input formatting",
+  id:"amount-input", cat:"Forms", name:"Amount input formatting",
   use:"Any Rupiah amount people type: top up, funding, withdrawal, loan amount.",
   avoid:"Account numbers, phone numbers and IDs. Separators there cause copy mistakes.",
   trigger:"Every keystroke, and taps on quick-pick chips.",
@@ -367,7 +367,7 @@ const PATTERNS = [
 .mi-money input{flex:1;width:100%;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:26px;font-weight:500;font-variant-numeric:tabular-nums}`
 },
 {
-  id:"skel", cat:"Loading and progress", name:"Skeleton loader",
+  id:"skeleton-loader", cat:"Loading and progress", name:"Skeleton loader",
   use:"Lists, cards and dashboards loading for more than ~300ms.",
   avoid:"Loads under 300ms (it only flashes) and actions on a single button.",
   trigger:"System, data requested.",
@@ -383,7 +383,7 @@ const PATTERNS = [
 @keyframes mi-fade{from{opacity:0}}`
 },
 {
-  id:"prog", cat:"Loading and progress", name:"Progress bar",
+  id:"progress-bar", cat:"Loading and progress", name:"Progress bar",
   use:"Uploads, multi-step processes, anything with a known percentage.",
   avoid:"Unknown duration. Use the indeterminate version or a spinner.",
   trigger:"System, while a task runs.",
@@ -400,7 +400,7 @@ const PATTERNS = [
 @keyframes mi-indet{from{transform:translateX(-100%)}to{transform:translateX(250%)}}`
 },
 {
-  id:"count", cat:"Loading and progress", name:"Number count-up",
+  id:"number-count-up", cat:"Loading and progress", name:"Number count-up",
   use:"A balance or total changing because of something that just happened: repayment received, top-up done.",
   avoid:"First page load (it looks like a slot machine), and numbers people must read exactly while they change.",
   trigger:"System, the value changes while on screen.",
@@ -415,7 +415,7 @@ const PATTERNS = [
 @keyframes mi-rise{0%{opacity:0;transform:translateY(6px)}20%,70%{opacity:1;transform:none}100%{opacity:0}}`
 },
 {
-  id:"like", cat:"Reactions and status", name:"Save to watchlist",
+  id:"save-to-watchlist", cat:"Reactions and status", name:"Save to watchlist",
   use:"Bookmark, favourite, watchlist, like.",
   avoid:"Serious actions. Bounce makes things feel playful.",
   trigger:"Tap on the icon.",
@@ -432,7 +432,7 @@ const PATTERNS = [
 @keyframes mi-pop{0%{transform:scale(.7)}100%{transform:scale(1)}}`
 },
 {
-  id:"badge", cat:"Reactions and status", name:"Badge bump",
+  id:"badge-bump", cat:"Reactions and status", name:"Badge bump",
   use:"Unread counts on notifications, inbox, cart.",
   avoid:"Counts that change every second. It becomes noise.",
   trigger:"System, the count goes up.",
@@ -447,7 +447,7 @@ const PATTERNS = [
 @keyframes mi-bump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}`
 },
 {
-  id:"ptr", cat:"Gestures", name:"Pull to refresh",
+  id:"pull-to-refresh", cat:"Gestures", name:"Pull to refresh",
   use:"Mobile feeds and lists where new items arrive: transactions, notifications, loan marketplace. Apps have no browser refresh button.",
   avoid:"Desktop web, screens without a list at the top, and data that already updates live. Never the only way to refresh.",
   trigger:"Drag down while the list is scrolled to the very top.",
@@ -469,7 +469,7 @@ const PATTERNS = [
 @keyframes mi-rot{to{transform:rotate(360deg)}}`
 },
 {
-  id:"reorder", cat:"Gestures", name:"Drag to reorder",
+  id:"drag-to-reorder", cat:"Gestures", name:"Drag to reorder",
   use:"Lists people order themselves: task queues, watchlists, saved bank accounts, dashboard widgets.",
   avoid:"Lists ordered by data (date, amount, risk). Give a sort menu instead. Long lists without search.",
   trigger:"Press and drag the grip handle.",
@@ -488,7 +488,7 @@ const PATTERNS = [
 .mi-grip:focus-visible{outline:2px solid var(--accent)}`
 },
 {
-  id:"swipe", cat:"Gestures", name:"Swipe to reveal actions",
+  id:"swipe-actions", cat:"Gestures", name:"Swipe to reveal actions",
   use:"One quick action on mobile list rows: archive a notification, mark as read, remove from watchlist.",
   avoid:"The only path to an action, anything that moves money, and desktop.",
   trigger:"Horizontal swipe left on a row.",
