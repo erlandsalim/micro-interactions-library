@@ -6,6 +6,43 @@ const DEMOS = {
 press() {},
 lift() {},
 
+row() {
+  const t = document.querySelector("#d-rows"), m = document.querySelector("#d-rowmsg");
+  const pick = r => {
+    t.querySelectorAll(".mi-row").forEach(x => x.setAttribute("aria-selected", x === r));
+    m.textContent = `Selected ${r.cells[0].textContent} · ${r.cells[1].textContent} for ${r.cells[2].textContent}`;
+  };
+  t.addEventListener("click", e => {
+    const r = e.target.closest(".mi-row"); if (!r) return;
+    if (String(window.getSelection()).length) return;
+    pick(r);
+  });
+  t.addEventListener("keydown", e => {
+    const r = e.target.closest(".mi-row"); if (!r) return;
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(r); }
+  });
+},
+
+opt() {
+  const box = document.querySelector("#d-opts"), m = document.querySelector("#d-optmsg");
+  const opts = [...box.querySelectorAll(".mi-opt")], usable = opts.filter(o => o.getAttribute("aria-disabled") !== "true");
+  let act = null;
+  const light = o => { opts.forEach(x => x.classList.toggle("is-active", x === o)); act = o; if (o) { box.setAttribute("aria-activedescendant", o.id); o.scrollIntoView({ block: "nearest" }); } };
+  const count = () => { const n = usable.filter(o => o.getAttribute("aria-selected") === "true").reduce((a, o) => a + +o.dataset.n, 0); m.textContent = n ? `Showing ${n} loans` : "No grade picked, showing all 57 loans"; };
+  const toggle = o => { if (!o || o.getAttribute("aria-disabled") === "true") return; o.setAttribute("aria-selected", o.getAttribute("aria-selected") !== "true"); count(); };
+  box.addEventListener("mousemove", e => { const o = e.target.closest(".mi-opt"); if (o && o !== act && usable.includes(o)) light(o); });
+  box.addEventListener("mouseleave", () => { if (document.activeElement !== box) light(null); });
+  box.addEventListener("click", e => { const o = e.target.closest(".mi-opt"); if (o) { box.focus(); toggle(o); } });
+  box.addEventListener("keydown", e => {
+    const i = usable.indexOf(act);
+    if (e.key === "ArrowDown") { e.preventDefault(); light(usable[Math.min(usable.length - 1, i + 1)]); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); light(usable[Math.max(0, i - 1)]); }
+    else if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(act); }
+  });
+  box.addEventListener("focus", () => { if (!act) light(usable[0]); });
+  box.addEventListener("blur", () => light(null));
+},
+
 load() {
   const $ = s => document.querySelector(s);
   const L = $("#d-load"), M = $("#d-loadmsg");

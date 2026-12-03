@@ -1,6 +1,6 @@
 # Micro-interaction library
 
-19 small UI moments, like a button reacting when tapped or a bar sliding in instead of popping up, each with a live demo, a written spec and copy-paste CSS.
+21 small UI moments, like a button reacting when tapped or a bar sliding in instead of popping up, each with a live demo, a written spec and copy-paste CSS.
 
 **[Open the live demo](https://erlandsalim.github.io/micro-interactions-library/)**
 
@@ -12,6 +12,8 @@ Most micro-interaction collections give you the animation. This one also gives y
 | --- | --- | --- |
 | [Button press](interactions/press/) | Press and hover | Any tappable element: buttons, cards, list rows, icon buttons. |
 | [Hover lift](interactions/lift/) | Press and hover | Clickable cards and rows on desktop, so people know the whole block is a target. |
+| [Table row hover and select](interactions/row/) | Press and hover | Tables where clicking a row opens or selects it: loan lists, transactions, lender portfolios. |
+| [Filter option highlight](interactions/opt/) | Press and hover | Picking filter values from a fixed list: loan grade, tenor, status, bank. |
 | [Loading to success button](interactions/load/) | Buttons and actions | Any action that waits on a server: pay, disburse, submit, top up. |
 | [Copy to clipboard](interactions/copy/) | Buttons and actions | Virtual account numbers, referral codes, transaction IDs, API keys. |
 | [Toggle switch](interactions/switch/) | Selection | Settings that take effect immediately: auto-invest, notifications, biometric login. |

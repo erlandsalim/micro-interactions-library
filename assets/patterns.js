@@ -68,6 +68,45 @@ const PATTERNS = [
 @media (hover:hover){.mi-lift:hover{transform:translateY(-2px);border-color:var(--ink)}}`
 },
 {
+  id:"row", cat:"Press and hover", name:"Table row hover and select",
+  use:"Tables where clicking a row opens or selects it: loan lists, transactions, lender portfolios.",
+  avoid:"Read-only tables. A hover highlight on rows that do nothing promises an action that never comes.",
+  trigger:"Pointer enters a row (hover); click, tap or Enter on a row (select).",
+  rules:["Hover tints the whole row and a chevron slides in at the end, so the row reads as one target.","Click selects the row: a stronger tint plus a check, and the detail area updates.","Hover and selected look different, so people can tell where they are pointing from what they picked.","Every row is focusable; Enter or Space selects, and the focus ring matches the hover tint."],
+  feedback:"Row tint on hover, chevron on hover, stronger tint and check on select.",
+  edge:["Text selection: a drag inside a row selects text and does not trigger the row.","Links or buttons inside a row keep their own action and do not select the row.","Touch screens have no hover: show the chevron on every row instead.","Multi-select tables use a checkbox column, not row clicks alone."],
+  timing:"Hover --dur-instant, chevron and select --dur-fast, --ease-out",
+  a11y:"Essential. Tint and check carry the state; aria-selected on the row.",
+  demo:`<div class="col wide"><table class="mi-table" id="d-rows"><thead><tr><th>Loan</th><th>Rate</th><th>Tenor</th><th></th></tr></thead><tbody><tr class="mi-row" tabindex="0" aria-selected="false"><td>A2C-1042</td><td class="num">12.5%</td><td>6 mo</td><td class="go"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></td></tr><tr class="mi-row" tabindex="0" aria-selected="false"><td>A2C-1043</td><td class="num">14.0%</td><td>12 mo</td><td class="go"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></td></tr><tr class="mi-row" tabindex="0" aria-selected="false"><td>A2C-1047</td><td class="num">11.2%</td><td>3 mo</td><td class="go"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></td></tr></tbody></table><p class="msg" id="d-rowmsg" role="status">Hover a row, then click to select it.</p></div>`,
+  css:`.mi-row{cursor:pointer;transition:background-color var(--dur-instant) var(--ease-out)}
+.mi-row .go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;opacity:0;transform:translateX(-4px);transition:opacity var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
+@media (hover:hover){.mi-row:hover{background:var(--well)}.mi-row:hover .go svg{opacity:1;transform:none}}
+@media (hover:none){.mi-row .go svg{opacity:1;transform:none}}
+.mi-row[aria-selected=true]{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.mi-row[aria-selected=true] .go svg{opacity:1;transform:none;color:var(--accent)}
+.mi-row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}`
+},
+{
+  id:"opt", cat:"Press and hover", name:"Filter option highlight",
+  use:"Picking filter values from a fixed list: loan grade, tenor, status, bank.",
+  avoid:"Free-text search. Use a search field with suggestions instead.",
+  trigger:"Pointer moves over an option, or arrow keys move through the list.",
+  rules:["The option under the pointer is highlighted; only one option is highlighted at a time.","Arrow keys move the same highlight, so mouse and keyboard users see one cursor.","Highlight is not selection: highlight is a background tint, selection is a filled checkbox.","Click, Space or Enter toggles the highlighted option and the result count updates right away.","Each option shows how many items it will match."],
+  feedback:"Instant background tint on the option being pointed at; checkbox fills on select; result count changes.",
+  edge:["Options with 0 matches are dimmed, skip the highlight and cannot be selected.","Long lists: the highlighted option scrolls into view when moved by keyboard.","Pointer leaving the list keeps the last keyboard highlight, so focus is never lost."],
+  timing:"Highlight --dur-instant, checkbox --dur-fast, --ease-out",
+  a11y:"Essential. role=listbox with aria-multiselectable and aria-activedescendant for the highlight.",
+  demo:`<div class="col wide"><span class="k">Loan grade</span><ul class="mi-opts" id="d-opts" role="listbox" aria-multiselectable="true" aria-label="Loan grade" tabindex="0"><li class="mi-opt" role="option" id="d-o1" aria-selected="false" data-n="12"><i class="ck"></i>Grade A<span class="n">12</span></li><li class="mi-opt" role="option" id="d-o2" aria-selected="true" data-n="27"><i class="ck"></i>Grade B<span class="n">27</span></li><li class="mi-opt" role="option" id="d-o3" aria-selected="false" data-n="18"><i class="ck"></i>Grade C<span class="n">18</span></li><li class="mi-opt" role="option" id="d-o4" aria-selected="false" aria-disabled="true" data-n="0"><i class="ck"></i>Grade D<span class="n">0</span></li></ul><p class="msg" id="d-optmsg" role="status">Showing 27 loans</p></div>`,
+  css:`.mi-opts{margin:0;padding:4px;list-style:none;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.mi-opt{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:7px;cursor:pointer;transition:background-color var(--dur-instant) var(--ease-out)}
+.mi-opt.is-active{background:var(--well)}
+.mi-opt .n{margin-left:auto;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.mi-opt .ck{width:18px;height:18px;flex:none;border:1.5px solid var(--track);border-radius:5px;transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
+.mi-opt[aria-selected=true] .ck{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--panel)}
+.mi-opt[aria-disabled=true]{opacity:.45;cursor:default}
+.mi-opts:focus-visible{outline:2px solid var(--ink);outline-offset:2px}`
+},
+{
   id:"load", cat:"Buttons and actions", name:"Loading to success button",
   use:"Any action that waits on a server: pay, disburse, submit, top up.",
   avoid:"Instant local actions. Use plain press feedback instead.",
