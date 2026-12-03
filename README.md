@@ -2,7 +2,7 @@
 
 Small UI moments, like a button reacting when tapped or a bar sliding in instead of popping up, each with a live demo, a written spec and copy-paste CSS.
 
-I made this as my own personal library as a product manager, but feel free to browse around and use this :)
+I made this as my personal library as a product manager, but feel free to browse around and use this :)
 
 **[Open the live demo](https://erlandsalim.github.io/micro-interactions-library/)**
 
