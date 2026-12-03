@@ -1,0 +1,8 @@
+/* Drag to reorder. Needs the variables from tokens.css. */
+.mi-sort{display:flex;flex-direction:column;gap:8px;width:min(320px,100%);margin:0;padding:0;list-style:none}
+.mi-sort li{display:grid;grid-template-columns:20px minmax(0,1fr) 36px;align-items:center;gap:8px;height:48px;padding:0 4px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);transition:transform var(--dur-base) var(--ease-move)}
+.mi-sort li.is-lift{position:relative;z-index:2;box-shadow:0 8px 24px rgba(10,12,14,.18);transition:box-shadow var(--dur-fast) var(--ease-out)}
+.mi-sort li.is-settle{box-shadow:none;transition:transform var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out)}
+.mi-sort.no-tr li{transition:none}
+.mi-grip{width:36px;height:40px;display:grid;place-items:center;border:0;border-radius:6px;background:none;color:var(--muted);cursor:grab;touch-action:none}
+.mi-grip:focus-visible{outline:2px solid var(--accent)}

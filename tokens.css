@@ -26,5 +26,5 @@
 }
 @media (prefers-reduced-motion:reduce){
   :root{--dur-fast:1ms;--dur-base:1ms;--dur-slow:1ms;--dur-slower:1ms;--dur-count:1ms}
-  .mi-shake,.mi-like.is-on svg,.mi-badge.is-bump{animation:none}
+  .mi-shake,.mi-like.is-on svg,.mi-badge.is-bump,.mi-otp span.is-fill,.mi-ptr-new{animation:none}
 }

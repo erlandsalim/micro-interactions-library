@@ -31,7 +31,7 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <h2>Spec</h2>
 <dl>
 <dt>Use for</dt><dd>Fields with a format rule: NIK, phone, email, account number.</dd>
-<dt>Avoid</dt><dd>Validating while someone is still typing their first attempt.</dd>
+<dt>Avoid</dt><dd>Validating on every keystroke. For live checks while typing, use Validate when typing stops.</dd>
 <dt>Trigger</dt><dd>Leaving the field (blur) or tapping submit.</dd>
 <dt>Rules</dt><dd><ul><li>Validate on blur and submit, not on every keystroke.</li><li>Error: border turns red, message appears under the field, a short shake on submit.</li><li>Clear the error as soon as the person edits.</li><li>Valid: show a quiet check.</li></ul></dd>
 <dt>Feedback</dt><dd>Red border plus a message that says how to fix it. Shake only draws the eye.</dd>

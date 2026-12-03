@@ -1,6 +1,6 @@
 # Micro-interaction library
 
-21 small UI moments, like a button reacting when tapped or a bar sliding in instead of popping up, each with a live demo, a written spec and copy-paste CSS.
+27 small UI moments, like a button reacting when tapped or a bar sliding in instead of popping up, each with a live demo, a written spec and copy-paste CSS.
 
 **[Open the live demo](https://erlandsalim.github.io/micro-interactions-library/)**
 
@@ -26,11 +26,17 @@ Most micro-interaction collections give you the animation. This one also gives y
 | [Confirmation dialog](interactions/modal/) | Enter and exit | Destructive or costly actions: cancel funding, withdraw all, delete account. |
 | [Inline validation](interactions/valid/) | Forms | Fields with a format rule: NIK, phone, email, account number. |
 | [Floating label](interactions/float/) | Forms | Dense forms where space is tight but labels must stay visible. |
+| [Validate when typing stops](interactions/pause/) | Forms | Checks people want before moving on: bank account name lookup, referral code, NIK already registered. |
+| [OTP code input](interactions/otp/) | Forms | One-time codes from SMS, WhatsApp or email: login, transaction approval, changing a bank account. |
+| [Amount input formatting](interactions/money/) | Forms | Any Rupiah amount people type: top up, funding, withdrawal, loan amount. |
 | [Skeleton loader](interactions/skel/) | Loading and progress | Lists, cards and dashboards loading for more than ~300ms. |
 | [Progress bar](interactions/prog/) | Loading and progress | Uploads, multi-step processes, anything with a known percentage. |
 | [Number count-up](interactions/count/) | Loading and progress | A balance or total changing because of something that just happened: repayment received, top-up done. |
 | [Save to watchlist](interactions/like/) | Reactions and status | Bookmark, favourite, watchlist, like. |
 | [Badge bump](interactions/badge/) | Reactions and status | Unread counts on notifications, inbox, cart. |
+| [Pull to refresh](interactions/ptr/) | Gestures | Mobile feeds and lists where new items arrive: transactions, notifications, loan marketplace. Apps have no browser refresh button. |
+| [Drag to reorder](interactions/reorder/) | Gestures | Lists people order themselves: task queues, watchlists, saved bank accounts, dashboard widgets. |
+| [Swipe to reveal actions](interactions/swipe/) | Gestures | One quick action on mobile list rows: archive a notification, mark as read, remove from watchlist. |
 
 ## How to use it
 
@@ -58,7 +64,7 @@ No frameworks, no build step to use it, no dependencies.
 | `--ease-move` | `cubic-bezier(.4,0,.2,1)` | Things moving on screen |
 | `--ease-spring` | `cubic-bezier(.34,1.56,.64,1)` | Playful reactions only |
 
-## The seven rules
+## The eight rules
 
 1. **Every animation answers a question.** What happened, where did it go, or is it working. If removing it loses nothing, remove it.
 2. **Exit faster than enter.** Ease-out at full duration coming in, ease-in at about 70% going out.
@@ -67,6 +73,7 @@ No frameworks, no build step to use it, no dependencies.
 5. **Never block input.** Only lock what would cause a double submit.
 6. **Respect reduced motion.** Feedback stays (color, text, icons). Movement, bounce and shake go.
 7. **Truth before delight.** Never show success before the server confirms it, especially with money.
+8. **Gestures always have a fallback.** Pull, drag and swipe are shortcuts. Each one needs a button, key or menu that does the same thing.
 
 ## Project structure
 
@@ -98,6 +105,7 @@ Suggestions and pull requests are welcome. A new pattern needs all the spec fiel
 
 - Dan Saffer, *Microinteractions* (O'Reilly), for the trigger, rules, feedback, loops and modes model used in every spec
 - Nielsen Norman Group articles on animation duration and purpose in UX
+- WCAG 2.2 success criteria 2.5.1 Pointer Gestures and 2.5.7 Dragging Movements, for the gesture fallbacks
 - Inspired by [silvvrodriguez/micro-interactions-library](https://github.com/silvvrodriguez/micro-interactions-library)
 
 Names, amounts and account numbers in the demos are sample data.

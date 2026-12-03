@@ -199,7 +199,202 @@ badge() {
   document.querySelector("#d-badgeb").addEventListener("click", () => {
     n++; bd.textContent = n > 99 ? "99+" : n; bd.classList.remove("is-bump"); void bd.offsetWidth; bd.classList.add("is-bump");
   });
+},
+
+pause() {
+  const f = document.querySelector("#d-acct"), m = document.querySelector("#d-acctm");
+  let wait, req = 0, last = "";
+  const set = (st, html) => { m.dataset.st = st; m.innerHTML = html; st === "err" ? f.setAttribute("aria-invalid", "true") : f.removeAttribute("aria-invalid"); };
+  const check = final => {
+    clearTimeout(wait);
+    const v = f.value.replace(/[\s-]/g, "");
+    if (!v) return set("", "");
+    if (/\D/.test(v)) return set("err", "Numbers only. Remove letters or symbols.");
+    if (v.length > 10) return set("err", `BCA account numbers have 10 digits. You entered ${v.length}.`);
+    if (v.length < 10) return final ? set("err", `BCA account numbers have 10 digits. You entered ${v.length}.`) : set("hint", `${10 - v.length} more digit${v.length === 9 ? "" : "s"}`);
+    if (v === last && m.dataset.st) return;
+    last = v; const id = ++req;
+    set("busy", '<span class="mi-spin"></span>Checking account');
+    setTimeout(() => {
+      if (id !== req) return; // a newer keystroke happened; ignore this old answer
+      v === "0000000000" ? set("err", "No BCA account with this number. Check and try again.") : set("ok", "Account holder: RINA HARTONO");
+    }, MI.T(900));
+  };
+  f.addEventListener("input", () => { req++; last = ""; if (m.dataset.st !== "hint") set("", ""); clearTimeout(wait); wait = setTimeout(() => check(false), MI.T(700)); });
+  f.addEventListener("paste", () => setTimeout(() => check(false), 0));
+  f.addEventListener("blur", () => check(true));
+},
+
+otp() {
+  const input = document.querySelector("#d-otpi"), box = document.querySelector("#d-otp"), msg = document.querySelector("#d-otpm"), resend = document.querySelector("#d-otpr");
+  const cells = [...box.querySelectorAll("span")], HINT = "Demo code: 123456";
+  let tries = 3, timer, started = false;
+  const draw = () => {
+    const v = input.value;
+    cells.forEach((c, i) => {
+      const had = c.textContent; c.textContent = v[i] || "";
+      c.classList.toggle("is-cur", document.activeElement === input && i === Math.min(v.length, 5));
+      if (v[i] && !had) { c.classList.remove("is-fill"); void c.offsetWidth; c.classList.add("is-fill"); }
+    });
+  };
+  const say = (t, color) => { msg.style.color = color || ""; msg.innerHTML = t; };
+  const countdown = () => {
+    let s = 30; clearInterval(timer);
+    const tick = () => {
+      if (s <= 0) { clearInterval(timer); resend.disabled = false; resend.textContent = "Resend code"; }
+      else { resend.disabled = true; resend.textContent = `Resend code in 0:${String(s).padStart(2, "0")}`; s--; }
+    };
+    tick(); timer = setInterval(tick, 1000);
+  };
+  input.addEventListener("focus", () => { if (!started) { started = true; countdown(); } const n = input.value.length; input.setSelectionRange(n, n); draw(); });
+  input.addEventListener("blur", draw);
+  input.addEventListener("input", () => {
+    input.value = input.value.replace(/\D/g, "").slice(0, 6);
+    if (box.dataset.st === "err") { box.dataset.st = ""; say(HINT); }
+    draw();
+    if (input.value.length < 6) return;
+    const v = input.value; box.dataset.st = "busy"; input.disabled = true; say('<span class="mi-spin"></span> Verifying');
+    setTimeout(() => {
+      if (v === "123456") {
+        box.dataset.st = "ok"; say("Verified", "var(--ok)");
+        setTimeout(() => { input.disabled = false; input.value = ""; box.dataset.st = ""; say(HINT); draw(); }, MI.T(2500));
+        return;
+      }
+      tries--; box.dataset.st = "err"; box.classList.remove("mi-shake"); void box.offsetWidth; box.classList.add("mi-shake"); input.value = "";
+      if (tries > 0) { input.disabled = false; say(`Wrong code. ${tries} ${tries > 1 ? "tries" : "try"} left.`, "var(--err)"); input.focus(); }
+      else say("Too many wrong codes. Request a new one.", "var(--err)");
+      draw();
+    }, MI.T(800));
+  });
+  resend.addEventListener("click", () => { tries = 3; input.disabled = false; input.value = ""; box.dataset.st = ""; say("New code sent. " + HINT); draw(); countdown(); input.focus(); });
+},
+
+money() {
+  const f = document.querySelector("#d-amt"), m = document.querySelector("#d-amtm");
+  const BAL = 125400000, DEF = "Min Rp 100.000 · Balance Rp 125.400.000", fmt = n => n.toLocaleString("id-ID");
+  const check = final => {
+    const n = +f.value.replace(/\D/g, "") || 0, over = n > BAL, low = final && n > 0 && n < 100000;
+    over || low ? f.setAttribute("aria-invalid", "true") : f.removeAttribute("aria-invalid");
+    m.style.color = over || low ? "var(--err)" : "";
+    m.textContent = over ? "More than your balance of Rp 125.400.000" : low ? "Minimum is Rp 100.000" : n ? `You will fund Rp ${fmt(n)}` + (n < 100000 ? " · min Rp 100.000" : "") : DEF;
+  };
+  f.addEventListener("input", () => {
+    const s = f.value.replace(/,\d{0,2}$/, "");                        // drop ",00" decimals from pasted amounts
+    const before = s.slice(0, f.selectionStart).replace(/\D/g, "").length; // digits left of the caret
+    const d = s.replace(/\D/g, "").replace(/^0+/, "").slice(0, 13);
+    f.value = d ? fmt(+d) : "";
+    let p = 0, c = 0; while (p < f.value.length && c < before) { if (/\d/.test(f.value[p])) c++; p++; }
+    f.setSelectionRange(p, p); check(false);
+  });
+  f.addEventListener("blur", () => check(true));
+  document.querySelectorAll("[data-amt]").forEach(b => b.addEventListener("click", () => { f.value = fmt(b.dataset.amt === "max" ? BAL : +b.dataset.amt); check(false); }));
+},
+
+ptr() {
+  const frame = document.querySelector("#d-ptr"), list = document.querySelector("#d-ptrl"), ind = frame.querySelector(".mi-ptr-ind"), icon = ind.firstElementChild, status = document.querySelector("#d-ptrs");
+  const row = r => `<div class="lr"><i class="av"></i><div class="t"><b>${r[0]}</b><span>${r[1]}</span></div><span class="k">${r[2]}</span></div>`;
+  list.innerHTML = [["Rina Hartono", "Repaid Rp 2.150.000", "2m"], ["CV Maju Jaya", "Funded Rp 25.000.000", "1h"], ["Budi Santoso", "Repaid Rp 980.000", "3h"], ["Toko Sumber Rezeki", "Funded Rp 7.500.000", "5h"], ["Dewi Lestari", "Repaid Rp 1.200.000", "1d"]].map(row).join("");
+  const NEW = [["PT Sinar Abadi", "Funded Rp 15.000.000", "now"], ["Agus Pratama", "Repaid Rp 640.000", "now"], ["Sari Wulandari", "Repaid Rp 3.400.000", "now"]];
+  const THRESHOLD = 64, MAX = 96;
+  let y0 = null, d = 0, busy = false, n = 0;
+  const set = (dist, dragging) => {
+    d = dist; frame.classList.toggle("is-drag", !!dragging);
+    list.style.transform = dist ? `translateY(${dist}px)` : "";
+    ind.style.transform = `translate(-50%,${dist - 44}px)`; ind.style.opacity = Math.min(1, dist / THRESHOLD);
+    if (!busy) icon.style.transform = `rotate(${Math.min(1, dist / THRESHOLD) * 300}deg)`;
+    ind.classList.toggle("is-ready", dist >= THRESHOLD);
+  };
+  const refresh = () => {
+    if (busy) return; busy = true; frame.scrollTop = 0;
+    ind.classList.add("is-busy"); set(THRESHOLD - 8); list.setAttribute("aria-busy", "true"); status.textContent = "Refreshing…";
+    setTimeout(() => {
+      list.insertAdjacentHTML("afterbegin", row(NEW[n++ % NEW.length])); list.firstElementChild.classList.add("mi-ptr-new");
+      list.setAttribute("aria-busy", "false"); ind.classList.remove("is-busy"); busy = false; set(0);
+      status.textContent = "Updated just now · 1 new";
+    }, MI.T(1200));
+  };
+  const move = (y, e) => {
+    if (y0 === null) return; const dy = y - y0;
+    if (dy <= 0) { if (d) set(0, true); return; }
+    if (e.cancelable) e.preventDefault();
+    set(Math.min(MAX, dy * .5), true); // half speed = resistance
+  };
+  const end = () => { if (y0 === null) return; y0 = null; d >= THRESHOLD ? refresh() : set(0); };
+  frame.addEventListener("touchstart", e => { if (!busy && frame.scrollTop <= 0) y0 = e.touches[0].clientY; }, { passive: true });
+  frame.addEventListener("touchmove", e => move(e.touches[0].clientY, e), { passive: false });
+  frame.addEventListener("touchend", end); frame.addEventListener("touchcancel", end);
+  frame.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse" || busy || frame.scrollTop > 0) return; y0 = e.clientY; e.preventDefault(); });
+  addEventListener("pointermove", e => { if (e.pointerType === "mouse") move(e.clientY, e); });
+  addEventListener("pointerup", e => { if (e.pointerType === "mouse") end(); });
+  document.querySelector("#d-ptrb").addEventListener("click", refresh);
+},
+
+reorder() {
+  const list = document.querySelector("#d-ro"), status = document.querySelector("#d-ros");
+  const GRIP = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
+  list.innerHTML = ["Verify KTP", "Check credit score", "Approve limit", "Send agreement"].map((t, i) => `<li data-n="${t}"><span class="k num">${i + 1}</span><span>${t}</span><button class="mi-grip" aria-label="Move ${t}. Use arrow keys.">${GRIP}</button></li>`).join("");
+  const announce = it => { const a = [...list.children]; a.forEach((x, j) => x.firstElementChild.textContent = j + 1); status.textContent = `${it.dataset.n} moved to position ${a.indexOf(it) + 1} of ${a.length}`; };
+  let drag = null;
+  list.addEventListener("pointerdown", e => {
+    const h = e.target.closest(".mi-grip"); if (!h || drag) return; e.preventDefault();
+    const it = h.closest("li"), items = [...list.children], i = items.indexOf(it);
+    drag = { it, items, i, to: i, y0: e.clientY, step: it.offsetHeight + 8 };
+    h.setPointerCapture(e.pointerId); it.classList.add("is-lift");
+  });
+  list.addEventListener("pointermove", e => {
+    if (!drag) return; const { it, items, i, step } = drag, dy = e.clientY - drag.y0;
+    it.style.transform = `translateY(${dy}px) scale(1.02)`;
+    const to = Math.max(0, Math.min(items.length - 1, i + Math.round(dy / step)));
+    if (to === drag.to) return; drag.to = to;
+    items.forEach((x, j) => { if (x !== it) x.style.transform = i < j && j <= to ? `translateY(${-step}px)` : to <= j && j < i ? `translateY(${step}px)` : ""; });
+  });
+  const drop = () => {
+    if (!drag) return; const { it, items, i, to, step } = drag; drag = null;
+    it.classList.add("is-settle"); it.style.transform = `translateY(${(to - i) * step}px)`;
+    setTimeout(() => {
+      list.classList.add("no-tr"); items.forEach(x => x.style.transform = ""); it.classList.remove("is-lift", "is-settle");
+      if (to !== i) list.insertBefore(it, to > i ? items[to].nextSibling : items[to]);
+      void list.offsetWidth; list.classList.remove("no-tr");
+      if (to !== i) announce(it);
+    }, MI.T(220));
+  };
+  list.addEventListener("pointerup", drop); list.addEventListener("pointercancel", drop);
+  list.addEventListener("keydown", e => {
+    const h = e.target.closest(".mi-grip"); if (!h || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return; e.preventDefault();
+    const it = h.closest("li"), prev = it.previousElementSibling, next = it.nextElementSibling;
+    if (e.key === "ArrowUp" && prev) list.insertBefore(it, prev); else if (e.key === "ArrowDown" && next) list.insertBefore(next, it); else return;
+    h.focus(); announce(it);
+  });
+},
+
+swipe() {
+  const list = document.querySelector("#d-swp"), status = document.querySelector("#d-swps"), W = 88;
+  list.innerHTML = [["Repayment received", "Rp 2.150.000 from Rina Hartono"], ["New loan on marketplace", "CV Maju Jaya · 12.5% p.a."], ["Agreement signed", "Loan A2C-1042"]].map(r => `<div class="mi-swipe"><div><button class="act">Archive</button><div class="fg"><b>${r[0]}</b><span>${r[1]}</span></div></div></div>`).join("");
+  const set = (r, open) => { r.classList.toggle("is-open", open); const f = r.querySelector(".fg"); f.classList.remove("is-drag"); f.style.transform = open ? `translateX(${-W}px)` : ""; };
+  list.querySelectorAll(".mi-swipe").forEach(r => {
+    const f = r.querySelector(".fg"); let x0 = null, ox = 0, dx = 0;
+    f.addEventListener("pointerdown", e => {
+      x0 = e.clientX; ox = dx = r.classList.contains("is-open") ? -W : 0; f.setPointerCapture(e.pointerId);
+      list.querySelectorAll(".mi-swipe.is-open").forEach(o => { if (o !== r) set(o, false); });
+    });
+    f.addEventListener("pointermove", e => {
+      if (x0 === null) return; let x = ox + e.clientX - x0;
+      if (x > 0) x = 0; if (x < -W) x = -W + (x + W) * .3; // resistance past the action
+      dx = x; f.classList.add("is-drag"); f.style.transform = `translateX(${x}px)`;
+    });
+    const up = () => { if (x0 === null) return; x0 = null; set(r, Math.abs(dx - ox) < 4 ? false : dx < -W / 2); };
+    f.addEventListener("pointerup", up); f.addEventListener("pointercancel", up);
+    const act = r.querySelector(".act");
+    act.addEventListener("focus", () => set(r, true));
+    act.addEventListener("click", () => {
+      const next = r.nextSibling; r.classList.add("is-gone");
+      const t = setTimeout(() => { r.remove(); r.classList.remove("is-gone"); set(r, false); }, MI.T(240));
+      status.innerHTML = 'Archived. <button class="lnk">Undo</button>';
+      status.querySelector("button").onclick = () => { clearTimeout(t); if (!r.parentNode) list.insertBefore(r, next && next.parentNode === list ? next : null); r.classList.remove("is-gone"); set(r, false); status.textContent = "Restored"; };
+    });
+  });
 }
+
 };
 
 if (typeof module !== "undefined") module.exports = { DEMOS };

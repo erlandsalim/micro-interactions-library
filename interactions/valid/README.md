@@ -5,7 +5,7 @@
 
 - **Category:** Forms
 - **Use for:** Fields with a format rule: NIK, phone, email, account number.
-- **Avoid:** Validating while someone is still typing their first attempt.
+- **Avoid:** Validating on every keystroke. For live checks while typing, use Validate when typing stops.
 - **Trigger:** Leaving the field (blur) or tapping submit.
 - **Feedback:** Red border plus a message that says how to fix it. Shake only draws the eye.
 - **Timing:** `Shake --dur-slow --ease-move`

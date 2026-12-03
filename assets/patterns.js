@@ -25,7 +25,7 @@ const TOKENS_CSS = `:root{
 }
 @media (prefers-reduced-motion:reduce){
   :root{--dur-fast:1ms;--dur-base:1ms;--dur-slow:1ms;--dur-slower:1ms;--dur-count:1ms}
-  .mi-shake,.mi-like.is-on svg,.mi-badge.is-bump{animation:none}
+  .mi-shake,.mi-like.is-on svg,.mi-badge.is-bump,.mi-otp span.is-fill,.mi-ptr-new{animation:none}
 }`;
 
 const RULES = [
@@ -35,7 +35,8 @@ const RULES = [
   ["Frequency shortens it", "Something seen 50 times a day gets the shortest, quietest version."],
   ["Never block input", "People can keep tapping while things move. Only lock what would cause a double submit."],
   ["Respect reduced motion", "Feedback stays (color, text, icons). Movement, bounce and shake go."],
-  ["Truth before delight", "Never show success before the server confirms it, especially with money."]
+  ["Truth before delight", "Never show success before the server confirms it, especially with money."],
+  ["Gestures always have a fallback", "Pull, drag and swipe are shortcuts. Each one needs a button, key or menu that does the same thing."]
 ];
 
 const PATTERNS = [
@@ -276,7 +277,7 @@ const PATTERNS = [
 {
   id:"valid", cat:"Forms", name:"Inline validation",
   use:"Fields with a format rule: NIK, phone, email, account number.",
-  avoid:"Validating while someone is still typing their first attempt.",
+  avoid:"Validating on every keystroke. For live checks while typing, use Validate when typing stops.",
   trigger:"Leaving the field (blur) or tapping submit.",
   rules:["Validate on blur and submit, not on every keystroke.","Error: border turns red, message appears under the field, a short shake on submit.","Clear the error as soon as the person edits.","Valid: show a quiet check."],
   feedback:"Red border plus a message that says how to fix it. Shake only draws the eye.",
@@ -304,6 +305,66 @@ const PATTERNS = [
 .mi-float input{width:100%;height:52px;padding:20px 12px 6px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--panel);color:var(--ink)}
 .mi-float label{position:absolute;left:12px;top:16px;color:var(--muted);transform-origin:left top;pointer-events:none;transition:transform var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
 .mi-float input:focus+label,.mi-float input:not(:placeholder-shown)+label{transform:translateY(-9px) scale(.78);color:var(--ink)}`
+},
+{
+  id:"pause", cat:"Forms", name:"Validate when typing stops",
+  use:"Checks people want before moving on: bank account name lookup, referral code, NIK already registered.",
+  avoid:"Simple format rules that can wait for blur, and paid lookups fired on every pause without a rate limit.",
+  trigger:"No keystroke for 700ms, a paste, or leaving the field.",
+  rules:["Reward early, punish late: confirm the moment the value is valid; show an error only when more typing cannot fix it, or on blur.","While the value is still too short, show a neutral hint ('3 more digits'), not a red error.","Any new keystroke clears the error and cancels the check in flight.","Remote checks show 'Checking account' inline and never block typing."],
+  feedback:"The line under the field moves from hint to checking to result. The border turns red only for real errors.",
+  edge:["An older response arriving after a newer one is ignored (track a request id).","Pasting a full value checks at once, no waiting.","Lookup service down: say so, let people continue, and check again on submit."],
+  timing:"Debounce 700ms; message change --dur-fast",
+  a11y:"Essential. Message in an aria-live=polite region; aria-invalid only while an error shows.",
+  demo:`<div class="col"><label class="lab" for="d-acct">BCA account number</label><input class="in mi-field" id="d-acct" inputmode="numeric" autocomplete="off" placeholder="10 digits" aria-describedby="d-acctm"><p class="mi-vmsg" id="d-acctm" role="status" data-st=""></p><span class="note">Type 0000000000 to see a not-found result.</span></div>`,
+  css:`.mi-vmsg{display:flex;align-items:center;gap:6px;min-height:1.5em;margin:0;font-size:14px;color:var(--muted);transition:color var(--dur-fast) var(--ease-out)}
+.mi-vmsg[data-st=err]{color:var(--err)}
+.mi-vmsg[data-st=ok]{color:var(--ok)}
+.mi-field{transition:border-color var(--dur-fast) var(--ease-out)}
+.mi-field[aria-invalid=true]{border-color:var(--err)}
+.mi-spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:mi-rot var(--dur-spin) linear infinite}
+@keyframes mi-rot{to{transform:rotate(360deg)}}`
+},
+{
+  id:"otp", cat:"Forms", name:"OTP code input",
+  use:"One-time codes from SMS, WhatsApp or email: login, transaction approval, changing a bank account.",
+  avoid:"PINs people chose themselves (use a masked PIN pad), and codes longer than 8 characters.",
+  trigger:"Screen opens with focus on the code field.",
+  rules:["One real input with autocomplete=one-time-code, drawn as 6 boxes, so SMS autofill and paste just work.","The box for the next digit is highlighted; each digit pops in lightly.","The 6th digit submits on its own, no button.","Wrong code: boxes turn red, shake and clear, with tries left in the message.","Resend stays disabled behind a 30s countdown, then becomes a link."],
+  feedback:"Highlight shows where the next digit goes. Color and message give the result.",
+  edge:["Pasted '123 456' or '123-456': keep the digits only.","Out of tries: lock the field and point to Resend.","Expired code says 'Code expired', not 'Wrong code'.","Leaving the app to read the SMS keeps typed digits when people return."],
+  timing:"Digit pop --dur-fast --ease-spring; shake --dur-slow",
+  a11y:"One input and one label, so screen readers hear one field, not six. Pop and shake off under reduced motion.",
+  demo:`<div class="col"><span class="k">Code sent to WhatsApp +62 812-••••-7890</span><div class="mi-otp" id="d-otp" data-st=""><input id="d-otpi" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="6-digit code" aria-describedby="d-otpm"><span></span><span></span><span></span><span></span><span></span><span></span></div><p class="msg" id="d-otpm" role="status">Demo code: 123456</p><button class="lnk" id="d-otpr">Resend code</button></div>`,
+  css:`.mi-otp{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,44px));gap:8px;width:min(304px,100%)}
+.mi-otp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:text}
+.mi-otp span{height:52px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:22px;font-weight:500;transition:border-color var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out)}
+.mi-otp span.is-cur{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.mi-otp span.is-fill{animation:mi-in var(--dur-fast) var(--ease-spring)}
+@keyframes mi-in{from{transform:scale(.8)}}
+.mi-otp[data-st=err] span{border-color:var(--err)}
+.mi-otp[data-st=ok] span{border-color:var(--ok);background:var(--ok-bg)}
+.mi-otp.mi-shake{animation:mi-shake var(--dur-slow) var(--ease-move)}
+@keyframes mi-shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.mi-spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:mi-rot var(--dur-spin) linear infinite}
+@keyframes mi-rot{to{transform:rotate(360deg)}}`
+},
+{
+  id:"money", cat:"Forms", name:"Amount input formatting",
+  use:"Any Rupiah amount people type: top up, funding, withdrawal, loan amount.",
+  avoid:"Account numbers, phone numbers and IDs. Separators there cause copy mistakes.",
+  trigger:"Every keystroke, and taps on quick-pick chips.",
+  rules:["Group thousands with dots as people type and keep the caret where it was.","Store the raw number; dots are for display only.","Large type, a fixed Rp prefix and the numeric keypad on mobile.","Hard limits (over balance) show at once because more typing cannot fix them. Minimums wait for blur.","Offer chips for common amounts and Max."],
+  feedback:"1000000 reads as 1.000.000 while typing, and the helper line repeats the full amount.",
+  edge:["Leading zeros are dropped.","Pasted 'Rp 1.500.000,00' keeps the digits before the comma.","Max is the balance minus any fee, not the raw balance."],
+  timing:"Formatting is instant; border color --dur-fast",
+  a11y:"Essential. Visible label, inputmode=numeric, errors linked with aria-describedby.",
+  demo:`<div class="col"><label class="lab" for="d-amt">Funding amount</label><div class="mi-money"><span>Rp</span><input id="d-amt" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="d-amtm"></div><div class="row"><button class="b" data-amt="1000000">1 jt</button><button class="b" data-amt="5000000">5 jt</button><button class="b" data-amt="max">Max</button></div><p class="msg" id="d-amtm" role="status">Min Rp 100.000 · Balance Rp 125.400.000</p></div>`,
+  css:`.mi-money{display:flex;align-items:center;gap:8px;width:100%;height:56px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);transition:border-color var(--dur-fast) var(--ease-out)}
+.mi-money:focus-within{border-color:var(--ink)}
+.mi-money:has(input[aria-invalid=true]){border-color:var(--err)}
+.mi-money span{color:var(--muted);font-size:20px}
+.mi-money input{flex:1;width:100%;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:26px;font-weight:500;font-variant-numeric:tabular-nums}`
 },
 {
   id:"skel", cat:"Loading and progress", name:"Skeleton loader",
@@ -384,6 +445,65 @@ const PATTERNS = [
   css:`.mi-badge{position:absolute;top:-4px;right:-6px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--accent);color:#fff;font-size:12px;line-height:20px;text-align:center}
 .mi-badge.is-bump{animation:mi-bump var(--dur-slow) var(--ease-spring)}
 @keyframes mi-bump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}`
+},
+{
+  id:"ptr", cat:"Gestures", name:"Pull to refresh",
+  use:"Mobile feeds and lists where new items arrive: transactions, notifications, loan marketplace. Apps have no browser refresh button.",
+  avoid:"Desktop web, screens without a list at the top, and data that already updates live. Never the only way to refresh.",
+  trigger:"Drag down while the list is scrolled to the very top.",
+  rules:["Starts only at scroll position 0; anywhere else it is a normal scroll.","Content follows the finger at half speed and stops at 96px.","The arrow turns with the pull and switches to the accent color at the 64px threshold.","Released past the threshold, the indicator stays and spins until data returns. Released before it, everything springs back.","New items fade in at the top and the status reads 'Updated just now'."],
+  feedback:"Pull distance, arrow rotation and the color change tell people how far is enough before they let go.",
+  edge:["Refresh fails: spring back, keep the old data, say 'Couldn't refresh. Pull to try again.'","Pulling again while refreshing does nothing.","Mobile browsers have their own pull to refresh: set overscroll-behavior-y:contain on the list.","Fast responses still show the spinner for at least 400ms so the gesture feels answered."],
+  timing:"No easing while pulling; spring back --dur-slow --ease-out; spinner --dur-spin",
+  a11y:"A gesture alone is not accessible: keep a Refresh button or auto-refresh. aria-busy on the list while loading.",
+  demo:`<div class="col"><div class="mi-ptr phone" id="d-ptr"><div class="mi-ptr-ind" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></div><div class="mi-ptr-list list" id="d-ptrl" aria-busy="false"></div></div><div class="row sb"><span class="msg" id="d-ptrs" role="status">Pull down · updated 5 min ago</span><button class="lnk" id="d-ptrb">Refresh</button></div></div>`,
+  css:`.mi-ptr{position:relative;overflow-y:auto;overscroll-behavior-y:contain}
+.mi-ptr-list{transition:transform var(--dur-slow) var(--ease-out)}
+.mi-ptr-ind{position:absolute;top:0;left:50%;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--panel);opacity:0;transform:translate(-50%,-44px);transition:transform var(--dur-slow) var(--ease-out),opacity var(--dur-slow) var(--ease-out)}
+.mi-ptr-ind svg{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+.mi-ptr-ind.is-ready svg,.mi-ptr-ind.is-busy svg{stroke:var(--accent)}
+.mi-ptr-ind.is-busy svg{animation:mi-rot var(--dur-spin) linear infinite}
+.mi-ptr.is-drag .mi-ptr-list,.mi-ptr.is-drag .mi-ptr-ind{transition:none}
+.mi-ptr-new{animation:mi-fade var(--dur-base) var(--ease-out)}
+@keyframes mi-fade{from{opacity:0}}
+@keyframes mi-rot{to{transform:rotate(360deg)}}`
+},
+{
+  id:"reorder", cat:"Gestures", name:"Drag to reorder",
+  use:"Lists people order themselves: task queues, watchlists, saved bank accounts, dashboard widgets.",
+  avoid:"Lists ordered by data (date, amount, risk). Give a sort menu instead. Long lists without search.",
+  trigger:"Press and drag the grip handle.",
+  rules:["On touch only the grip starts a drag, so the rest of the row still scrolls the list.","The held row lifts (scale 1.02 and a shadow) and follows the pointer with no easing.","Other rows slide aside to open the gap where it will land.","On release the row settles into the gap and the new order saves.","Keyboard: focus the grip and use the arrow keys to move one place."],
+  feedback:"The lift says 'you are holding it'; the moving gap says 'it will land here'.",
+  edge:["Dragging near the top or bottom of a scrolling list auto-scrolls it.","Save fails: the row animates back to its old place with a message.","Dropped outside the list: cancel and return to the start.","Rows with different heights: shift by each row's own height."],
+  timing:"Lift --dur-fast; neighbours --dur-base --ease-move; settle --dur-base --ease-out",
+  a11y:"Dragging needs a non-drag alternative (WCAG 2.5.7): arrow keys or Move up/Move down in a menu. Announce the new position.",
+  demo:`<div class="col"><ol class="mi-sort" id="d-ro"></ol><p class="msg" id="d-ros" role="status">Drag a grip, or focus it and press the arrow keys.</p></div>`,
+  css:`.mi-sort{display:flex;flex-direction:column;gap:8px;width:min(320px,100%);margin:0;padding:0;list-style:none}
+.mi-sort li{display:grid;grid-template-columns:20px minmax(0,1fr) 36px;align-items:center;gap:8px;height:48px;padding:0 4px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);transition:transform var(--dur-base) var(--ease-move)}
+.mi-sort li.is-lift{position:relative;z-index:2;box-shadow:0 8px 24px rgba(10,12,14,.18);transition:box-shadow var(--dur-fast) var(--ease-out)}
+.mi-sort li.is-settle{box-shadow:none;transition:transform var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out)}
+.mi-sort.no-tr li{transition:none}
+.mi-grip{width:36px;height:40px;display:grid;place-items:center;border:0;border-radius:6px;background:none;color:var(--muted);cursor:grab;touch-action:none}
+.mi-grip:focus-visible{outline:2px solid var(--accent)}`
+},
+{
+  id:"swipe", cat:"Gestures", name:"Swipe to reveal actions",
+  use:"One quick action on mobile list rows: archive a notification, mark as read, remove from watchlist.",
+  avoid:"The only path to an action, anything that moves money, and desktop.",
+  trigger:"Horizontal swipe left on a row.",
+  rules:["The row follows the finger sideways; vertical movement scrolls the list instead.","Released past half the action width, it snaps open; before that, it snaps closed.","One row open at a time; touching another row closes it.","Tapping the action collapses the row and offers Undo."],
+  feedback:"The action appears behind the row as it slides, so people see what they are about to do.",
+  edge:["Pulling past the action adds resistance instead of showing empty space.","Action fails: the row slides back and a toast explains.","Right-to-left languages swipe the other way."],
+  timing:"No easing while dragging; snap --dur-base --ease-out; collapse --dur-base --ease-in",
+  a11y:"Every swipe action must also work without a swipe: a menu, long press or the detail screen. Focusing the action reveals it.",
+  demo:`<div class="col"><div class="list" id="d-swp"></div><p class="msg" id="d-swps" role="status">Swipe a row left. With a mouse, drag it.</p></div>`,
+  css:`.mi-swipe{display:grid;grid-template-rows:1fr;transition:grid-template-rows var(--dur-base) var(--ease-in),opacity var(--dur-base) var(--ease-in)}
+.mi-swipe>div{position:relative;min-height:0;overflow:hidden;border-radius:10px}
+.mi-swipe .act{position:absolute;top:0;right:0;bottom:0;width:88px;border:0;background:var(--ink);color:var(--panel);font:inherit;font-size:14px;cursor:pointer}
+.mi-swipe .fg{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);touch-action:pan-y;user-select:none;cursor:grab;transition:transform var(--dur-base) var(--ease-out)}
+.mi-swipe .fg.is-drag{transition:none}
+.mi-swipe.is-gone{grid-template-rows:0fr;opacity:0}`
 }
 ];
 
