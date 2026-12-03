@@ -18,21 +18,24 @@
 <div class="head">
 <div>
 <h1>Micro-interaction library</h1>
-<p>19 small moments that make an interface feel responsive. Each one has a live demo, a spec you can paste into a PRD, and CSS you can copy as is. Every timing comes from the tokens on this scale.</p>
-<div class="links"><a class="cp" href="https://github.com/erlandsalim/micro-interactions-library">View on GitHub</a><a class="cp" href="#tokens">Get the tokens</a></div>
+<p>19 small moments that make an interface feel responsive. Each one has a live demo, a spec you can paste into a PRD, and CSS you can copy as is. Every timing comes from one shared set of tokens.</p>
+<div class="links"><a class="cp" href="https://github.com/erlandsalim/micro-interactions-library">View on GitHub</a><a class="cp" href="#tokens">Get the tokens</a><button class="cp tog mi-acc-h" id="speedtog" aria-expanded="false" aria-controls="speed">Timing and easing scale<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
 </div>
+</div>
+<div class="mi-acc-b" id="speed"><div>
 <div class="readout" aria-live="polite"><b id="ro">220ms</b><span id="rol">--dur-base · toggles, tabs, exits</span></div>
-</div>
 <div class="fig"><svg id="ruler" role="img" aria-label="Duration scale from 0 to 500 milliseconds with motion tokens marked"></svg></div>
 <div class="tokrow" id="toks" aria-label="Pick a duration"></div>
 <div class="lanes" id="lanes"></div>
 <div class="row" style="margin-top:16px"><button class="b pri" id="play">Play easings</button><span class="note">Same duration, four curves. Watch where each dot spends its time.</span></div>
+</div></div>
 </div>
 </header>
 
 <nav class="bar" aria-label="Library controls">
 <div class="wrap">
 <div class="cats" id="cats"></div>
+<button class="chip" id="expall" aria-pressed="false">Expand all specs</button>
 <label class="ctl"><button class="mi-switch" role="switch" aria-checked="true" id="motion"><span></span></button>Motion</label>
 <label class="ctl"><button class="mi-switch" role="switch" aria-checked="false" id="slow"><span></span></button>Slow-mo 3×</label>
 </div>

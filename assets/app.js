@@ -68,10 +68,12 @@ const li = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
 $("#grid").innerHTML = PATTERNS.map(p => `<article class="card" id="${p.id}" data-c="${esc(p.cat)}">
 <div class="ch"><h3><a href="#${p.id}">${esc(p.name)}</a></h3><span>${esc(p.cat)}</span></div>
 <div class="stage">${p.demo}</div>
-<div class="cb"><p class="use">${esc(p.use)} <em>Avoid: ${esc(p.avoid)}</em></p>
-<dl><dt>Trigger</dt><dd>${esc(p.trigger)}</dd><dt>Rules</dt><dd>${li(p.rules)}</dd><dt>Feedback</dt><dd>${esc(p.feedback)}</dd><dt>Edge cases</dt><dd>${li(p.edge)}</dd><dt>Timing</dt><dd><code>${esc(p.timing)}</code></dd><dt>Reduced motion</dt><dd>${esc(p.a11y)}</dd></dl>
+<div class="cb"><p class="use">${esc(p.use)}</p>
 <div class="acts"><button class="cp" data-spec="${p.id}">Copy spec</button><button class="cp" data-css="${p.id}">Copy CSS</button><a class="cp" href="interactions/${p.id}/">Open on its own</a><a class="cp" href="${REPO}${p.id}">Source</a></div>
-<details><summary>CSS</summary><pre>${esc(p.css)}</pre></details></div></article>`).join("");
+<button class="mi-acc-h more" aria-expanded="false" aria-controls="sp-${p.id}">Spec and CSS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="mi-acc-b" id="sp-${p.id}"><div><div class="spec"><p class="avoid">Avoid: ${esc(p.avoid)}</p>
+<dl><dt>Trigger</dt><dd>${esc(p.trigger)}</dd><dt>Rules</dt><dd>${li(p.rules)}</dd><dt>Feedback</dt><dd>${esc(p.feedback)}</dd><dt>Edge cases</dt><dd>${li(p.edge)}</dd><dt>Timing</dt><dd><code>${esc(p.timing)}</code></dd><dt>Reduced motion</dt><dd>${esc(p.a11y)}</dd></dl>
+<pre>${esc(p.css)}</pre></div></div></div></div></article>`).join("");
 
 const count = () => { $("#cnt").textContent = `Showing ${document.querySelectorAll(".card:not([hidden])").length} of ${PATTERNS.length}`; };
 count();
@@ -104,6 +106,25 @@ sl.addEventListener("click", () => {
   sl.setAttribute("aria-checked", on); K = on ? 3 : 1; root.style.setProperty("--mi-s", K);
 });
 
+/* collapsibles: spec panels and the timing scale */
+const setOpen = (btn, on) => {
+  btn.setAttribute("aria-expanded", on);
+  const panel = document.getElementById(btn.getAttribute("aria-controls"));
+  panel.inert = !on; panel.classList.toggle("is-open", on);
+};
+document.querySelectorAll(".more,#speedtog").forEach(b => setOpen(b, false));
+document.addEventListener("click", e => {
+  const b = e.target.closest(".more,#speedtog"); if (!b) return;
+  const on = b.getAttribute("aria-expanded") !== "true";
+  setOpen(b, on);
+  if (b.id === "speedtog" && on) { drawRuler(); setTimeout(play, 250); }
+});
+const ex = $("#expall");
+ex.addEventListener("click", () => {
+  const on = ex.getAttribute("aria-pressed") !== "true";
+  ex.setAttribute("aria-pressed", on); ex.textContent = on ? "Collapse all specs" : "Expand all specs";
+  document.querySelectorAll(".more").forEach(b => setOpen(b, on));
+});
+
 Object.values(DEMOS).forEach(fn => fn());
-setTimeout(play, 400);
 }
