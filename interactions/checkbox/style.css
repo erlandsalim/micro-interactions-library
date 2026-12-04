@@ -1,8 +1,43 @@
 /* Checkbox draw. Needs the variables from tokens.css. */
-.mi-check{display:inline-flex;align-items:center;gap:10px;cursor:pointer}
-.mi-check input{position:absolute;opacity:0;width:1px;height:1px}
-.mi-check .box{width:20px;height:20px;border:1.5px solid var(--track);border-radius:5px;display:grid;place-items:center;transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
-.mi-check svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.2;stroke-dasharray:16;stroke-dashoffset:16;transition:stroke-dashoffset var(--dur-base) var(--ease-out)}
-.mi-check input:checked+.box{background:var(--accent);border-color:var(--accent)}
-.mi-check input:checked+.box svg{stroke-dashoffset:0}
-.mi-check input:focus-visible+.box{outline:2px solid var(--ink);outline-offset:2px}
+.mi-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.mi-check input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.mi-check .box {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--track);
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  transition: background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out);
+}
+.mi-check svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.2;
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  transition: stroke-dashoffset var(--dur-base) var(--ease-out);
+}
+.mi-check input:checked+.box {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.mi-check input:checked+.box svg {
+  stroke-dashoffset: 0;
+}
+.mi-check input:focus-visible+.box {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}

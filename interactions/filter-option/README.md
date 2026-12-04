@@ -9,7 +9,7 @@
 - **Trigger:** Pointer moves over an option, or arrow keys move through the list.
 - **Feedback:** Instant background tint on the option being pointed at; checkbox fills on select; result count changes.
 - **Timing:** `Highlight --dur-instant, checkbox --dur-fast, --ease-out`
-- **Reduced motion:** Essential. role=listbox with aria-multiselectable and aria-activedescendant for the highlight.
+- **Accessibility:** Essential. role=listbox with aria-multiselectable and aria-activedescendant for the highlight.
 
 **Rules**
 
@@ -61,12 +61,52 @@
 ## CSS
 
 ```css
-.mi-opts{margin:0;padding:4px;list-style:none;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
-.mi-opt{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:7px;cursor:pointer;transition:background-color var(--dur-instant) var(--ease-out)}
-.mi-opt.is-active{background:var(--well)}
-.mi-opt .n{margin-left:auto;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.mi-opt .ck{width:18px;height:18px;flex:none;border:1.5px solid var(--track);border-radius:5px;transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
-.mi-opt[aria-selected=true] .ck{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--panel)}
-.mi-opt[aria-disabled=true]{opacity:.45;cursor:default}
-.mi-opts:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.mi-opts {
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.mi-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color var(--dur-instant) var(--ease-out);
+}
+.mi-opt.is-active {
+  background: var(--well);
+}
+.mi-opt .n {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.mi-opt .ck {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border: 1.5px solid var(--track);
+  border-radius: 5px;
+  transition: background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out);
+}
+.mi-opt[aria-selected=true] .ck {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 3px var(--panel);
+}
+.mi-opt[aria-disabled=true] {
+  opacity: .45;
+  cursor: default;
+}
+.mi-opts:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
 ```

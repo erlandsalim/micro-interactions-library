@@ -9,7 +9,7 @@
 - **Trigger:** Focus on the field, or the field has a value.
 - **Feedback:** Label moves to make room for typing, so context is never lost.
 - **Timing:** `--dur-fast, --ease-out`
-- **Reduced motion:** Essential label stays in the DOM and linked with for/id.
+- **Accessibility:** Essential label stays in the DOM and linked with for/id.
 
 **Rules**
 
@@ -40,8 +40,31 @@
 ## CSS
 
 ```css
-.mi-float{position:relative;width:min(280px,100%)}
-.mi-float input{width:100%;height:52px;padding:20px 12px 6px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--panel);color:var(--ink)}
-.mi-float label{position:absolute;left:12px;top:16px;color:var(--muted);transform-origin:left top;pointer-events:none;transition:transform var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
-.mi-float input:focus+label,.mi-float input:not(:placeholder-shown)+label{transform:translateY(-9px) scale(.78);color:var(--ink)}
+.mi-float {
+  position: relative;
+  width: min(280px,100%);
+}
+.mi-float input {
+  width: 100%;
+  height: 52px;
+  padding: 20px 12px 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  background: var(--panel);
+  color: var(--ink);
+}
+.mi-float label {
+  position: absolute;
+  left: 12px;
+  top: 16px;
+  color: var(--muted);
+  transform-origin: left top;
+  pointer-events: none;
+  transition: transform var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out);
+}
+.mi-float input:focus+label,.mi-float input:not(:placeholder-shown)+label {
+  transform: translateY(-9px) scale(.78);
+  color: var(--ink);
+}
 ```

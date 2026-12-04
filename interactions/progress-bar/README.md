@@ -9,7 +9,7 @@
 - **Trigger:** System, while a task runs.
 - **Feedback:** Bar fills plus a percentage; ends with a clear done state.
 - **Timing:** `--dur-slow --ease-move per update`
-- **Reduced motion:** Essential. role=progressbar with aria-valuenow.
+- **Accessibility:** Essential. role=progressbar with aria-valuenow.
 
 **Rules**
 
@@ -47,9 +47,32 @@
 ## CSS
 
 ```css
-.mi-bar{height:6px;border-radius:3px;background:var(--well);overflow:hidden}
-.mi-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width var(--dur-slow) var(--ease-move)}
-.mi-bar.is-done i{background:var(--ok)}
-.mi-bar.is-indet i{width:40%;animation:mi-indet 1.2s var(--ease-move) infinite}
-@keyframes mi-indet{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+.mi-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--well);
+  overflow: hidden;
+}
+.mi-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width var(--dur-slow) var(--ease-move);
+}
+.mi-bar.is-done i {
+  background: var(--ok);
+}
+.mi-bar.is-indet i {
+  width: 40%;
+  animation: mi-indet 1.2s var(--ease-move) infinite;
+}
+@keyframes mi-indet {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
 ```

@@ -9,7 +9,7 @@
 - **Trigger:** Tap on the header row.
 - **Feedback:** Panel unfolds from the header; chevron shows open or closed.
 - **Timing:** `--dur-base, --ease-move`
-- **Reduced motion:** Essential. aria-expanded on the header button.
+- **Accessibility:** Essential. aria-expanded on the header button.
 
 **Rules**
 
@@ -47,9 +47,26 @@
 ## CSS
 
 ```css
-.mi-acc-h svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;transition:transform var(--dur-base) var(--ease-move)}
-.mi-acc-h[aria-expanded=true] svg{transform:rotate(180deg)}
-.mi-acc-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur-base) var(--ease-move)}
-.mi-acc-b>div{overflow:hidden}
-.mi-acc-h[aria-expanded=true]+.mi-acc-b{grid-template-rows:1fr}
+.mi-acc-h svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: transform var(--dur-base) var(--ease-move);
+}
+.mi-acc-h[aria-expanded=true] svg {
+  transform: rotate(180deg);
+}
+.mi-acc-b {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-base) var(--ease-move);
+}
+.mi-acc-b>div {
+  overflow: hidden;
+}
+.mi-acc-h[aria-expanded=true]+.mi-acc-b {
+  grid-template-rows: 1fr;
+}
 ```

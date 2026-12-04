@@ -9,7 +9,7 @@
 - **Trigger:** Tap on the switch or its label.
 - **Feedback:** Knob position plus track color. Label text states the result.
 - **Timing:** `--dur-base, --ease-move`
-- **Reduced motion:** Essential. role=switch with aria-checked; color is never the only cue.
+- **Accessibility:** Essential. role=switch with aria-checked; color is never the only cue.
 
 **Rules**
 
@@ -45,12 +45,49 @@
 ## CSS
 
 ```css
-.mi-switch{position:relative;width:48px;height:28px;padding:0;border:0;border-radius:14px;background:var(--track);cursor:pointer;transition:background-color var(--dur-base) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
-.mi-switch span{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:#fff;transition:transform var(--dur-base) var(--ease-move),width var(--dur-fast) var(--ease-out)}
-.mi-switch[aria-checked=true]{background:var(--accent)}
-.mi-switch[aria-checked=true] span{transform:translateX(20px)}
-@media (hover:hover){.mi-switch:hover{box-shadow:0 0 0 4px color-mix(in srgb,var(--track) 40%,transparent)}.mi-switch[aria-checked=true]:hover{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}}
-.mi-switch:active span{width:27px}
-.mi-switch[aria-checked=true]:active span{transform:translateX(15px)}
-.mi-switch:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.mi-switch {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--track);
+  cursor: pointer;
+  transition: background-color var(--dur-base) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out);
+}
+.mi-switch span {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  background: #fff;
+  transition: transform var(--dur-base) var(--ease-move),width var(--dur-fast) var(--ease-out);
+}
+.mi-switch[aria-checked=true] {
+  background: var(--accent);
+}
+.mi-switch[aria-checked=true] span {
+  transform: translateX(20px);
+}
+@media (hover:hover) {
+  .mi-switch:hover {
+    box-shadow: 0 0 0 4px color-mix(in srgb,var(--track) 40%,transparent);
+  }
+  .mi-switch[aria-checked=true]:hover {
+    box-shadow: 0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent);
+  }
+}
+.mi-switch:active span {
+  width: 27px;
+}
+.mi-switch[aria-checked=true]:active span {
+  transform: translateX(15px);
+}
+.mi-switch:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
 ```

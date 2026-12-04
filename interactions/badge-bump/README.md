@@ -9,7 +9,7 @@
 - **Trigger:** System, the count goes up.
 - **Feedback:** Bump catches the eye without a sound or banner.
 - **Timing:** `--dur-slow --ease-spring`
-- **Reduced motion:** Bump removed under reduced motion; label says 'Notifications, 3 unread'.
+- **Accessibility:** Bump removed under reduced motion; label says 'Notifications, 3 unread'.
 
 **Rules**
 
@@ -45,7 +45,32 @@
 ## CSS
 
 ```css
-.mi-badge{position:absolute;top:-4px;right:-6px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--accent);color:#fff;font-size:12px;line-height:20px;text-align:center}
-.mi-badge.is-bump{animation:mi-bump var(--dur-slow) var(--ease-spring)}
-@keyframes mi-bump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.mi-badge {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+}
+.mi-badge.is-bump {
+  animation: mi-bump var(--dur-slow) var(--ease-spring);
+}
+@keyframes mi-bump {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
 ```

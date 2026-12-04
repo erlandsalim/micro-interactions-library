@@ -9,7 +9,7 @@
 - **Trigger:** System, data requested.
 - **Feedback:** Gentle pulse says 'content is coming, and it will look like this'.
 - **Timing:** `Pulse 1.35s loop, content fade --dur-base`
-- **Reduced motion:** Essential. aria-busy=true on the container while loading.
+- **Accessibility:** Essential. aria-busy=true on the container while loading. The pulse stops under reduced motion.
 
 **Rules**
 
@@ -41,8 +41,28 @@
 ## CSS
 
 ```css
-.mi-skel{height:12px;border-radius:6px;background:var(--well);animation:mi-pulse calc(var(--dur-slower) * 3) ease-in-out infinite}
-@keyframes mi-pulse{50%{opacity:.45}}
-.mi-fade-in{animation:mi-fade var(--dur-base) var(--ease-out)}
-@keyframes mi-fade{from{opacity:0}}
+.mi-skel {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--well);
+  animation: mi-pulse calc(var(--dur-slower) * 3) ease-in-out infinite;
+}
+@keyframes mi-pulse {
+  50% {
+    opacity: .45;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .mi-skel {
+    animation: none;
+  }
+}
+.mi-fade-in {
+  animation: mi-fade var(--dur-base) var(--ease-out);
+}
+@keyframes mi-fade {
+  from {
+    opacity: 0;
+  }
+}
 ```

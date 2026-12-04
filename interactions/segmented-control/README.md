@@ -9,7 +9,7 @@
 - **Trigger:** Tap on an option.
 - **Feedback:** Sliding highlight shows where you came from and where you are.
 - **Timing:** `--dur-base, --ease-move`
-- **Reduced motion:** Essential. aria-pressed on each option; arrow keys move between them.
+- **Accessibility:** Essential. aria-pressed on each option; arrow keys move between them.
 
 **Rules**
 
@@ -47,7 +47,30 @@
 ## CSS
 
 ```css
-.mi-seg{position:relative;display:inline-flex;padding:3px;border-radius:10px;background:var(--well)}
-.mi-seg button{position:relative;z-index:1;min-width:52px;padding:8px 12px;border:0;background:none;font:inherit;cursor:pointer}
-.mi-seg-ind{position:absolute;top:3px;bottom:3px;left:0;border-radius:8px;background:var(--panel);transition:transform var(--dur-base) var(--ease-move),width var(--dur-base) var(--ease-move)}
+.mi-seg {
+  position: relative;
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--well);
+}
+.mi-seg button {
+  position: relative;
+  z-index: 1;
+  min-width: 52px;
+  padding: 8px 12px;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.mi-seg-ind {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  border-radius: 8px;
+  background: var(--panel);
+  transition: transform var(--dur-base) var(--ease-move),width var(--dur-base) var(--ease-move);
+}
 ```

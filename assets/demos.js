@@ -66,6 +66,17 @@ const DEMOS = {
   });
 },
 
+"balance-hide"() {
+  const w = document.querySelector("#d-wal"), b = document.querySelector("#d-eye");
+  const set = on => { w.classList.toggle("is-masked", on); b.setAttribute("aria-pressed", on); };
+  let saved = "0"; try { saved = localStorage.getItem("mi-balance-hidden") || "0"; } catch (_) {}
+  w.classList.add("no-tr"); set(saved === "1"); void w.offsetWidth; w.classList.remove("no-tr"); // restore without animation
+  b.addEventListener("click", () => {
+    const on = b.getAttribute("aria-pressed") !== "true"; set(on);
+    try { localStorage.setItem("mi-balance-hidden", on ? "1" : "0"); } catch (_) {}
+  });
+},
+
 "toggle-switch"() {
   const S = document.querySelector("#d-sw");
   S.addEventListener("click", () => {
@@ -90,22 +101,32 @@ const DEMOS = {
 },
 
 toast() {
-  const toast = document.querySelector("#d-toast"); let t;
-  const close = () => toast.classList.remove("is-open");
-  const arm = () => { clearTimeout(t); t = setTimeout(close, MI.T(4000)); };
-  document.querySelector("#d-toastb").addEventListener("click", () => { toast.classList.add("is-open"); arm(); });
+  const toast = document.querySelector("#d-toast"), tb = document.querySelector("#d-toastb"); let t;
+  const close = () => { clearTimeout(t); toast.classList.remove("is-open"); };
+  const arm = () => { clearTimeout(t); if (!toast.matches(":focus-within")) t = setTimeout(close, MI.T(4000)); };
+  tb.addEventListener("click", () => { toast.classList.add("is-open"); arm(); });
   toast.addEventListener("mouseenter", () => clearTimeout(t));
   toast.addEventListener("mouseleave", arm);
-  document.querySelector("#d-undo").addEventListener("click", close);
+  toast.addEventListener("focusin", () => clearTimeout(t));
+  toast.addEventListener("focusout", e => { if (toast.classList.contains("is-open") && !toast.contains(e.relatedTarget)) arm(); });
+  document.querySelector("#d-undo").addEventListener("click", () => { const had = toast.contains(document.activeElement); close(); if (had) tb.focus(); });
 },
 
 "bottom-sheet"() {
-  const sh = document.querySelector("#d-sheet"), sc = document.querySelector("#d-scrim");
-  const set = on => { sh.classList.toggle("is-open", on); sc.classList.toggle("is-open", on); };
-  document.querySelector("#d-sheetb").addEventListener("click", () => set(true));
-  sc.addEventListener("click", () => set(false));
-  sh.addEventListener("click", e => { const b = e.target.closest("[data-bank]"); if (b) { document.querySelector("#d-bank").textContent = b.dataset.bank; set(false); } });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
+  const sh = document.querySelector("#d-sheet"), sc = document.querySelector("#d-scrim"), tb = document.querySelector("#d-sheetb");
+  const opts = [...sh.querySelectorAll("button")];
+  const open = () => { sh.classList.add("is-open"); sc.classList.add("is-open"); opts[0].focus(); };
+  const close = () => { if (!sh.classList.contains("is-open")) return; sh.classList.remove("is-open"); sc.classList.remove("is-open"); tb.focus(); };
+  tb.addEventListener("click", open);
+  sc.addEventListener("click", close);
+  sh.addEventListener("click", e => { const b = e.target.closest("[data-bank]"); if (b) { document.querySelector("#d-bank").textContent = b.dataset.bank; close(); } });
+  sh.addEventListener("keydown", e => {
+    if (e.key !== "Tab") return;
+    const i = opts.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); opts[opts.length - 1].focus(); }
+    else if (!e.shiftKey && i === opts.length - 1) { e.preventDefault(); opts[0].focus(); }
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
 },
 
 "dropdown-menu"() {
@@ -123,10 +144,42 @@ toast() {
 },
 
 "confirmation-dialog"() {
-  const md = document.querySelector("#d-mod");
-  document.querySelector("#d-modb").addEventListener("click", () => { md.classList.add("is-open"); md.querySelector("[data-close]").focus(); });
-  md.addEventListener("click", e => { if (e.target === md || e.target.closest("[data-close]")) md.classList.remove("is-open"); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") md.classList.remove("is-open"); });
+  const md = document.querySelector("#d-mod"), tb = document.querySelector("#d-modb"), bs = [...md.querySelectorAll("button")];
+  const close = () => { if (!md.classList.contains("is-open")) return; md.classList.remove("is-open"); tb.focus(); };
+  tb.addEventListener("click", () => { md.classList.add("is-open"); bs[0].focus(); });
+  md.addEventListener("click", e => { if (e.target === md || e.target.closest("[data-close]")) close(); });
+  md.addEventListener("keydown", e => {
+    if (e.key !== "Tab") return;
+    const i = bs.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); bs[bs.length - 1].focus(); }
+    else if (!e.shiftKey && i === bs.length - 1) { e.preventDefault(); bs[0].focus(); }
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+},
+
+"info-tooltip"() {
+  const tips = [...document.querySelectorAll("#d-tip1,#d-tip2")].map(tip => ({ tip, w: tip.parentElement, btn: tip.parentElement.querySelector(".mi-info"), pinned: false, hover: false, focus: false, st: 0, ht: 0 }));
+  const upd = t => {
+    const on = t.pinned || t.hover || t.focus;
+    if (on === t.tip.classList.contains("is-on")) return;
+    if (on) {
+      tips.forEach(o => { if (o !== t) { o.pinned = o.hover = o.focus = false; clearTimeout(o.st); clearTimeout(o.ht); o.tip.classList.remove("is-on"); } });
+      t.tip.dataset.side = t.btn.getBoundingClientRect().top < t.tip.offsetHeight + 16 ? "bottom" : "top";
+    }
+    t.tip.classList.toggle("is-on", on);
+  };
+  const off = t => { t.pinned = t.hover = t.focus = false; clearTimeout(t.st); clearTimeout(t.ht); upd(t); };
+  tips.forEach(t => {
+    const enter = e => { if (e.pointerType !== "mouse") return; clearTimeout(t.ht); if (e.currentTarget === t.btn && !t.hover) { clearTimeout(t.st); t.st = setTimeout(() => { t.hover = true; upd(t); }, MI.T(300)); } };
+    const leave = e => { if (e.pointerType !== "mouse") return; clearTimeout(t.st); clearTimeout(t.ht); t.ht = setTimeout(() => { t.hover = false; upd(t); }, MI.T(100)); };
+    t.btn.addEventListener("pointerenter", enter); t.tip.addEventListener("pointerenter", enter);
+    t.btn.addEventListener("pointerleave", leave); t.tip.addEventListener("pointerleave", leave);
+    t.btn.addEventListener("focus", () => { if (t.btn.matches(":focus-visible")) { t.focus = true; upd(t); } });
+    t.btn.addEventListener("blur", () => { t.focus = false; upd(t); });
+    t.btn.addEventListener("click", () => { clearTimeout(t.st); if (t.pinned) off(t); else { t.pinned = true; upd(t); } });
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") tips.forEach(t => { if (t.tip.classList.contains("is-on")) off(t); }); });
+  document.addEventListener("pointerdown", e => tips.forEach(t => { if (!t.w.contains(e.target)) off(t); }));
 },
 
 "inline-validation"() {
@@ -171,6 +224,36 @@ toast() {
       if (v >= 100) { clearInterval(t); bar.classList.add("is-done"); pct.textContent = "Uploaded"; btn.textContent = "Upload again"; }
     }, MI.T(380));
   });
+},
+
+"step-progress"() {
+  const $ = s => document.querySelector(s);
+  const lis = [...$("#d-steps").children], m = $("#d-stepm"), back = $("#d-stepb"), next = $("#d-stepn"), rej = $("#d-stepx");
+  const NAMES = ["Your details", "ID photo", "Selfie", "Bank account"], N = NAMES.length;
+  let st = ["done", "todo", "todo", "todo"], cur = 1;
+  const render = () => {
+    const had = document.activeElement;
+    lis.forEach((li, i) => {
+      const b = li.firstElementChild;
+      li.dataset.st = i === cur && st[i] !== "err" ? "cur" : st[i];
+      i === cur ? li.setAttribute("aria-current", "step") : li.removeAttribute("aria-current");
+      b.disabled = !(st[i] === "done" && i !== cur);
+      b.lastElementChild.textContent = st[i] === "done" ? ", completed" : st[i] === "err" ? ", needs attention" : "";
+    });
+    back.disabled = cur <= 0; rej.setAttribute("aria-disabled", st[1] !== "done"); // stays focusable so the keyboard order never changes
+    next.textContent = cur < 0 ? "Start again" : "Continue";
+    m.textContent = cur < 0 ? `All ${N} steps done. We are reviewing your application.` : `Step ${cur + 1} of ${N}: ${NAMES[cur]}` + (st[cur] === "err" ? " needs attention. The photo is blurry, take it again." : "");
+    if (had && had.disabled) next.focus({ preventScroll: true }); // a control that just turned off must not drop focus to the page
+  };
+  next.addEventListener("click", () => {
+    if (cur < 0) { st = ["done", "todo", "todo", "todo"]; cur = 1; }
+    else { st[cur] = "done"; cur = st.findIndex(x => x !== "done"); }
+    render();
+  });
+  back.addEventListener("click", () => { cur--; render(); });
+  $("#d-steps").addEventListener("click", e => { const b = e.target.closest("button"); if (b && !b.disabled) { cur = lis.indexOf(b.parentElement); render(); } });
+  rej.addEventListener("click", () => { if (rej.getAttribute("aria-disabled") === "true") return; st[1] = "err"; cur = 1; render(); });
+  render();
 },
 
 "number-count-up"() {
@@ -290,6 +373,29 @@ toast() {
   document.querySelectorAll("[data-amt]").forEach(b => b.addEventListener("click", () => { f.value = fmt(b.dataset.amt === "max" ? BAL : +b.dataset.amt); check(false); }));
 },
 
+"transaction-status"() {
+  const $ = s => document.querySelector(s);
+  const tx = $("#d-txn").firstElementChild, t = $("#d-txnt"), s = $("#d-txns"), a = $("#d-txna"); let timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, MI.T(ms)));
+  const done = (st, title, acts) => { tx.dataset.st = st; t.textContent = title; s.textContent = ""; a.innerHTML = acts; t.focus({ preventScroll: true }); };
+  // Retry sends the same reference (the idempotency key), so the bank can never move the money twice.
+  const run = retry => {
+    if (tx.dataset.st === "busy") return;
+    const mode = retry ? "ok" : $("input[name=d-txno]:checked").value;
+    tx.dataset.st = "busy"; t.textContent = "Processing your withdrawal"; s.textContent = "This usually takes a few seconds."; a.innerHTML = "";
+    if (mode === "slow") later(() => { s.innerHTML = 'Still processing. You can leave this page; we will notify you when it lands. <button class="lnk" data-act="hist">View history</button>'; a.innerHTML = '<button class="b" data-act="done">Back</button>'; }, 8000);
+    else if (mode === "fail") later(() => done("fail", "Withdrawal failed", '<button class="b pri" data-act="retry">Try again</button><button class="b" data-act="done">Back</button>'), 1500);
+    else later(() => done("ok", "Withdrawal successful", '<button class="b" data-act="done">Done</button>'), 1500);
+  };
+  $("#d-txnb").addEventListener("click", () => run(false));
+  $("#d-txn").addEventListener("click", e => {
+    const b = e.target.closest("[data-act]"); if (!b) return;
+    if (b.dataset.act === "retry") run(true);
+    else if (b.dataset.act === "hist") s.firstChild.nodeValue = "History opens here in the app. ";
+    else { timers.forEach(clearTimeout); timers = []; tx.dataset.st = "idle"; t.textContent = ""; s.textContent = ""; a.innerHTML = ""; $("#d-txnb").focus({ preventScroll: true }); }
+  });
+},
+
 "pull-to-refresh"() {
   const frame = document.querySelector("#d-ptr"), list = document.querySelector("#d-ptrl"), ind = frame.querySelector(".mi-ptr-ind"), icon = ind.firstElementChild, status = document.querySelector("#d-ptrs");
   const row = r => `<div class="lr"><i class="av"></i><div class="t"><b>${r[0]}</b><span>${r[1]}</span></div><span class="k">${r[2]}</span></div>`;
@@ -369,7 +475,7 @@ toast() {
 
 "swipe-actions"() {
   const list = document.querySelector("#d-swp"), status = document.querySelector("#d-swps"), W = 88;
-  list.innerHTML = [["Repayment received", "Rp 2.150.000 from Rina Hartono"], ["New loan on marketplace", "CV Maju Jaya · 12.5% p.a."], ["Agreement signed", "Loan A2C-1042"]].map(r => `<div class="mi-swipe"><div><button class="act">Archive</button><div class="fg"><b>${r[0]}</b><span>${r[1]}</span></div></div></div>`).join("");
+  list.innerHTML = [["Repayment received", "Rp 2.150.000 from Rina Hartono"], ["New loan on marketplace", "CV Maju Jaya · 12.5% p.a."], ["Agreement signed", "Loan LN-1042"]].map(r => `<div class="mi-swipe"><div><button class="act">Archive</button><div class="fg"><b>${r[0]}</b><span>${r[1]}</span></div></div></div>`).join("");
   const set = (r, open) => { r.classList.toggle("is-open", open); const f = r.querySelector(".fg"); f.classList.remove("is-drag"); f.style.transform = open ? `translateX(${-W}px)` : ""; };
   list.querySelectorAll(".mi-swipe").forEach(r => {
     const f = r.querySelector(".fg"); let x0 = null, ox = 0, dx = 0;

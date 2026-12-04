@@ -1,0 +1,128 @@
+/* Transaction status. Needs the variables from tokens.css. */
+.mi-txn {
+  width: 100%;
+}
+.mi-txn-i {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.mi-txn-o {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mi-txn-r {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.mi-txn:not([data-st=idle]) .mi-txn-i {
+  display: none;
+}
+.mi-txn:not([data-st=idle]) .mi-txn-r {
+  display: flex;
+}
+.mi-txn-ic {
+  position: relative;
+  width: 52px;
+  height: 52px;
+}
+.mi-txn-ic>* {
+  position: absolute;
+  inset: 0;
+  width: 52px;
+  height: 52px;
+  visibility: hidden;
+}
+.mi-txn-ring {
+  border: 3px solid var(--well);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+}
+.mi-txn[data-st=busy] .mi-txn-ring {
+  visibility: visible;
+  animation: mi-rot var(--dur-spin) linear infinite;
+}
+@keyframes mi-rot {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.mi-txn-ic svg {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mi-txn[data-st=ok] .mi-txn-ic .ok,.mi-txn[data-st=fail] .mi-txn-ic .no {
+  visibility: visible;
+}
+.mi-txn-ic .ok {
+  stroke: var(--ok);
+}
+.mi-txn-ic .no {
+  stroke: var(--err);
+}
+.mi-txn-ic .c {
+  stroke-dasharray: 145;
+  stroke-dashoffset: 145;
+  transform: rotate(-90deg);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.mi-txn-ic .k {
+  stroke-dasharray: 32;
+  stroke-dashoffset: 32;
+}
+.mi-txn[data-st=ok] .mi-txn-ic .c {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--dur-slow) var(--ease-out);
+}
+.mi-txn[data-st=ok] .mi-txn-ic .k {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--dur-base) var(--ease-out) var(--dur-slow);
+}
+.mi-txn-t {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.mi-txn-t:focus {
+  outline: none;
+}
+.mi-txn .msg:empty,.mi-txn-a:empty {
+  display: none;
+}
+.mi-txn-f,.mi-txn-d {
+  display: none;
+}
+.mi-txn[data-st=fail] .mi-txn-f {
+  display: block;
+}
+.mi-txn[data-st=ok] .mi-txn-d {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  animation: mi-txn-up var(--dur-base) var(--ease-out) calc(var(--dur-slow) + var(--dur-fast)) backwards;
+}
+.mi-txn-d .big {
+  line-height: 1.2;
+}
+.mi-txn-d .k {
+  line-height: 1.4;
+}
+.mi-txn-a {
+  justify-content: center;
+}
+@keyframes mi-txn-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}

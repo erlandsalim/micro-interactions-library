@@ -9,7 +9,7 @@
 - **Trigger:** Leaving the field (blur) or tapping submit.
 - **Feedback:** Red border plus a message that says how to fix it. Shake only draws the eye.
 - **Timing:** `Shake --dur-slow --ease-move`
-- **Reduced motion:** Message essential; shake removed under reduced motion. aria-invalid and aria-describedby on the input.
+- **Accessibility:** Message essential; shake removed under reduced motion. aria-invalid and aria-describedby on the input.
 
 **Rules**
 
@@ -46,8 +46,21 @@
 ## CSS
 
 ```css
-.mi-field{transition:border-color var(--dur-fast) var(--ease-out)}
-.mi-field[aria-invalid=true]{border-color:var(--err)}
-.mi-shake{animation:mi-shake var(--dur-slow) var(--ease-move)}
-@keyframes mi-shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.mi-field {
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.mi-field[aria-invalid=true] {
+  border-color: var(--err);
+}
+.mi-shake {
+  animation: mi-shake var(--dur-slow) var(--ease-move);
+}
+@keyframes mi-shake {
+  20%,60% {
+    transform: translateX(-6px);
+  }
+  40%,80% {
+    transform: translateX(6px);
+  }
+}
 ```

@@ -37,14 +37,37 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <dt>Feedback</dt><dd>Bar fills plus a percentage; ends with a clear done state.</dd>
 <dt>Edge cases</dt><dd><ul><li>Stuck at one value for 10s: add 'This is taking longer than usual'.</li><li>Failure: bar turns red and offers retry.</li></ul></dd>
 <dt>Timing</dt><dd><code>--dur-slow --ease-move per update</code></dd>
-<dt>Reduced motion</dt><dd>Essential. role=progressbar with aria-valuenow.</dd>
+<dt>Accessibility</dt><dd>Essential. role=progressbar with aria-valuenow.</dd>
 </dl>
 <h2>CSS</h2>
-<pre>.mi-bar{height:6px;border-radius:3px;background:var(--well);overflow:hidden}
-.mi-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width var(--dur-slow) var(--ease-move)}
-.mi-bar.is-done i{background:var(--ok)}
-.mi-bar.is-indet i{width:40%;animation:mi-indet 1.2s var(--ease-move) infinite}
-@keyframes mi-indet{from{transform:translateX(-100%)}to{transform:translateX(250%)}}</pre>
+<pre>.mi-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--well);
+  overflow: hidden;
+}
+.mi-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width var(--dur-slow) var(--ease-move);
+}
+.mi-bar.is-done i {
+  background: var(--ok);
+}
+.mi-bar.is-indet i {
+  width: 40%;
+  animation: mi-indet 1.2s var(--ease-move) infinite;
+}
+@keyframes mi-indet {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}</pre>
 <p class="back">Files for this pattern: <code>style.css</code>, <code>script.js</code> and the markup above. Timing comes from <a href="../../tokens.css">tokens.css</a>.</p>
 </main>
 <script src="script.js"></script>

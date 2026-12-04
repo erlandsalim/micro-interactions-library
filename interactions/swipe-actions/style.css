@@ -1,7 +1,46 @@
 /* Swipe to reveal actions. Needs the variables from tokens.css. */
-.mi-swipe{display:grid;grid-template-rows:1fr;transition:grid-template-rows var(--dur-base) var(--ease-in),opacity var(--dur-base) var(--ease-in)}
-.mi-swipe>div{position:relative;min-height:0;overflow:hidden;border-radius:10px}
-.mi-swipe .act{position:absolute;top:0;right:0;bottom:0;width:88px;border:0;background:var(--ink);color:var(--panel);font:inherit;font-size:14px;cursor:pointer}
-.mi-swipe .fg{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);touch-action:pan-y;user-select:none;cursor:grab;transition:transform var(--dur-base) var(--ease-out)}
-.mi-swipe .fg.is-drag{transition:none}
-.mi-swipe.is-gone{grid-template-rows:0fr;opacity:0}
+.mi-swipe {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--dur-base) var(--ease-in),opacity var(--dur-base) var(--ease-in);
+}
+.mi-swipe>div {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.mi-swipe .act {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 88px;
+  border: 0;
+  background: var(--ink);
+  color: var(--panel);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.mi-swipe .fg {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.mi-swipe .fg.is-drag {
+  transition: none;
+}
+.mi-swipe.is-gone {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}

@@ -9,7 +9,7 @@
 - **Trigger:** No keystroke for 700ms, a paste, or leaving the field.
 - **Feedback:** The line under the field moves from hint to checking to result. The border turns red only for real errors.
 - **Timing:** `Debounce 700ms; message change --dur-fast`
-- **Reduced motion:** Essential. Message in an aria-live=polite region; aria-invalid only while an error shows.
+- **Accessibility:** Essential. Message in an aria-live=polite region; aria-invalid only while an error shows.
 
 **Rules**
 
@@ -45,11 +45,40 @@
 ## CSS
 
 ```css
-.mi-vmsg{display:flex;align-items:center;gap:6px;min-height:1.5em;margin:0;font-size:14px;color:var(--muted);transition:color var(--dur-fast) var(--ease-out)}
-.mi-vmsg[data-st=err]{color:var(--err)}
-.mi-vmsg[data-st=ok]{color:var(--ok)}
-.mi-field{transition:border-color var(--dur-fast) var(--ease-out)}
-.mi-field[aria-invalid=true]{border-color:var(--err)}
-.mi-spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:mi-rot var(--dur-spin) linear infinite}
-@keyframes mi-rot{to{transform:rotate(360deg)}}
+.mi-vmsg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 1.5em;
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.mi-vmsg[data-st=err] {
+  color: var(--err);
+}
+.mi-vmsg[data-st=ok] {
+  color: var(--ok);
+}
+.mi-field {
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.mi-field[aria-invalid=true] {
+  border-color: var(--err);
+}
+.mi-spin {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: mi-rot var(--dur-spin) linear infinite;
+}
+@keyframes mi-rot {
+  to {
+    transform: rotate(360deg);
+  }
+}
 ```

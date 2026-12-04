@@ -27,7 +27,7 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <a class="back" href="../../#hover-lift">← All interactions</a>
 <h1>Hover lift</h1>
 <p class="cat">Press and hover</p>
-<div class="stage"><div class="tile mi-lift" tabindex="0"><b>Loan A2C-1042</b><span>12.5% p.a. · 6 months · Grade B</span></div></div>
+<div class="stage"><div class="tile mi-lift" tabindex="0"><b>Loan LN-1042</b><span>12.5% p.a. · 6 months · Grade B</span></div></div>
 <h2>Spec</h2>
 <dl>
 <dt>Use for</dt><dd>Clickable cards and rows on desktop, so people know the whole block is a target.</dd>
@@ -37,11 +37,18 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <dt>Feedback</dt><dd>Card rises slightly; border darkens.</dd>
 <dt>Edge cases</dt><dd><ul><li>Keyboard focus needs its own visible focus ring.</li><li>Large grids: do not lift neighbours or reflow the layout.</li></ul></dd>
 <dt>Timing</dt><dd><code>--dur-fast, --ease-out</code></dd>
-<dt>Reduced motion</dt><dd>Non-essential. Off under reduced motion; border change stays.</dd>
+<dt>Accessibility</dt><dd>Non-essential. Off under reduced motion; border change stays.</dd>
 </dl>
 <h2>CSS</h2>
-<pre>.mi-lift{transition:transform var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
-@media (hover:hover){.mi-lift:hover{transform:translateY(-2px);border-color:var(--ink)}}</pre>
+<pre>.mi-lift {
+  transition: transform var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out);
+}
+@media (hover:hover) {
+  .mi-lift:hover {
+    transform: translateY(-2px);
+    border-color: var(--ink);
+  }
+}</pre>
 <p class="back">Files for this pattern: <code>style.css</code> and the markup above. Timing comes from <a href="../../tokens.css">tokens.css</a>.</p>
 </main>
 </body>

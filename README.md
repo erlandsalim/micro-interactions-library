@@ -18,6 +18,7 @@ Most micro-interaction collections give you the animation. This one also gives y
 | [Filter option highlight](interactions/filter-option/) | Press and hover | Picking filter values from a fixed list: loan grade, tenor, status, bank. |
 | [Loading to success button](interactions/loading-button/) | Buttons and actions | Any action that waits on a server: pay, disburse, submit, top up. |
 | [Copy to clipboard](interactions/copy-to-clipboard/) | Buttons and actions | Virtual account numbers, referral codes, transaction IDs, API keys. |
+| [Show and hide balance](interactions/balance-hide/) | Buttons and actions | Money people may not want seen over their shoulder: wallet balance, total funded, outstanding loan. |
 | [Toggle switch](interactions/toggle-switch/) | Selection | Settings that take effect immediately: auto-invest, notifications, biometric login. |
 | [Checkbox draw](interactions/checkbox/) | Selection | Consent, terms agreement, multi-select lists. |
 | [Segmented control](interactions/segmented-control/) | Selection | Switching views of the same data: 1M / 3M / 1Y, Active / Repaid, list / grid. |
@@ -26,6 +27,7 @@ Most micro-interaction collections give you the animation. This one also gives y
 | [Dropdown menu](interactions/dropdown-menu/) | Enter and exit | Sort, filter and overflow menus attached to a button. |
 | [Accordion expand](interactions/accordion/) | Enter and exit | FAQs, fee breakdowns, optional detail under a summary. |
 | [Confirmation dialog](interactions/confirmation-dialog/) | Enter and exit | Destructive or costly actions: cancel funding, withdraw all, delete account. |
+| [Info tooltip](interactions/info-tooltip/) | Enter and exit | Short explanations next to terms and numbers: platform fee, effective rate, loan grade. |
 | [Inline validation](interactions/inline-validation/) | Forms | Fields with a format rule: NIK, phone, email, account number. |
 | [Floating label](interactions/floating-label/) | Forms | Dense forms where space is tight but labels must stay visible. |
 | [Validate when typing stops](interactions/validate-on-pause/) | Forms | Checks people want before moving on: bank account name lookup, referral code, NIK already registered. |
@@ -33,9 +35,11 @@ Most micro-interaction collections give you the animation. This one also gives y
 | [Amount input formatting](interactions/amount-input/) | Forms | Any Rupiah amount people type: top up, funding, withdrawal, loan amount. |
 | [Skeleton loader](interactions/skeleton-loader/) | Loading and progress | Lists, cards and dashboards loading for more than ~300ms. |
 | [Progress bar](interactions/progress-bar/) | Loading and progress | Uploads, multi-step processes, anything with a known percentage. |
+| [Step progress](interactions/step-progress/) | Loading and progress | Flows with three or more named steps: KYC, loan application, adding a bank account. |
 | [Number count-up](interactions/number-count-up/) | Loading and progress | A balance or total changing because of something that just happened: repayment received, top-up done. |
 | [Save to watchlist](interactions/save-to-watchlist/) | Reactions and status | Bookmark, favourite, watchlist, like. |
 | [Badge bump](interactions/badge-bump/) | Reactions and status | Unread counts on notifications, inbox, cart. |
+| [Transaction status](interactions/transaction-status/) | Reactions and status | The screen after a money action, like withdraw, pay or disburse: pending, then success or failure. |
 | [Pull to refresh](interactions/pull-to-refresh/) | Gestures | Mobile feeds and lists where new items arrive: transactions, notifications, loan marketplace. Apps have no browser refresh button. |
 | [Drag to reorder](interactions/drag-to-reorder/) | Gestures | Lists people order themselves: task queues, watchlists, saved bank accounts, dashboard widgets. |
 | [Swipe to reveal actions](interactions/swipe-actions/) | Gestures | One quick action on mobile list rows: archive a notification, mark as read, remove from watchlist. |
@@ -70,7 +74,7 @@ No frameworks, no build step to use it, no dependencies.
 
 1. **Every animation answers a question.** What happened, where did it go, or is it working. If removing it loses nothing, remove it.
 2. **Exit faster than enter.** Ease-out at full duration coming in, ease-in at about 70% going out.
-3. **Distance sets duration.** A button press is 100ms; a sheet crossing the screen is 300ms. Nothing goes past 500ms.
+3. **Distance sets duration.** A button press is 100ms; a sheet crossing the screen is 300ms. Nothing goes past 500ms, except the spinner loop and the number count-up.
 4. **Frequency shortens it.** Something seen 50 times a day gets the quietest version.
 5. **Never block input.** Only lock what would cause a double submit.
 6. **Respect reduced motion.** Feedback stays (color, text, icons). Movement, bounce and shake go.

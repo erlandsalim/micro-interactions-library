@@ -9,7 +9,7 @@
 - **Trigger:** Mouse pointer enters the element.
 - **Feedback:** Card rises slightly; border darkens.
 - **Timing:** `--dur-fast, --ease-out`
-- **Reduced motion:** Non-essential. Off under reduced motion; border change stays.
+- **Accessibility:** Non-essential. Off under reduced motion; border change stays.
 
 **Rules**
 
@@ -32,7 +32,7 @@
 
 ```html
 <div class="tile mi-lift" tabindex="0">
-<b>Loan A2C-1042</b>
+<b>Loan LN-1042</b>
 <span>12.5% p.a. · 6 months · Grade B</span>
 </div>
 ```
@@ -40,6 +40,13 @@
 ## CSS
 
 ```css
-.mi-lift{transition:transform var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
-@media (hover:hover){.mi-lift:hover{transform:translateY(-2px);border-color:var(--ink)}}
+.mi-lift {
+  transition: transform var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out);
+}
+@media (hover:hover) {
+  .mi-lift:hover {
+    transform: translateY(-2px);
+    border-color: var(--ink);
+  }
+}
 ```

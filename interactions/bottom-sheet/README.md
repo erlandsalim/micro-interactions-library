@@ -9,7 +9,7 @@
 - **Trigger:** Tap on a field or button that opens choices.
 - **Feedback:** Sheet rises from the edge it belongs to; the page dims behind it.
 - **Timing:** `Enter --dur-slow --ease-out, exit --dur-base --ease-in`
-- **Reduced motion:** Essential context. Under reduced motion, fade instead of slide.
+- **Accessibility:** Essential context. Under reduced motion, fade instead of slide.
 
 **Rules**
 
@@ -37,7 +37,7 @@
 </div>
 <div class="mi-scrim" id="d-scrim">
 </div>
-<div class="mi-sheet" id="d-sheet" role="dialog" aria-label="Choose bank">
+<div class="mi-sheet" id="d-sheet" role="dialog" aria-modal="true" aria-label="Choose bank">
 <i class="grab">
 </i>
 <button data-bank="BCA">BCA</button>
@@ -49,8 +49,34 @@
 ## CSS
 
 ```css
-.mi-scrim{position:absolute;inset:0;background:rgba(10,12,14,.45);opacity:0;pointer-events:none;transition:opacity var(--dur-base) var(--ease-in)}
-.mi-sheet{position:absolute;left:0;right:0;bottom:0;padding:8px 12px 12px;border-radius:16px 16px 0 0;background:var(--panel);transform:translateY(100%);transition:transform var(--dur-base) var(--ease-in)}
-.mi-scrim.is-open{opacity:1;pointer-events:auto;transition:opacity var(--dur-slow) var(--ease-out)}
-.mi-sheet.is-open{transform:none;transition:transform var(--dur-slow) var(--ease-out)}
+.mi-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(10,12,14,.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-in);
+}
+.mi-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 8px 12px 12px;
+  border-radius: 16px 16px 0 0;
+  background: var(--panel);
+  visibility: hidden;
+  transform: translateY(100%);
+  transition: transform var(--dur-base) var(--ease-in),visibility 0s linear var(--dur-base);
+}
+.mi-scrim.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+.mi-sheet.is-open {
+  visibility: visible;
+  transform: none;
+  transition: transform var(--dur-slow) var(--ease-out),visibility 0s;
+}
 ```

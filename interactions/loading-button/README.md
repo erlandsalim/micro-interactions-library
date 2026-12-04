@@ -9,7 +9,7 @@
 - **Trigger:** Tap on the button.
 - **Feedback:** Label swaps to spinner and 'Processing', then a check and 'Disbursed', or an error message.
 - **Timing:** `--dur-base for color change, --dur-spin per rotation`
-- **Reduced motion:** Essential. Spinner slows under reduced motion; announce result in an aria-live region.
+- **Accessibility:** Essential. Spinner slows under reduced motion; announce result in an aria-live region.
 
 **Rules**
 
@@ -46,9 +46,34 @@
 ## CSS
 
 ```css
-.mi-load{min-width:15em;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background-color var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out)}
-.mi-load[data-state=loading]{pointer-events:none;opacity:.85}
-.mi-load[data-state=success]{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
-.mi-spin{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:mi-rot var(--dur-spin) linear infinite}
-@keyframes mi-rot{to{transform:rotate(360deg)}}
+.mi-load {
+  min-width: 15em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out);
+}
+.mi-load[data-state=loading] {
+  pointer-events: none;
+  opacity: .85;
+}
+.mi-load[data-state=success] {
+  background: var(--ok-bg);
+  color: var(--ok);
+  border-color: var(--ok);
+}
+.mi-spin {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: mi-rot var(--dur-spin) linear infinite;
+}
+@keyframes mi-rot {
+  to {
+    transform: rotate(360deg);
+  }
+}
 ```

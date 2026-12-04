@@ -9,7 +9,7 @@
 - **Trigger:** System, the value changes while on screen.
 - **Feedback:** The movement draws the eye to what changed and by how much.
 - **Timing:** `--dur-count, ease-out`
-- **Reduced motion:** Under reduced motion show the final value. Announce only the final value.
+- **Accessibility:** Under reduced motion show the final value. Announce only the final value.
 
 **Rules**
 
@@ -45,7 +45,24 @@
 ## CSS
 
 ```css
-.mi-delta{color:var(--ok);opacity:0}
-.mi-delta.is-on{animation:mi-rise calc(var(--dur-slower) * 3) var(--ease-out)}
-@keyframes mi-rise{0%{opacity:0;transform:translateY(6px)}20%,70%{opacity:1;transform:none}100%{opacity:0}}
+.mi-delta {
+  color: var(--ok);
+  opacity: 0;
+}
+.mi-delta.is-on {
+  animation: mi-rise calc(var(--dur-slower) * 3) var(--ease-out);
+}
+@keyframes mi-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  20%,70% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
 ```

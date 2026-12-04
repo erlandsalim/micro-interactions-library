@@ -24,14 +24,14 @@ const TOKENS_CSS = `:root{
   --err:light-dark(#c4281c,#ff7b6e);   --err-bg:light-dark(#fdeceb,#3d1a17);
 }
 @media (prefers-reduced-motion:reduce){
-  :root{--dur-fast:1ms;--dur-base:1ms;--dur-slow:1ms;--dur-slower:1ms;--dur-count:1ms}
+  :root{--dur-fast:1ms;--dur-base:1ms;--dur-slow:1ms;--dur-slower:1ms;--dur-count:1ms;--dur-spin:1400ms}
   .mi-shake,.mi-like.is-on svg,.mi-badge.is-bump,.mi-otp span.is-fill,.mi-ptr-new{animation:none}
 }`;
 
 const RULES = [
   ["Every animation answers a question", "What happened, where did it go, or is it working. If removing it loses nothing, remove it."],
   ["Exit faster than enter", "Entering uses ease-out at full duration. Leaving uses ease-in at about 70% of that."],
-  ["Distance sets duration", "A button press is 100ms. A sheet crossing the screen is 300ms. Nothing in the UI goes past 500ms."],
+  ["Distance sets duration", "A button press is 100ms. A sheet crossing the screen is 300ms. Nothing goes past 500ms, except the spinner loop and the number count-up."],
   ["Frequency shortens it", "Something seen 50 times a day gets the shortest, quietest version."],
   ["Never block input", "People can keep tapping while things move. Only lock what would cause a double submit."],
   ["Respect reduced motion", "Feedback stays (color, text, icons). Movement, bounce and shake go."],
@@ -144,6 +144,33 @@ const PATTERNS = [
 .mi-tip.is-on{opacity:1;transform:none}`
 },
 {
+  id:"balance-hide", cat:"Buttons and actions", name:"Show and hide balance",
+  use:"Money people may not want seen over their shoulder: wallet balance, total funded, outstanding loan.",
+  avoid:"Amounts people must check before they act, like the total on a payment screen. Hiding those causes mistakes.",
+  trigger:"Tap on the eye button next to the balance.",
+  rules:["One button hides or shows every amount on the screen, not only the one next to it.","Digits crossfade to a fixed mask of six dots, so the mask does not reveal how long the number is.","The amount keeps its width while it swaps, so nothing around it moves.","The eye icon swaps on the same beat as the digits.","The choice is remembered on this device and applied before the screen first shows, without animation.","Showing a hidden balance never triggers a count-up. The number did not change; it was only hidden."],
+  feedback:"The eye icon and the dots both show the current state, and the button stays in place so a second tap undoes the first.",
+  edge:["A hidden balance stays hidden in screenshots and in the app switcher preview.","Signing in on a new device uses the product default, never a choice remembered from another device.","Screen readers must not read a hidden value: hide it with visibility, not opacity alone, and give the mask a text label such as 'Balance hidden'."],
+  timing:"--dur-fast, --ease-move",
+  a11y:"Essential. A button with aria-pressed and a fixed label ('Hide balances'). Under reduced motion the swap is instant.",
+  demo:`<div class="mi-wallet" id="d-wal"><div class="row sb"><span class="k">Available balance</span><button type="button" class="mi-eye" id="d-eye" aria-pressed="false" aria-label="Hide balances"><svg class="i1" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12c2.2-4.2 5.6-6.5 9.5-6.5s7.3 2.3 9.5 6.5c-2.2 4.2-5.6 6.5-9.5 6.5S4.7 16.2 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="i2" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12c.77-1.47 1.69-2.71 2.72-3.69M9.73 5.77c.73-.18 1.49-.27 2.27-.27 3.9 0 7.3 2.3 9.5 6.5M21.5 12c-.77 1.47-1.69 2.71-2.72 3.69M14.27 18.23c-.73.18-1.49.27-2.27.27-3.9 0-7.3-2.3-9.5-6.5M12.52 14.95A3 3 0 0 1 9.05 11.48M11.48 9.05A3 3 0 0 1 14.95 12.52M4 4l16 16"/></svg></button></div><b class="mi-amt big num"><span class="v">Rp 125.400.000</span><span class="m"><span aria-hidden="true">Rp ••••••</span><span class="sr">Balance hidden</span></span></b><div class="row sb"><span class="k">Outstanding funding</span><b class="mi-amt num"><span class="v">Rp 48.250.000</span><span class="m"><span aria-hidden="true">Rp ••••••</span><span class="sr">Balance hidden</span></span></b></div></div>`,
+  css:`.mi-wallet{display:flex;flex-direction:column;gap:6px;width:min(300px,100%);padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.mi-wallet.no-tr *{transition:none}
+.mi-eye{position:relative;width:44px;height:44px;margin:-10px -10px -10px 0;padding:0;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer}
+.mi-eye svg{position:absolute;left:10px;top:10px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:opacity var(--dur-fast) var(--ease-move),transform var(--dur-fast) var(--ease-move)}
+.mi-eye .i2,.mi-wallet.is-masked .mi-eye .i1{opacity:0;transform:scale(.8)}
+.mi-wallet.is-masked .mi-eye .i2{opacity:1;transform:none}
+.mi-eye:focus-visible{outline:2px solid var(--ink)}
+@media (hover:hover){.mi-eye:hover{color:var(--ink)}}
+.mi-amt{position:relative;display:inline-grid}
+.mi-amt>span{grid-area:1/1}
+.mi-amt .v{transition:opacity var(--dur-fast) var(--ease-move),visibility 0s}
+.mi-amt .m{opacity:0;visibility:hidden;transition:opacity var(--dur-fast) var(--ease-move),visibility 0s linear var(--dur-fast)}
+.mi-wallet.is-masked .v{opacity:0;visibility:hidden;transition:opacity var(--dur-fast) var(--ease-move),visibility 0s linear var(--dur-fast)}
+.mi-wallet.is-masked .m{opacity:1;visibility:visible;transition:opacity var(--dur-fast) var(--ease-move),visibility 0s}
+.mi-amt .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}`
+},
+{
   id:"toggle-switch", cat:"Selection", name:"Toggle switch",
   use:"Settings that take effect immediately: auto-invest, notifications, biometric login.",
   avoid:"Choices that need a Save button. Use a checkbox there.",
@@ -221,11 +248,11 @@ const PATTERNS = [
   edge:["Content taller than 80% of the screen: the sheet scrolls inside, the page does not.","Focus moves into the sheet and returns to the trigger on close."],
   timing:"Enter --dur-slow --ease-out, exit --dur-base --ease-in",
   a11y:"Essential context. Under reduced motion, fade instead of slide.",
-  demo:`<div class="col"><button class="b" id="d-sheetb">Bank: <b id="d-bank">Choose</b></button></div><div class="mi-scrim" id="d-scrim"></div><div class="mi-sheet" id="d-sheet" role="dialog" aria-label="Choose bank"><i class="grab"></i><button data-bank="BCA">BCA</button><button data-bank="BNI">BNI</button><button data-bank="Mandiri">Mandiri</button></div>`,
+  demo:`<div class="col"><button class="b" id="d-sheetb">Bank: <b id="d-bank">Choose</b></button></div><div class="mi-scrim" id="d-scrim"></div><div class="mi-sheet" id="d-sheet" role="dialog" aria-modal="true" aria-label="Choose bank"><i class="grab"></i><button data-bank="BCA">BCA</button><button data-bank="BNI">BNI</button><button data-bank="Mandiri">Mandiri</button></div>`,
   css:`.mi-scrim{position:absolute;inset:0;background:rgba(10,12,14,.45);opacity:0;pointer-events:none;transition:opacity var(--dur-base) var(--ease-in)}
-.mi-sheet{position:absolute;left:0;right:0;bottom:0;padding:8px 12px 12px;border-radius:16px 16px 0 0;background:var(--panel);transform:translateY(100%);transition:transform var(--dur-base) var(--ease-in)}
+.mi-sheet{position:absolute;left:0;right:0;bottom:0;padding:8px 12px 12px;border-radius:16px 16px 0 0;background:var(--panel);visibility:hidden;transform:translateY(100%);transition:transform var(--dur-base) var(--ease-in),visibility 0s linear var(--dur-base)}
 .mi-scrim.is-open{opacity:1;pointer-events:auto;transition:opacity var(--dur-slow) var(--ease-out)}
-.mi-sheet.is-open{transform:none;transition:transform var(--dur-slow) var(--ease-out)}`
+.mi-sheet.is-open{visibility:visible;transform:none;transition:transform var(--dur-slow) var(--ease-out),visibility 0s}`
 },
 {
   id:"dropdown-menu", cat:"Enter and exit", name:"Dropdown menu",
@@ -268,11 +295,35 @@ const PATTERNS = [
   edge:["Esc and scrim tap equal the safe option.","Action fails after confirm: keep the dialog open with the error inside."],
   timing:"Enter --dur-base --ease-out, exit --dur-fast --ease-in",
   a11y:"Essential. role=alertdialog, focus trapped inside.",
-  demo:`<button class="b danger" id="d-modb">Cancel funding</button><div class="mi-modal" id="d-mod"><div class="mi-dialog" role="alertdialog" aria-labelledby="d-modt"><b id="d-modt">Cancel this funding?</b><p>Rp 10.000.000 goes back to your balance within 1 working day.</p><div class="row end"><button class="b" data-close>Keep funding</button><button class="b danger" data-close>Cancel funding</button></div></div></div>`,
+  demo:`<button class="b danger" id="d-modb">Cancel funding</button><div class="mi-modal" id="d-mod"><div class="mi-dialog" role="alertdialog" aria-modal="true" aria-labelledby="d-modt"><b id="d-modt">Cancel this funding?</b><p>Rp 10.000.000 goes back to your balance within 1 working day.</p><div class="row end"><button class="b" data-close>Keep funding</button><button class="b danger" data-close>Cancel funding</button></div></div></div>`,
   css:`.mi-modal{position:absolute;inset:0;display:grid;place-items:center;padding:12px;background:rgba(10,12,14,.45);opacity:0;visibility:hidden;transition:opacity var(--dur-fast) var(--ease-in),visibility 0s linear var(--dur-fast)}
 .mi-dialog{max-width:320px;padding:16px;border-radius:12px;background:var(--panel);transform:scale(.96);transition:transform var(--dur-fast) var(--ease-in)}
 .mi-modal.is-open{opacity:1;visibility:visible;transition:opacity var(--dur-base) var(--ease-out),visibility 0s}
 .mi-modal.is-open .mi-dialog{transform:none;transition:transform var(--dur-base) var(--ease-out)}`
+},
+{
+  id:"info-tooltip", cat:"Enter and exit", name:"Info tooltip",
+  use:"Short explanations next to terms and numbers: platform fee, effective rate, loan grade.",
+  avoid:"Anything people must read to decide, like the total fee. Put that on the page. Content with links or more than two lines needs a popover.",
+  trigger:"Hovering the info icon for 300ms, keyboard focus on it, or a tap.",
+  rules:["Hover shows the tip after 300ms and hides it 100ms after the pointer leaves, so passing over the icon does nothing.","Keyboard focus shows it at once. A tap toggles it, so touch screens never depend on hover.","The pointer can move onto the tip without it closing.","Esc, a tap outside or moving focus away closes it. Only one tip is open at a time.","It fades in and slides 4px away from the icon, and leaves faster than it came."],
+  feedback:"A small dark label appears next to the term, attached to the icon that opened it.",
+  edge:["Near the top of the screen the tip opens below the icon instead.","Long words and translations wrap inside a 240px width.","Required information, like the total fee, never lives only inside a tip."],
+  timing:"Enter --dur-fast --ease-out after a 300ms hover delay, exit --dur-instant --ease-in",
+  a11y:"Essential. The button names the term ('About platform fee') and points to the tip with aria-describedby; the tip has role=tooltip. Under reduced motion it fades without sliding.",
+  demo:`<div class="col wide"><div class="row sb mi-tiprow"><span class="mi-tipw">Platform fee<button type="button" class="mi-info" aria-label="About platform fee" aria-describedby="d-tip1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.01"/></svg></button><span class="mi-tipb" role="tooltip" id="d-tip1" data-side="top">1% of each repayment you receive. No fee on principal you have not received yet.</span></span><b class="num">1%</b></div><div class="row sb mi-tiprow"><span class="mi-tipw">Effective rate<button type="button" class="mi-info" aria-label="About effective rate" aria-describedby="d-tip2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.01"/></svg></button><span class="mi-tipb" role="tooltip" id="d-tip2" data-side="top">Your yearly return after fees, counting that repayments come back every month.</span></span><b class="num">13.2% p.a.</b></div></div>`,
+  css:`.mi-tipw{position:relative;display:inline-flex;align-items:center;gap:4px}
+.mi-tiprow{margin-block:5px}
+.mi-tiprow:first-child{margin-top:48px}
+.mi-info{position:relative;display:inline-grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}
+.mi-info::before{content:"";position:absolute;inset:-10px}
+.mi-info svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.mi-info:focus-visible{outline:2px solid var(--ink)}
+@media (hover:hover){.mi-info:hover{color:var(--ink)}}
+.mi-tipb{position:absolute;left:0;bottom:calc(100% + 8px);z-index:2;width:max-content;max-width:min(240px,80vw);padding:6px 10px;border-radius:8px;background:var(--ink);color:var(--panel);font-size:13px;line-height:1.45;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity var(--dur-instant) var(--ease-in),transform var(--dur-instant) var(--ease-in),visibility 0s linear var(--dur-instant)}
+.mi-tipb[data-side=bottom]{top:calc(100% + 8px);bottom:auto;transform:translateY(-4px)}
+.mi-tipb.is-on{opacity:1;visibility:visible;transform:none;transition:opacity var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out),visibility 0s}
+@media (prefers-reduced-motion:reduce){.mi-tipb,.mi-tipb[data-side=bottom]{transform:none}}`
 },
 {
   id:"inline-validation", cat:"Forms", name:"Inline validation",
@@ -375,10 +426,11 @@ const PATTERNS = [
   feedback:"Gentle pulse says 'content is coming, and it will look like this'.",
   edge:["Load fails: replace skeleton with an error and retry, never an endless pulse.","Empty result: show the empty state, not a skeleton."],
   timing:"Pulse 1.35s loop, content fade --dur-base",
-  a11y:"Essential. aria-busy=true on the container while loading.",
+  a11y:"Essential. aria-busy=true on the container while loading. The pulse stops under reduced motion.",
   demo:`<div class="col"><div class="list" id="d-skel" aria-busy="false"></div><button class="b" id="d-skelb">Reload</button></div>`,
   css:`.mi-skel{height:12px;border-radius:6px;background:var(--well);animation:mi-pulse calc(var(--dur-slower) * 3) ease-in-out infinite}
 @keyframes mi-pulse{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.mi-skel{animation:none}}
 .mi-fade-in{animation:mi-fade var(--dur-base) var(--ease-out)}
 @keyframes mi-fade{from{opacity:0}}`
 },
@@ -398,6 +450,42 @@ const PATTERNS = [
 .mi-bar.is-done i{background:var(--ok)}
 .mi-bar.is-indet i{width:40%;animation:mi-indet 1.2s var(--ease-move) infinite}
 @keyframes mi-indet{from{transform:translateX(-100%)}to{transform:translateX(250%)}}`
+},
+{
+  id:"step-progress", cat:"Loading and progress", name:"Step progress",
+  use:"Flows with three or more named steps: KYC, loan application, adding a bank account.",
+  avoid:"Two-step flows, and progress without named steps. Use the progress bar for a plain percentage.",
+  trigger:"Finishing a step with Continue, or tapping a completed step to go back.",
+  rules:["Each step shows one of four states: done (check), current, not started, or needs attention.","On Continue the check draws in the finished step, the line to the next step fills, and the next step lights up when the line arrives.","A step is validated before people can move on. A step that becomes invalid later is marked as needing attention.","Completed steps can be tapped to go back. Steps not reached yet cannot be tapped.","A line under the steps names where people are, such as 'Step 2 of 4: ID photo'. On narrow screens the step labels hide and this line carries the name."],
+  feedback:"The filling line shows forward movement, and the check confirms the finished step is saved.",
+  edge:["Resuming a saved application opens on the first step that is not done.","A step rejected after it was done, like a blurry ID photo, goes back to needs attention and becomes the current step. Later steps keep their state.","Going back to an earlier step does not undo the steps after it."],
+  timing:"Line fill --dur-base --ease-move, then the next step --dur-fast; check --dur-fast",
+  a11y:"Essential. aria-current=step on the current step, and its name in a polite live region. States are also written as text, not shown by colour alone. Under reduced motion the line does not fill; states change at once.",
+  demo:`<div class="col wide mi-stepw"><ol class="mi-steps" id="d-steps" aria-label="Application steps"><li data-st="done"><button type="button"><i class="nd" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg><span class="n">1</span></i><span class="lb">Your details</span><span class="sr">, completed</span></button></li><li data-st="cur" aria-current="step"><button type="button" disabled><i class="nd" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg><span class="n">2</span></i><span class="lb">ID photo</span><span class="sr"></span></button></li><li data-st="todo"><button type="button" disabled><i class="nd" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg><span class="n">3</span></i><span class="lb">Selfie</span><span class="sr"></span></button></li><li data-st="todo"><button type="button" disabled><i class="nd" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg><span class="n">4</span></i><span class="lb">Bank account</span><span class="sr"></span></button></li></ol><p class="msg" id="d-stepm" role="status">Step 2 of 4: ID photo</p><div class="row"><button class="b" id="d-stepb">Back</button><button class="b pri" id="d-stepn">Continue</button></div><button class="lnk" id="d-stepx" aria-disabled="true">Simulate rejected ID photo</button></div>`,
+  css:`.mi-stepw{container-type:inline-size}
+.mi-steps{display:flex;align-self:stretch;margin:0;padding:0;list-style:none}
+.mi-steps li{position:relative;flex:1;text-align:center}
+.mi-steps button{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;min-height:44px;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
+.mi-steps button:disabled{cursor:default}
+.mi-steps button:focus-visible{outline:2px solid var(--ink)}
+.mi-steps li+li::before,.mi-steps li+li::after{content:"";position:absolute;top:11px;left:calc(-50% + 16px);right:calc(50% + 16px);height:2px}
+.mi-steps li+li::before{background:var(--track)}
+.mi-steps li+li::after{background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform var(--dur-base) var(--ease-move)}
+.mi-steps li:not([data-st=todo])::after{transform:scaleX(1)}
+.mi-steps .nd{display:grid;place-items:center;width:24px;height:24px;border:1.5px solid var(--track);border-radius:50%;background:var(--panel);color:var(--muted);font-size:12px;font-weight:500;font-style:normal;transition:border-color var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.mi-steps .nd>*{grid-area:1/1}
+.mi-steps .nd svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:16;stroke-dashoffset:16;transition:stroke-dashoffset var(--dur-fast) var(--ease-out)}
+.mi-steps [data-st=cur] .nd{border:2px solid var(--accent);color:var(--ink);transition-delay:var(--dur-base)}
+.mi-steps [data-st=done] .nd{border-color:var(--accent);background:var(--accent)}
+.mi-steps [data-st=done] .n,.mi-steps [data-st=err] .n{visibility:hidden}
+.mi-steps [data-st=done] .nd svg{stroke-dashoffset:0}
+.mi-steps [data-st=err] .nd{border-color:var(--err);background:var(--err-bg);color:var(--err)}
+.mi-steps [data-st=err] .nd::after{content:"!";grid-area:1/1}
+.mi-steps .lb{font-size:13px;color:var(--muted)}
+.mi-steps [data-st=cur] .lb,.mi-steps [data-st=err] .lb{color:var(--ink);font-weight:500}
+.mi-stepw .lnk[aria-disabled=true]{color:var(--muted);text-decoration:none;cursor:default}
+.mi-steps .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@container (max-width:340px){.mi-steps .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}`
 },
 {
   id:"number-count-up", cat:"Loading and progress", name:"Number count-up",
@@ -445,6 +533,47 @@ const PATTERNS = [
   css:`.mi-badge{position:absolute;top:-4px;right:-6px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--accent);color:#fff;font-size:12px;line-height:20px;text-align:center}
 .mi-badge.is-bump{animation:mi-bump var(--dur-slow) var(--ease-spring)}
 @keyframes mi-bump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}`
+},
+{
+  id:"transaction-status", cat:"Reactions and status", name:"Transaction status",
+  use:"The screen after a money action, like withdraw, pay or disburse: pending, then success or failure.",
+  avoid:"Actions that finish at once or move no money. Use the loading button or a toast.",
+  trigger:"System, after the person confirms a transaction.",
+  rules:["Show success only after the server confirms. An honest pending state beats a fake progress bar.","Pending shows a calm spinning ring and plain text. After 8s the text says the transfer is still processing, that it is safe to leave, and links to history.","On success the circle draws, then the check, then the amount and reference fade up. No confetti or bounce.","Failure shows a still icon, a plain reason and Try again. Retrying reuses the same request key, so the money cannot move twice.","Focus moves to the result title when the result arrives. On mobile, pair it with a short haptic."],
+  feedback:"The ring turns into a drawn check or a still warning icon. The title says what happened, and the reference number proves it.",
+  edge:["The app is closed while pending: show this status again when it reopens.","Success arrives after the person left: send a push notification and show a toast on their next visit.","Pending for hours, like over a bank holiday: say when the money will likely land instead of repeating 'Processing'.","A timeout is not a failure: check the status before offering Try again."],
+  timing:"Circle --dur-slow --ease-out, then check --dur-base, then details --dur-base; ring --dur-spin",
+  a11y:"Essential. Pending text sits in a polite live region and focus moves to the result title. Under reduced motion the icons appear without drawing and the ring turns slower.",
+  demo:`<div class="col" id="d-txn"><div class="mi-txn" data-st="idle"><div class="mi-txn-i"><div class="mi-txn-o" role="radiogroup" aria-label="Demo outcome"><label class="opt"><input type="radio" name="d-txno" value="ok" checked> Bank confirms</label><label class="opt"><input type="radio" name="d-txno" value="fail"> Bank declines</label><label class="opt"><input type="radio" name="d-txno" value="slow"> Bank is slow</label></div><button class="b pri" id="d-txnb">Withdraw Rp 5.000.000</button></div><div class="mi-txn-r"><span class="mi-txn-ic"><i class="mi-txn-ring"></i><svg class="ok" viewBox="0 0 52 52" aria-hidden="true"><circle class="c" cx="26" cy="26" r="23"/><path class="k" d="M15 27l7 7 15-16"/></svg><svg class="no" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M26 15v14M26 36v.01"/></svg></span><p class="mi-txn-t" id="d-txnt" tabindex="-1"></p><p class="msg" id="d-txns" role="status"></p><p class="msg mi-txn-f">The bank declined the transfer. Your money has not moved.</p><div class="mi-txn-d"><b class="big num">Rp 5.000.000</b><span class="k num">To BCA •••• 7890</span><span class="k num">Ref. TRX-0518-0042</span></div><div class="row mi-txn-a" id="d-txna"></div></div></div></div>`,
+  css:`.mi-txn{width:100%}
+.mi-txn-i{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.mi-txn-o{display:flex;flex-direction:column;gap:2px}
+.mi-txn-r{display:none;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.mi-txn:not([data-st=idle]) .mi-txn-i{display:none}
+.mi-txn:not([data-st=idle]) .mi-txn-r{display:flex}
+.mi-txn-ic{position:relative;width:52px;height:52px}
+.mi-txn-ic>*{position:absolute;inset:0;width:52px;height:52px;visibility:hidden}
+.mi-txn-ring{border:3px solid var(--well);border-top-color:var(--ink);border-radius:50%}
+.mi-txn[data-st=busy] .mi-txn-ring{visibility:visible;animation:mi-rot var(--dur-spin) linear infinite}
+@keyframes mi-rot{to{transform:rotate(360deg)}}
+.mi-txn-ic svg{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.mi-txn[data-st=ok] .mi-txn-ic .ok,.mi-txn[data-st=fail] .mi-txn-ic .no{visibility:visible}
+.mi-txn-ic .ok{stroke:var(--ok)}
+.mi-txn-ic .no{stroke:var(--err)}
+.mi-txn-ic .c{stroke-dasharray:145;stroke-dashoffset:145;transform:rotate(-90deg);transform-box:fill-box;transform-origin:center}
+.mi-txn-ic .k{stroke-dasharray:32;stroke-dashoffset:32}
+.mi-txn[data-st=ok] .mi-txn-ic .c{stroke-dashoffset:0;transition:stroke-dashoffset var(--dur-slow) var(--ease-out)}
+.mi-txn[data-st=ok] .mi-txn-ic .k{stroke-dashoffset:0;transition:stroke-dashoffset var(--dur-base) var(--ease-out) var(--dur-slow)}
+.mi-txn-t{margin:0;font-size:17px;font-weight:500;line-height:1.3}
+.mi-txn-t:focus{outline:none}
+.mi-txn .msg:empty,.mi-txn-a:empty{display:none}
+.mi-txn-f,.mi-txn-d{display:none}
+.mi-txn[data-st=fail] .mi-txn-f{display:block}
+.mi-txn[data-st=ok] .mi-txn-d{display:flex;flex-direction:column;align-items:center;gap:2px;animation:mi-txn-up var(--dur-base) var(--ease-out) calc(var(--dur-slow) + var(--dur-fast)) backwards}
+.mi-txn-d .big{line-height:1.2}
+.mi-txn-d .k{line-height:1.4}
+.mi-txn-a{justify-content:center}
+@keyframes mi-txn-up{from{opacity:0;transform:translateY(4px)}}`
 },
 {
   id:"pull-to-refresh", cat:"Gestures", name:"Pull to refresh",
@@ -516,7 +645,7 @@ function specMd(p){
 - **Trigger:** ${p.trigger}
 - **Feedback:** ${p.feedback}
 - **Timing:** \`${p.timing}\`
-- **Reduced motion:** ${p.a11y}
+- **Accessibility:** ${p.a11y}
 
 **Rules**
 
@@ -527,4 +656,19 @@ ${p.rules.map((r,i)=>(i+1)+". "+r).join("\n")}
 ${p.edge.map(r=>"- "+r).join("\n")}`;
 }
 
-if (typeof module !== "undefined") module.exports = { TOKENS_CSS, RULES, PATTERNS, specMd };
+/* Expands the compact one-line CSS in each pattern for display and copying. */
+function prettyCss(css) {
+  let out = "", depth = 0, buf = "";
+  const pad = () => "  ".repeat(depth), flush = () => { const t = buf.trim(); buf = ""; return t; };
+  const decl = t => t.replace(/^([-\w]+):\s*/, "$1: ");
+  for (const ch of css) {
+    if (ch === "{") { out += pad() + flush() + " {\n"; depth++; }
+    else if (ch === ";") out += pad() + decl(flush()) + ";\n";
+    else if (ch === "}") { const t = flush(); if (t) out += pad() + decl(t) + ";\n"; depth = Math.max(0, depth - 1); out += pad() + "}\n"; }
+    else if (ch === "\n" && depth === 0) flush();
+    else buf += ch;
+  }
+  return (out + flush()).trim();
+}
+
+if (typeof module !== "undefined") module.exports = { TOKENS_CSS, RULES, PATTERNS, specMd, prettyCss };

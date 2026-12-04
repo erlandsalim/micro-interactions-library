@@ -37,12 +37,29 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <dt>Feedback</dt><dd>The movement draws the eye to what changed and by how much.</dd>
 <dt>Edge cases</dt><dd><ul><li>Value changes again mid-count: continue from the current shown value.</li><li>Tab in background: jump straight to the final value.</li></ul></dd>
 <dt>Timing</dt><dd><code>--dur-count, ease-out</code></dd>
-<dt>Reduced motion</dt><dd>Under reduced motion show the final value. Announce only the final value.</dd>
+<dt>Accessibility</dt><dd>Under reduced motion show the final value. Announce only the final value.</dd>
 </dl>
 <h2>CSS</h2>
-<pre>.mi-delta{color:var(--ok);opacity:0}
-.mi-delta.is-on{animation:mi-rise calc(var(--dur-slower) * 3) var(--ease-out)}
-@keyframes mi-rise{0%{opacity:0;transform:translateY(6px)}20%,70%{opacity:1;transform:none}100%{opacity:0}}</pre>
+<pre>.mi-delta {
+  color: var(--ok);
+  opacity: 0;
+}
+.mi-delta.is-on {
+  animation: mi-rise calc(var(--dur-slower) * 3) var(--ease-out);
+}
+@keyframes mi-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  20%,70% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}</pre>
 <p class="back">Files for this pattern: <code>style.css</code>, <code>script.js</code> and the markup above. Timing comes from <a href="../../tokens.css">tokens.css</a>.</p>
 </main>
 <script src="script.js"></script>

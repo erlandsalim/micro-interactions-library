@@ -9,7 +9,7 @@
 - **Trigger:** Tap on the copy icon.
 - **Feedback:** Icon morph plus a small tip near the button.
 - **Timing:** `--dur-fast for swap, 1.5s hold`
-- **Reduced motion:** Essential. Tip uses role=status so screen readers hear 'Copied'.
+- **Accessibility:** Essential. Tip uses role=status so screen readers hear 'Copied'.
 
 **Rules**
 
@@ -51,11 +51,41 @@
 ## CSS
 
 ```css
-.mi-copyb{position:relative;width:36px;height:36px}
-.mi-copyb svg{position:absolute;inset:8px;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;transition:opacity var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
-.mi-copyb .i2{opacity:0;transform:scale(.5);stroke:var(--ok)}
-.mi-copyb.is-done .i1{opacity:0;transform:scale(.5)}
-.mi-copyb.is-done .i2{opacity:1;transform:none}
-.mi-tip{opacity:0;transform:translateY(4px);transition:opacity var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
-.mi-tip.is-on{opacity:1;transform:none}
+.mi-copyb {
+  position: relative;
+  width: 36px;
+  height: 36px;
+}
+.mi-copyb svg {
+  position: absolute;
+  inset: 8px;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: opacity var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out);
+}
+.mi-copyb .i2 {
+  opacity: 0;
+  transform: scale(.5);
+  stroke: var(--ok);
+}
+.mi-copyb.is-done .i1 {
+  opacity: 0;
+  transform: scale(.5);
+}
+.mi-copyb.is-done .i2 {
+  opacity: 1;
+  transform: none;
+}
+.mi-tip {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out);
+}
+.mi-tip.is-on {
+  opacity: 1;
+  transform: none;
+}
 ```

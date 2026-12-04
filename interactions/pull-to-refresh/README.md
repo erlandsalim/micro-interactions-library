@@ -9,7 +9,7 @@
 - **Trigger:** Drag down while the list is scrolled to the very top.
 - **Feedback:** Pull distance, arrow rotation and the color change tell people how far is enough before they let go.
 - **Timing:** `No easing while pulling; spring back --dur-slow --ease-out; spinner --dur-spin`
-- **Reduced motion:** A gesture alone is not accessible: keep a Refresh button or auto-refresh. aria-busy on the list while loading.
+- **Accessibility:** A gesture alone is not accessible: keep a Refresh button or auto-refresh. aria-busy on the list while loading.
 
 **Rules**
 
@@ -56,14 +56,57 @@
 ## CSS
 
 ```css
-.mi-ptr{position:relative;overflow-y:auto;overscroll-behavior-y:contain}
-.mi-ptr-list{transition:transform var(--dur-slow) var(--ease-out)}
-.mi-ptr-ind{position:absolute;top:0;left:50%;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--panel);opacity:0;transform:translate(-50%,-44px);transition:transform var(--dur-slow) var(--ease-out),opacity var(--dur-slow) var(--ease-out)}
-.mi-ptr-ind svg{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
-.mi-ptr-ind.is-ready svg,.mi-ptr-ind.is-busy svg{stroke:var(--accent)}
-.mi-ptr-ind.is-busy svg{animation:mi-rot var(--dur-spin) linear infinite}
-.mi-ptr.is-drag .mi-ptr-list,.mi-ptr.is-drag .mi-ptr-ind{transition:none}
-.mi-ptr-new{animation:mi-fade var(--dur-base) var(--ease-out)}
-@keyframes mi-fade{from{opacity:0}}
-@keyframes mi-rot{to{transform:rotate(360deg)}}
+.mi-ptr {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+.mi-ptr-list {
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.mi-ptr-ind {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+  opacity: 0;
+  transform: translate(-50%,-44px);
+  transition: transform var(--dur-slow) var(--ease-out),opacity var(--dur-slow) var(--ease-out);
+}
+.mi-ptr-ind svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.mi-ptr-ind.is-ready svg,.mi-ptr-ind.is-busy svg {
+  stroke: var(--accent);
+}
+.mi-ptr-ind.is-busy svg {
+  animation: mi-rot var(--dur-spin) linear infinite;
+}
+.mi-ptr.is-drag .mi-ptr-list,.mi-ptr.is-drag .mi-ptr-ind {
+  transition: none;
+}
+.mi-ptr-new {
+  animation: mi-fade var(--dur-base) var(--ease-out);
+}
+@keyframes mi-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes mi-rot {
+  to {
+    transform: rotate(360deg);
+  }
+}
 ```

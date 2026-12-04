@@ -37,14 +37,39 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <dt>Feedback</dt><dd>Label swaps to spinner and 'Processing', then a check and 'Disbursed', or an error message.</dd>
 <dt>Edge cases</dt><dd><ul><li>Slow network: after 8s change the label to 'Still working…'.</li><li>User leaves the page mid-request: the result must still be shown when they return.</li><li>Timeout is not failure for money: show 'Checking status' and verify before allowing retry.</li></ul></dd>
 <dt>Timing</dt><dd><code>--dur-base for color change, --dur-spin per rotation</code></dd>
-<dt>Reduced motion</dt><dd>Essential. Spinner slows under reduced motion; announce result in an aria-live region.</dd>
+<dt>Accessibility</dt><dd>Essential. Spinner slows under reduced motion; announce result in an aria-live region.</dd>
 </dl>
 <h2>CSS</h2>
-<pre>.mi-load{min-width:15em;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background-color var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out)}
-.mi-load[data-state=loading]{pointer-events:none;opacity:.85}
-.mi-load[data-state=success]{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
-.mi-spin{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:mi-rot var(--dur-spin) linear infinite}
-@keyframes mi-rot{to{transform:rotate(360deg)}}</pre>
+<pre>.mi-load {
+  min-width: 15em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out);
+}
+.mi-load[data-state=loading] {
+  pointer-events: none;
+  opacity: .85;
+}
+.mi-load[data-state=success] {
+  background: var(--ok-bg);
+  color: var(--ok);
+  border-color: var(--ok);
+}
+.mi-spin {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: mi-rot var(--dur-spin) linear infinite;
+}
+@keyframes mi-rot {
+  to {
+    transform: rotate(360deg);
+  }
+}</pre>
 <p class="back">Files for this pattern: <code>style.css</code>, <code>script.js</code> and the markup above. Timing comes from <a href="../../tokens.css">tokens.css</a>.</p>
 </main>
 <script src="script.js"></script>

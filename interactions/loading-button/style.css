@@ -1,6 +1,31 @@
 /* Loading to success button. Needs the variables from tokens.css. */
-.mi-load{min-width:15em;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background-color var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out)}
-.mi-load[data-state=loading]{pointer-events:none;opacity:.85}
-.mi-load[data-state=success]{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
-.mi-spin{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:mi-rot var(--dur-spin) linear infinite}
-@keyframes mi-rot{to{transform:rotate(360deg)}}
+.mi-load {
+  min-width: 15em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out);
+}
+.mi-load[data-state=loading] {
+  pointer-events: none;
+  opacity: .85;
+}
+.mi-load[data-state=success] {
+  background: var(--ok-bg);
+  color: var(--ok);
+  border-color: var(--ok);
+}
+.mi-spin {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: mi-rot var(--dur-spin) linear infinite;
+}
+@keyframes mi-rot {
+  to {
+    transform: rotate(360deg);
+  }
+}

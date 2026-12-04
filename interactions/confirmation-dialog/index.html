@@ -27,7 +27,7 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <a class="back" href="../../#confirmation-dialog">← All interactions</a>
 <h1>Confirmation dialog</h1>
 <p class="cat">Enter and exit</p>
-<div class="stage"><button class="b danger" id="d-modb">Cancel funding</button><div class="mi-modal" id="d-mod"><div class="mi-dialog" role="alertdialog" aria-labelledby="d-modt"><b id="d-modt">Cancel this funding?</b><p>Rp 10.000.000 goes back to your balance within 1 working day.</p><div class="row end"><button class="b" data-close>Keep funding</button><button class="b danger" data-close>Cancel funding</button></div></div></div></div>
+<div class="stage"><button class="b danger" id="d-modb">Cancel funding</button><div class="mi-modal" id="d-mod"><div class="mi-dialog" role="alertdialog" aria-modal="true" aria-labelledby="d-modt"><b id="d-modt">Cancel this funding?</b><p>Rp 10.000.000 goes back to your balance within 1 working day.</p><div class="row end"><button class="b" data-close>Keep funding</button><button class="b danger" data-close>Cancel funding</button></div></div></div></div>
 <h2>Spec</h2>
 <dl>
 <dt>Use for</dt><dd>Destructive or costly actions: cancel funding, withdraw all, delete account.</dd>
@@ -37,13 +37,37 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <dt>Feedback</dt><dd>Page dims; dialog appears in place, not from an edge.</dd>
 <dt>Edge cases</dt><dd><ul><li>Esc and scrim tap equal the safe option.</li><li>Action fails after confirm: keep the dialog open with the error inside.</li></ul></dd>
 <dt>Timing</dt><dd><code>Enter --dur-base --ease-out, exit --dur-fast --ease-in</code></dd>
-<dt>Reduced motion</dt><dd>Essential. role=alertdialog, focus trapped inside.</dd>
+<dt>Accessibility</dt><dd>Essential. role=alertdialog, focus trapped inside.</dd>
 </dl>
 <h2>CSS</h2>
-<pre>.mi-modal{position:absolute;inset:0;display:grid;place-items:center;padding:12px;background:rgba(10,12,14,.45);opacity:0;visibility:hidden;transition:opacity var(--dur-fast) var(--ease-in),visibility 0s linear var(--dur-fast)}
-.mi-dialog{max-width:320px;padding:16px;border-radius:12px;background:var(--panel);transform:scale(.96);transition:transform var(--dur-fast) var(--ease-in)}
-.mi-modal.is-open{opacity:1;visibility:visible;transition:opacity var(--dur-base) var(--ease-out),visibility 0s}
-.mi-modal.is-open .mi-dialog{transform:none;transition:transform var(--dur-base) var(--ease-out)}</pre>
+<pre>.mi-modal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: rgba(10,12,14,.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-fast) var(--ease-in),visibility 0s linear var(--dur-fast);
+}
+.mi-dialog {
+  max-width: 320px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--panel);
+  transform: scale(.96);
+  transition: transform var(--dur-fast) var(--ease-in);
+}
+.mi-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-base) var(--ease-out),visibility 0s;
+}
+.mi-modal.is-open .mi-dialog {
+  transform: none;
+  transition: transform var(--dur-base) var(--ease-out);
+}</pre>
 <p class="back">Files for this pattern: <code>style.css</code>, <code>script.js</code> and the markup above. Timing comes from <a href="../../tokens.css">tokens.css</a>.</p>
 </main>
 <script src="script.js"></script>

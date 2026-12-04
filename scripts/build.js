@@ -3,7 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 const ROOT = path.join(__dirname, "..");
-const { TOKENS_CSS, PATTERNS, specMd } = require(path.join(ROOT, "assets/patterns.js"));
+const { TOKENS_CSS, PATTERNS, specMd, prettyCss } = require(path.join(ROOT, "assets/patterns.js"));
 const { DEMOS } = require(path.join(ROOT, "assets/demos.js"));
 const LIVE = "https://erlandsalim.github.io/micro-interactions-library/";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -15,7 +15,7 @@ const SHIM = `window.MI = window.MI || { T: ms => ms, off: () => matchMedia("(pr
 for (const p of PATTERNS) {
   const dir = path.join(ROOT, "interactions", p.id);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "style.css"), `/* ${p.name}. Needs the variables from tokens.css. */\n${p.css}\n`);
+  fs.writeFileSync(path.join(dir, "style.css"), `/* ${p.name}. Needs the variables from tokens.css. */\n${prettyCss(p.css)}\n`);
 
   const fn = DEMOS[p.id];
   const body = fn ? fn.toString().replace(/^[^{]*\{/, "").replace(/\}\s*$/, "").trim() : "";
@@ -64,10 +64,10 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <dt>Feedback</dt><dd>${esc(p.feedback)}</dd>
 <dt>Edge cases</dt><dd><ul>${li(p.edge)}</ul></dd>
 <dt>Timing</dt><dd><code>${esc(p.timing)}</code></dd>
-<dt>Reduced motion</dt><dd>${esc(p.a11y)}</dd>
+<dt>Accessibility</dt><dd>${esc(p.a11y)}</dd>
 </dl>
 <h2>CSS</h2>
-<pre>${esc(p.css)}</pre>
+<pre>${esc(prettyCss(p.css))}</pre>
 <p class="back">Files for this pattern: <code>style.css</code>${hasJs ? ", <code>script.js</code>" : ""} and the markup above. Timing comes from <a href="../../tokens.css">tokens.css</a>.</p>
 </main>
 ${hasJs ? '<script src="script.js"></script>\n' : ""}</body>
@@ -94,8 +94,13 @@ ${p.demo.replace(/></g, ">\n<")}
 ## CSS
 
 \`\`\`css
-${p.css}
+${prettyCss(p.css)}
 \`\`\`
 `);
 }
 console.log(`Built ${PATTERNS.length} interactions`);
+
+// Guardrail: warn when the hand-written README table or index.html count falls behind PATTERNS.
+const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8"), home = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+for (const p of PATTERNS) if (!readme.includes(`](interactions/${p.id}/)`)) console.warn(`Warning: README.md has no row for ${p.id}`);
+if (!home.includes(`${PATTERNS.length} small moments`)) console.warn(`Warning: index.html does not say "${PATTERNS.length} small moments"`);
