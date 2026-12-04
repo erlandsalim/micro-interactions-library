@@ -9,7 +9,10 @@ const off = () => root.classList.contains("nomo");
 window.MI = { T: ms => ms * K, off, k: () => K };
 
 $("#pcss").textContent = PATTERNS.map(p => p.css).join("\n");
-$("#tokpre").textContent = TOKENS_CSS;
+$("#tokpre").innerHTML = esc(TOKENS_CSS).replace(/(\/\*[^*]*\*\/)/g, '<span class="c">$1</span>').replace(/(--[a-z-]+)(?=:)/g, '<span class="p">$1</span>');
+const DURS = [...TOKENS_CSS.split("@media")[0].matchAll(/--dur-([a-z]+):(\d+)ms/g)].map(m => [m[1], +m[2]]);
+const DMAX = Math.max(...DURS.map(d => d[1]));
+$("#durs").innerHTML = DURS.map(d => `<div class="dr"><span class="mono">--dur-${d[0]}</span><i style="width:${d[1] / DMAX * 100}%"></i><span>${d[1]}ms</span></div>`).join("");
 $("#rules").innerHTML = RULES.map(r => `<li><b>${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join("");
 
 /* timing scale and easing lanes */
@@ -60,17 +63,35 @@ const setTok = i => {
 };
 $("#toks").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) setTok(+b.dataset.i); });
 $("#play").addEventListener("click", play);
+setTimeout(() => { if (!off()) play(); }, 600);
 
 /* pattern cards */
 const cats = ["All", ...new Set(PATTERNS.map(p => p.cat))];
 $("#cats").innerHTML = cats.map((c, i) => `<button class="chip" aria-pressed="${i === 0}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+const MS = { instant: 100, fast: 150, base: 220, slow: 300, slower: 450, spin: 700, count: 600 };
+const tlabel = t => {
+  const d = /--dur-([a-z]+)/.exec(t), e = /--ease-([a-z]+)/.exec(t);
+  return d && MS[d[1]] ? `<span class="st-t mono" aria-hidden="true">${MS[d[1]]}ms${e ? " · ease-" + e[1] : ""}</span>` : "";
+};
+/* Autoplay: [selector to click, ms to hold before clicking it again (0 = no undo)] */
+const AUTO = {
+  "toggle-switch": ["#d-sw", 1400], "checkbox": [".mi-check input", 1400], "segmented-control": ["#d-seg button:nth-of-type(3)", 0],
+  "accordion": ["#d-acc", 1800], "save-to-watchlist": ["#d-like", 1600], "toast": ["#d-toastb", 0],
+  "loading-button": ["#d-load", 0], "skeleton-loader": ["#d-skelb", 0], "progress-bar": ["#d-progb", 0],
+  "number-count-up": ["#d-balb", 0], "badge-bump": ["#d-badgeb", 0]
+};
+const runAuto = id => {
+  const a = AUTO[id], el = a && document.querySelector(a[0]); if (!el) return;
+  el.click();
+  if (id === "segmented-control") setTimeout(() => document.querySelector("#d-seg button").click(), MI.T(1600));
+  else if (a[1]) setTimeout(() => el.click(), MI.T(a[1]));
+};
 const li = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
 $("#grid").innerHTML = PATTERNS.map(p => `<article class="card" id="${p.id}" data-c="${esc(p.cat)}">
 <div class="ch"><h3><a href="#${p.id}">${esc(p.name)}</a></h3><span>${esc(p.cat)}</span></div>
-<div class="stage">${p.demo}</div>
+<div class="stage">${p.demo}${tlabel(p.timing)}${AUTO[p.id] ? `<button class="st-r" data-replay="${p.id}" aria-label="Replay ${esc(p.name)} demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></button>` : ""}</div>
 <div class="cb"><p class="use">${esc(p.use)}</p>
-<div class="acts"><button class="cp" data-spec="${p.id}">Copy spec</button><button class="cp" data-css="${p.id}">Copy CSS</button><a class="cp" href="interactions/${p.id}/">Open on its own</a><a class="cp" href="${REPO}${p.id}">Source</a></div>
-<button class="mi-acc-h more" aria-expanded="false" aria-controls="sp-${p.id}">Spec and CSS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="acts"><button class="cp pri" data-css="${p.id}">Copy CSS</button><button class="mi-acc-h more" aria-expanded="false" aria-controls="sp-${p.id}">Spec<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="sp"></span><button class="cp ic" data-spec="${p.id}" aria-label="Copy spec as Markdown" title="Copy spec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM9 5.5H6.5A1.5 1.5 0 0 0 5 7v12.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V7a1.5 1.5 0 0 0-1.5-1.5H15M9 12h6M9 16h4"/></svg></button><a class="cp ic" href="interactions/${p.id}/" aria-label="Open ${esc(p.name)} on its own page" title="Open on its own"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg></a><a class="cp ic" href="${REPO}${p.id}" aria-label="${esc(p.name)} source on GitHub" title="Source"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></a></div>
 <div class="mi-acc-b" id="sp-${p.id}"><div><div class="spec"><p class="avoid">Avoid: ${esc(p.avoid)}</p>
 <dl><dt>Trigger</dt><dd>${esc(p.trigger)}</dd><dt>Rules</dt><dd>${li(p.rules)}</dd><dt>Feedback</dt><dd>${esc(p.feedback)}</dd><dt>Edge cases</dt><dd>${li(p.edge)}</dd><dt>Timing</dt><dd><code>${esc(p.timing)}</code></dd><dt>Reduced motion</dt><dd>${esc(p.a11y)}</dd></dl>
 <pre>${esc(p.css)}</pre></div></div></div></div></article>`).join("");
@@ -88,9 +109,11 @@ $("#cats").addEventListener("click", e => {
 });
 
 const copy = async (btn, text) => {
-  const old = btn.textContent;
-  try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; } catch (_) { btn.textContent = "Copy blocked, open CSS and select"; }
-  setTimeout(() => { btn.textContent = old; }, 1500);
+  const ic = btn.classList.contains("ic"), old = ic ? btn.title : btn.textContent;
+  let msg;
+  try { await navigator.clipboard.writeText(text); msg = "Copied"; } catch (_) { msg = ic ? "Copy blocked" : "Copy blocked, open the spec and select"; }
+  if (ic) { btn.title = msg; btn.classList.add("is-done"); } else btn.textContent = msg;
+  setTimeout(() => { if (ic) { btn.title = old; btn.classList.remove("is-done"); } else btn.textContent = old; }, 1500);
 };
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-spec],[data-css]"); if (!b) return;
@@ -115,12 +138,11 @@ const setOpen = (btn, on) => {
   const panel = document.getElementById(btn.getAttribute("aria-controls"));
   panel.inert = !on; panel.classList.toggle("is-open", on);
 };
-document.querySelectorAll(".more,#speedtog").forEach(b => setOpen(b, false));
+document.querySelectorAll(".more").forEach(b => setOpen(b, false));
 document.addEventListener("click", e => {
-  const b = e.target.closest(".more,#speedtog"); if (!b) return;
+  const b = e.target.closest(".more"); if (!b) return;
   const on = b.getAttribute("aria-expanded") !== "true";
   setOpen(b, on);
-  if (b.id === "speedtog" && on) { drawRuler(); setTimeout(play, 250); }
 });
 const ex = $("#expall");
 ex.addEventListener("click", () => {
@@ -130,4 +152,17 @@ ex.addEventListener("click", () => {
 });
 
 Object.values(DEMOS).forEach(fn => fn());
+
+/* play each demo once as it scrolls into view, unless motion is off */
+document.addEventListener("click", e => { const b = e.target.closest("[data-replay]"); if (b) runAuto(b.dataset.replay); });
+const seen = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  seen.unobserve(en.target);
+  if (!off()) setTimeout(() => runAuto(en.target.id), 300);
+}), { threshold: 0.6 });
+Object.keys(AUTO).forEach(id => { const c = document.getElementById(id); if (c) seen.observe(c); });
+
+/* mobile: settings live behind the View button */
+const vb = $("#viewb"), vw = $("#vw");
+vb.addEventListener("click", () => { const on = vb.getAttribute("aria-expanded") !== "true"; vb.setAttribute("aria-expanded", on); vw.classList.toggle("is-open", on); });
 }
