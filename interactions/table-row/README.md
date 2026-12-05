@@ -9,7 +9,7 @@
 - **Trigger:** Pointer enters a row (hover); click, tap or Enter on a row (select).
 - **Feedback:** Row tint on hover, chevron on hover, stronger tint and check on select.
 - **Timing:** `Hover --dur-instant, chevron and select --dur-fast, --ease-out`
-- **Reduced motion:** Essential. Tint and check carry the state; aria-selected on the row.
+- **Accessibility:** Essential. Tint and check carry the state; aria-selected on the row.
 
 **Rules**
 
@@ -85,11 +85,45 @@
 ## CSS
 
 ```css
-.mi-row{cursor:pointer;transition:background-color var(--dur-instant) var(--ease-out)}
-.mi-row .go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;opacity:0;transform:translateX(-4px);transition:opacity var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
-@media (hover:hover){.mi-row:hover{background:var(--well)}.mi-row:hover .go svg{opacity:1;transform:none}}
-@media (hover:none){.mi-row .go svg{opacity:1;transform:none}}
-.mi-row[aria-selected=true]{background:color-mix(in srgb,var(--accent) 14%,transparent)}
-.mi-row[aria-selected=true] .go svg{opacity:1;transform:none;color:var(--accent)}
-.mi-row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.mi-row {
+  cursor: pointer;
+  transition: background-color var(--dur-instant) var(--ease-out);
+}
+.mi-row .go svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out);
+}
+@media (hover:hover) {
+  .mi-row:hover {
+    background: var(--well);
+  }
+  .mi-row:hover .go svg {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (hover:none) {
+  .mi-row .go svg {
+    opacity: 1;
+    transform: none;
+  }
+}
+.mi-row[aria-selected=true] {
+  background: color-mix(in srgb,var(--accent) 14%,transparent);
+}
+.mi-row[aria-selected=true] .go svg {
+  opacity: 1;
+  transform: none;
+  color: var(--accent);
+}
+.mi-row:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
 ```

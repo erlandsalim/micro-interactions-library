@@ -1,5 +1,18 @@
 /* Inline validation. Needs the variables from tokens.css. */
-.mi-field{transition:border-color var(--dur-fast) var(--ease-out)}
-.mi-field[aria-invalid=true]{border-color:var(--err)}
-.mi-shake{animation:mi-shake var(--dur-slow) var(--ease-move)}
-@keyframes mi-shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.mi-field {
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.mi-field[aria-invalid=true] {
+  border-color: var(--err);
+}
+.mi-shake {
+  animation: mi-shake var(--dur-slow) var(--ease-move);
+}
+@keyframes mi-shake {
+  20%,60% {
+    transform: translateX(-6px);
+  }
+  40%,80% {
+    transform: translateX(6px);
+  }
+}

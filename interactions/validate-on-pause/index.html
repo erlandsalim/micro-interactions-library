@@ -37,16 +37,45 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <dt>Feedback</dt><dd>The line under the field moves from hint to checking to result. The border turns red only for real errors.</dd>
 <dt>Edge cases</dt><dd><ul><li>An older response arriving after a newer one is ignored (track a request id).</li><li>Pasting a full value checks at once, no waiting.</li><li>Lookup service down: say so, let people continue, and check again on submit.</li></ul></dd>
 <dt>Timing</dt><dd><code>Debounce 700ms; message change --dur-fast</code></dd>
-<dt>Reduced motion</dt><dd>Essential. Message in an aria-live=polite region; aria-invalid only while an error shows.</dd>
+<dt>Accessibility</dt><dd>Essential. Message in an aria-live=polite region; aria-invalid only while an error shows.</dd>
 </dl>
 <h2>CSS</h2>
-<pre>.mi-vmsg{display:flex;align-items:center;gap:6px;min-height:1.5em;margin:0;font-size:14px;color:var(--muted);transition:color var(--dur-fast) var(--ease-out)}
-.mi-vmsg[data-st=err]{color:var(--err)}
-.mi-vmsg[data-st=ok]{color:var(--ok)}
-.mi-field{transition:border-color var(--dur-fast) var(--ease-out)}
-.mi-field[aria-invalid=true]{border-color:var(--err)}
-.mi-spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:mi-rot var(--dur-spin) linear infinite}
-@keyframes mi-rot{to{transform:rotate(360deg)}}</pre>
+<pre>.mi-vmsg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 1.5em;
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.mi-vmsg[data-st=err] {
+  color: var(--err);
+}
+.mi-vmsg[data-st=ok] {
+  color: var(--ok);
+}
+.mi-field {
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.mi-field[aria-invalid=true] {
+  border-color: var(--err);
+}
+.mi-spin {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: mi-rot var(--dur-spin) linear infinite;
+}
+@keyframes mi-rot {
+  to {
+    transform: rotate(360deg);
+  }
+}</pre>
 <p class="back">Files for this pattern: <code>style.css</code>, <code>script.js</code> and the markup above. Timing comes from <a href="../../tokens.css">tokens.css</a>.</p>
 </main>
 <script src="script.js"></script>

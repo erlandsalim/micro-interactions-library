@@ -37,17 +37,57 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <dt>Feedback</dt><dd>Instant background tint on the option being pointed at; checkbox fills on select; result count changes.</dd>
 <dt>Edge cases</dt><dd><ul><li>Options with 0 matches are dimmed, skip the highlight and cannot be selected.</li><li>Long lists: the highlighted option scrolls into view when moved by keyboard.</li><li>Pointer leaving the list keeps the last keyboard highlight, so focus is never lost.</li></ul></dd>
 <dt>Timing</dt><dd><code>Highlight --dur-instant, checkbox --dur-fast, --ease-out</code></dd>
-<dt>Reduced motion</dt><dd>Essential. role=listbox with aria-multiselectable and aria-activedescendant for the highlight.</dd>
+<dt>Accessibility</dt><dd>Essential. role=listbox with aria-multiselectable and aria-activedescendant for the highlight.</dd>
 </dl>
 <h2>CSS</h2>
-<pre>.mi-opts{margin:0;padding:4px;list-style:none;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
-.mi-opt{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:7px;cursor:pointer;transition:background-color var(--dur-instant) var(--ease-out)}
-.mi-opt.is-active{background:var(--well)}
-.mi-opt .n{margin-left:auto;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.mi-opt .ck{width:18px;height:18px;flex:none;border:1.5px solid var(--track);border-radius:5px;transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
-.mi-opt[aria-selected=true] .ck{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--panel)}
-.mi-opt[aria-disabled=true]{opacity:.45;cursor:default}
-.mi-opts:focus-visible{outline:2px solid var(--ink);outline-offset:2px}</pre>
+<pre>.mi-opts {
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.mi-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color var(--dur-instant) var(--ease-out);
+}
+.mi-opt.is-active {
+  background: var(--well);
+}
+.mi-opt .n {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.mi-opt .ck {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border: 1.5px solid var(--track);
+  border-radius: 5px;
+  transition: background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out);
+}
+.mi-opt[aria-selected=true] .ck {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 3px var(--panel);
+}
+.mi-opt[aria-disabled=true] {
+  opacity: .45;
+  cursor: default;
+}
+.mi-opts:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}</pre>
 <p class="back">Files for this pattern: <code>style.css</code>, <code>script.js</code> and the markup above. Timing comes from <a href="../../tokens.css">tokens.css</a>.</p>
 </main>
 <script src="script.js"></script>

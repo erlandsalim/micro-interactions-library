@@ -9,7 +9,7 @@
 - **Trigger:** Pointer or key down on the element.
 - **Feedback:** Element shrinks slightly. Optional light haptic on mobile.
 - **Timing:** `--dur-instant, --ease-out`
-- **Reduced motion:** Essential. Keep it, the movement is tiny.
+- **Accessibility:** Essential. Keep it, the movement is tiny.
 
 **Rules**
 
@@ -37,6 +37,10 @@
 ## CSS
 
 ```css
-.mi-press{transition:transform var(--dur-instant) var(--ease-out)}
-.mi-press:active{transform:scale(.96)}
+.mi-press {
+  transition: transform var(--dur-instant) var(--ease-out);
+}
+.mi-press:active {
+  transform: scale(.96);
+}
 ```

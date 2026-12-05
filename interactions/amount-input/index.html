@@ -37,14 +37,43 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <dt>Feedback</dt><dd>1000000 reads as 1.000.000 while typing, and the helper line repeats the full amount.</dd>
 <dt>Edge cases</dt><dd><ul><li>Leading zeros are dropped.</li><li>Pasted 'Rp 1.500.000,00' keeps the digits before the comma.</li><li>Max is the balance minus any fee, not the raw balance.</li></ul></dd>
 <dt>Timing</dt><dd><code>Formatting is instant; border color --dur-fast</code></dd>
-<dt>Reduced motion</dt><dd>Essential. Visible label, inputmode=numeric, errors linked with aria-describedby.</dd>
+<dt>Accessibility</dt><dd>Essential. Visible label, inputmode=numeric, errors linked with aria-describedby.</dd>
 </dl>
 <h2>CSS</h2>
-<pre>.mi-money{display:flex;align-items:center;gap:8px;width:100%;height:56px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);transition:border-color var(--dur-fast) var(--ease-out)}
-.mi-money:focus-within{border-color:var(--ink)}
-.mi-money:has(input[aria-invalid=true]){border-color:var(--err)}
-.mi-money span{color:var(--muted);font-size:20px}
-.mi-money input{flex:1;width:100%;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:26px;font-weight:500;font-variant-numeric:tabular-nums}</pre>
+<pre>.mi-money {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 56px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.mi-money:focus-within {
+  border-color: var(--ink);
+}
+.mi-money:has(input[aria-invalid=true]) {
+  border-color: var(--err);
+}
+.mi-money span {
+  color: var(--muted);
+  font-size: 20px;
+}
+.mi-money input {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 26px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}</pre>
 <p class="back">Files for this pattern: <code>style.css</code>, <code>script.js</code> and the markup above. Timing comes from <a href="../../tokens.css">tokens.css</a>.</p>
 </main>
 <script src="script.js"></script>

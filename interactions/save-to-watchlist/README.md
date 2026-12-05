@@ -9,7 +9,7 @@
 - **Trigger:** Tap on the icon.
 - **Feedback:** Pop plus fill makes a small reward for a small action.
 - **Timing:** `--dur-slow --ease-spring`
-- **Reduced motion:** Pop removed under reduced motion; aria-pressed carries the state.
+- **Accessibility:** Pop removed under reduced motion; aria-pressed carries the state.
 
 **Rules**
 
@@ -44,9 +44,35 @@
 ## CSS
 
 ```css
-.mi-like{width:44px;height:44px;border:0;background:none;cursor:pointer;color:var(--muted)}
-.mi-like svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
-.mi-like.is-on{color:var(--accent)}
-.mi-like.is-on svg{fill:currentColor;animation:mi-pop var(--dur-slow) var(--ease-spring)}
-@keyframes mi-pop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+.mi-like {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--muted);
+}
+.mi-like svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.mi-like.is-on {
+  color: var(--accent);
+}
+.mi-like.is-on svg {
+  fill: currentColor;
+  animation: mi-pop var(--dur-slow) var(--ease-spring);
+}
+@keyframes mi-pop {
+  0% {
+    transform: scale(.7);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
 ```

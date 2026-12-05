@@ -1,0 +1,88 @@
+/* Show and hide balance. Needs the variables from tokens.css. */
+.mi-wallet {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: min(300px,100%);
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.mi-wallet.no-tr * {
+  transition: none;
+}
+.mi-eye {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin: -10px -10px -10px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.mi-eye svg {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity var(--dur-fast) var(--ease-move),transform var(--dur-fast) var(--ease-move);
+}
+.mi-eye .i2,.mi-wallet.is-masked .mi-eye .i1 {
+  opacity: 0;
+  transform: scale(.8);
+}
+.mi-wallet.is-masked .mi-eye .i2 {
+  opacity: 1;
+  transform: none;
+}
+.mi-eye:focus-visible {
+  outline: 2px solid var(--ink);
+}
+@media (hover:hover) {
+  .mi-eye:hover {
+    color: var(--ink);
+  }
+}
+.mi-amt {
+  position: relative;
+  display: inline-grid;
+}
+.mi-amt>span {
+  grid-area: 1/1;
+}
+.mi-amt .v {
+  transition: opacity var(--dur-fast) var(--ease-move),visibility 0s;
+}
+.mi-amt .m {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-fast) var(--ease-move),visibility 0s linear var(--dur-fast);
+}
+.mi-wallet.is-masked .v {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-fast) var(--ease-move),visibility 0s linear var(--dur-fast);
+}
+.mi-wallet.is-masked .m {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-fast) var(--ease-move),visibility 0s;
+}
+.mi-amt .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

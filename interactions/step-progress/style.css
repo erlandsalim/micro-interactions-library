@@ -1,0 +1,140 @@
+/* Step progress. Needs the variables from tokens.css. */
+.mi-stepw {
+  container-type: inline-size;
+}
+.mi-steps {
+  display: flex;
+  align-self: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mi-steps li {
+  position: relative;
+  flex: 1;
+  text-align: center;
+}
+.mi-steps button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.mi-steps button:disabled {
+  cursor: default;
+}
+.mi-steps button:focus-visible {
+  outline: 2px solid var(--ink);
+}
+.mi-steps li+li::before,.mi-steps li+li::after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: calc(-50% + 16px);
+  right: calc(50% + 16px);
+  height: 2px;
+}
+.mi-steps li+li::before {
+  background: var(--track);
+}
+.mi-steps li+li::after {
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-move);
+}
+.mi-steps li:not([data-st=todo])::after {
+  transform: scaleX(1);
+}
+.mi-steps .nd {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--track);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  font-style: normal;
+  transition: border-color var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out);
+}
+.mi-steps .nd>* {
+  grid-area: 1/1;
+}
+.mi-steps .nd svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  transition: stroke-dashoffset var(--dur-fast) var(--ease-out);
+}
+.mi-steps [data-st=cur] .nd {
+  border: 2px solid var(--accent);
+  color: var(--ink);
+  transition-delay: var(--dur-base);
+}
+.mi-steps [data-st=done] .nd {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.mi-steps [data-st=done] .n,.mi-steps [data-st=err] .n {
+  visibility: hidden;
+}
+.mi-steps [data-st=done] .nd svg {
+  stroke-dashoffset: 0;
+}
+.mi-steps [data-st=err] .nd {
+  border-color: var(--err);
+  background: var(--err-bg);
+  color: var(--err);
+}
+.mi-steps [data-st=err] .nd::after {
+  content: "!";
+  grid-area: 1/1;
+}
+.mi-steps .lb {
+  font-size: 13px;
+  color: var(--muted);
+}
+.mi-steps [data-st=cur] .lb,.mi-steps [data-st=err] .lb {
+  color: var(--ink);
+  font-weight: 500;
+}
+.mi-stepw .lnk[aria-disabled=true] {
+  color: var(--muted);
+  text-decoration: none;
+  cursor: default;
+}
+.mi-steps .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@container (max-width:340px) {
+  .mi-steps .lb {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

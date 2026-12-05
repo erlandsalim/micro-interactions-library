@@ -1,3 +1,7 @@
 /* Button press. Needs the variables from tokens.css. */
-.mi-press{transition:transform var(--dur-instant) var(--ease-out)}
-.mi-press:active{transform:scale(.96)}
+.mi-press {
+  transition: transform var(--dur-instant) var(--ease-out);
+}
+.mi-press:active {
+  transform: scale(.96);
+}

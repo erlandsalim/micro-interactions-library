@@ -10,7 +10,7 @@ window.MI = { T: ms => ms * K, off, k: () => K };
 
 $("#pcss").textContent = PATTERNS.map(p => p.css).join("\n");
 $("#tokpre").innerHTML = esc(TOKENS_CSS).replace(/(\/\*[^*]*\*\/)/g, '<span class="c">$1</span>').replace(/(--[a-z-]+)(?=:)/g, '<span class="p">$1</span>');
-const DURS = [...TOKENS_CSS.split("@media")[0].matchAll(/--dur-([a-z]+):(\d+)ms/g)].map(m => [m[1], +m[2]]);
+const DURS = [...TOKENS_CSS.split("@media")[0].matchAll(/--dur-([a-z]+):(\d+)ms/g)].map(m => [m[1], +m[2]]).sort((a, b) => a[1] - b[1]);
 const DMAX = Math.max(...DURS.map(d => d[1]));
 $("#durs").innerHTML = DURS.map(d => `<div class="dr"><span class="mono">--dur-${d[0]}</span><i style="width:${d[1] / DMAX * 100}%"></i><span>${d[1]}ms</span></div>`).join("");
 $("#rules").innerHTML = RULES.map(r => `<li><b>${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join("");
@@ -88,13 +88,13 @@ const runAuto = id => {
 };
 const li = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
 $("#grid").innerHTML = PATTERNS.map(p => `<article class="card" id="${p.id}" data-c="${esc(p.cat)}">
-<div class="ch"><h3><a href="#${p.id}">${esc(p.name)}</a></h3><span>${esc(p.cat)}</span></div>
+<div class="ch"><h3><a href="interactions/${p.id}/">${esc(p.name)}</a></h3><span>${esc(p.cat)}</span></div>
 <div class="stage">${p.demo}${tlabel(p.timing)}${AUTO[p.id] ? `<button class="st-r" data-replay="${p.id}" aria-label="Replay ${esc(p.name)} demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></button>` : ""}</div>
 <div class="cb"><p class="use">${esc(p.use)}</p>
 <div class="acts"><button class="cp pri" data-css="${p.id}">Copy CSS</button><button class="mi-acc-h more" aria-expanded="false" aria-controls="sp-${p.id}">Spec<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="sp"></span><button class="cp ic" data-spec="${p.id}" aria-label="Copy spec as Markdown" title="Copy spec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM9 5.5H6.5A1.5 1.5 0 0 0 5 7v12.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V7a1.5 1.5 0 0 0-1.5-1.5H15M9 12h6M9 16h4"/></svg></button><a class="cp ic" href="interactions/${p.id}/" aria-label="Open ${esc(p.name)} on its own page" title="Open on its own"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg></a><a class="cp ic" href="${REPO}${p.id}" aria-label="${esc(p.name)} source on GitHub" title="Source"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></a></div>
 <div class="mi-acc-b" id="sp-${p.id}"><div><div class="spec"><p class="avoid">Avoid: ${esc(p.avoid)}</p>
-<dl><dt>Trigger</dt><dd>${esc(p.trigger)}</dd><dt>Rules</dt><dd>${li(p.rules)}</dd><dt>Feedback</dt><dd>${esc(p.feedback)}</dd><dt>Edge cases</dt><dd>${li(p.edge)}</dd><dt>Timing</dt><dd><code>${esc(p.timing)}</code></dd><dt>Reduced motion</dt><dd>${esc(p.a11y)}</dd></dl>
-<pre>${esc(p.css)}</pre></div></div></div></div></article>`).join("");
+<dl><dt>Trigger</dt><dd>${esc(p.trigger)}</dd><dt>Rules</dt><dd>${li(p.rules)}</dd><dt>Feedback</dt><dd>${esc(p.feedback)}</dd><dt>Edge cases</dt><dd>${li(p.edge)}</dd><dt>Timing</dt><dd><code>${esc(p.timing)}</code></dd><dt>Accessibility</dt><dd>${esc(p.a11y)}</dd></dl>
+<pre>${esc(prettyCss(p.css))}</pre></div></div></div></div></article>`).join("");
 
 const count = () => { $("#cnt").textContent = `Showing ${document.querySelectorAll(".card:not([hidden])").length} of ${PATTERNS.length}`; };
 count();
@@ -118,7 +118,7 @@ const copy = async (btn, text) => {
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-spec],[data-css]"); if (!b) return;
   const p = PATTERNS.find(q => q.id === (b.dataset.spec || b.dataset.css));
-  copy(b, b.dataset.spec ? specMd(p) : p.css);
+  copy(b, b.dataset.spec ? specMd(p) : prettyCss(p.css));
 });
 $("#cptok").addEventListener("click", e => copy(e.currentTarget, TOKENS_CSS));
 
@@ -132,7 +132,7 @@ sl.addEventListener("click", () => {
   sl.setAttribute("aria-checked", on); K = on ? 3 : 1; root.style.setProperty("--mi-s", K);
 });
 
-/* collapsibles: spec panels and the timing scale */
+/* collapsibles: spec panels */
 const setOpen = (btn, on) => {
   btn.setAttribute("aria-expanded", on);
   const panel = document.getElementById(btn.getAttribute("aria-controls"));
@@ -153,6 +153,17 @@ ex.addEventListener("click", () => {
 
 Object.values(DEMOS).forEach(fn => fn());
 
+/* sticky bar height feeds scroll-padding, and a #card link lands below the bar even after fonts load */
+const bar = $(".bar"), setBar = () => root.style.setProperty("--bar-h", bar.offsetHeight + "px");
+setBar(); new ResizeObserver(setBar).observe(bar);
+let hc = null; try { hc = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (_) {}
+if (hc && hc.classList.contains("card")) {
+  let moved = false;
+  ["wheel", "touchmove", "keydown", "pointerdown"].forEach(t => addEventListener(t, () => { moved = true; }, { once: true, passive: true }));
+  hc.scrollIntoView();
+  document.fonts.ready.then(() => { if (!moved) hc.scrollIntoView(); });
+}
+
 /* play each demo once as it scrolls into view, unless motion is off */
 document.addEventListener("click", e => { const b = e.target.closest("[data-replay]"); if (b) runAuto(b.dataset.replay); });
 const seen = new IntersectionObserver(es => es.forEach(en => {
@@ -164,5 +175,9 @@ Object.keys(AUTO).forEach(id => { const c = document.getElementById(id); if (c) 
 
 /* mobile: settings live behind the View button */
 const vb = $("#viewb"), vw = $("#vw");
-vb.addEventListener("click", () => { const on = vb.getAttribute("aria-expanded") !== "true"; vb.setAttribute("aria-expanded", on); vw.classList.toggle("is-open", on); });
+const setVw = on => { vb.setAttribute("aria-expanded", on); vw.classList.toggle("is-open", on); };
+vb.addEventListener("click", () => setVw(vb.getAttribute("aria-expanded") !== "true"));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && vw.classList.contains("is-open")) { setVw(false); vb.focus(); } });
+document.addEventListener("pointerdown", e => { if (vw.classList.contains("is-open") && !e.target.closest("#vw,#viewb")) setVw(false); });
+$("#cats").addEventListener("click", e => { if (e.target.closest(".chip")) setVw(false); });
 }

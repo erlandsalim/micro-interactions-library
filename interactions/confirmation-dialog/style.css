@@ -1,5 +1,29 @@
 /* Confirmation dialog. Needs the variables from tokens.css. */
-.mi-modal{position:absolute;inset:0;display:grid;place-items:center;padding:12px;background:rgba(10,12,14,.45);opacity:0;visibility:hidden;transition:opacity var(--dur-fast) var(--ease-in),visibility 0s linear var(--dur-fast)}
-.mi-dialog{max-width:320px;padding:16px;border-radius:12px;background:var(--panel);transform:scale(.96);transition:transform var(--dur-fast) var(--ease-in)}
-.mi-modal.is-open{opacity:1;visibility:visible;transition:opacity var(--dur-base) var(--ease-out),visibility 0s}
-.mi-modal.is-open .mi-dialog{transform:none;transition:transform var(--dur-base) var(--ease-out)}
+.mi-modal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: rgba(10,12,14,.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-fast) var(--ease-in),visibility 0s linear var(--dur-fast);
+}
+.mi-dialog {
+  max-width: 320px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--panel);
+  transform: scale(.96);
+  transition: transform var(--dur-fast) var(--ease-in);
+}
+.mi-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-base) var(--ease-out),visibility 0s;
+}
+.mi-modal.is-open .mi-dialog {
+  transform: none;
+  transition: transform var(--dur-base) var(--ease-out);
+}
