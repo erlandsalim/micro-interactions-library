@@ -1,0 +1,90 @@
+/* Auto-save indicator. Needs the variables from tokens.css. */
+.mi-as-f {
+  height: auto;
+  padding: 10px 12px;
+  line-height: 1.45;
+  resize: vertical;
+}
+.mi-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.mi-save[data-st=saved] {
+  color: var(--ink);
+}
+.mi-save[data-st=err] {
+  color: var(--err);
+}
+.mi-save-ic {
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+}
+.mi-save-ic>* {
+  grid-area: 1/1;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.mi-save .mi-spin {
+  width: 12px;
+  height: 12px;
+  border-width: 1.5px;
+}
+.mi-save svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--ok);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 22;
+  stroke-dashoffset: 22;
+}
+.mi-save[data-st=saving] .mi-spin {
+  opacity: 1;
+}
+.mi-save[data-st=saved] svg {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: opacity var(--dur-fast) var(--ease-out),stroke-dashoffset var(--dur-base) var(--ease-out);
+}
+.mi-save-t {
+  display: inline-block;
+}
+.mi-save-t.is-in {
+  animation: mi-save-in var(--dur-fast) var(--ease-out);
+}
+@keyframes mi-save-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+.mi-spin {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: mi-rot var(--dur-spin) linear infinite;
+}
+@keyframes mi-rot {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .mi-save svg {
+    stroke-dashoffset: 0;
+  }
+  .mi-save-t.is-in {
+    animation: none;
+  }
+}

@@ -43,6 +43,8 @@ const DEMOS = {
   box.addEventListener("blur", () => light(null));
 },
 
+"focus-ring"() {},
+
 "loading-button"() {
   const $ = s => document.querySelector(s);
   const L = $("#d-load"), M = $("#d-loadmsg");
@@ -110,6 +112,59 @@ toast() {
   toast.addEventListener("focusin", () => clearTimeout(t));
   toast.addEventListener("focusout", e => { if (toast.classList.contains("is-open") && !toast.contains(e.relatedTarget)) arm(); });
   document.querySelector("#d-undo").addEventListener("click", () => { const had = toast.contains(document.activeElement); close(); if (had) tb.focus(); });
+},
+
+"range-slider"() {
+  const r = document.querySelector("#d-rng"), w = document.querySelector("#d-rngw"), o = document.querySelector("#d-rngo"), m = document.querySelector("#d-rngm");
+  const draw = () => {
+    const v = +r.value, p = (v - r.min) / (r.max - r.min);
+    w.style.setProperty("--p", p.toFixed(4));
+    o.textContent = `Rp ${v} jt`; r.setAttribute("aria-valuetext", `Rp ${v} juta`);
+    m.textContent = `About Rp ${(Math.round(v * 1e6 * 1.12 / 12 / 1000) * 1000).toLocaleString("id-ID")} a month for 12 months`;
+  };
+  r.addEventListener("input", draw); draw();
+},
+
+"stepper"() {
+  const box = document.querySelector("#d-stp"), f = document.querySelector("#d-stpv"), m = document.querySelector("#d-stpm");
+  const MIN = 3, MAX = 24, STEP = 3, HINT = "3 to 24 months, in steps of 3. Hold + to repeat.";
+  let v = 12, hold, rep;
+  const btn = d => box.querySelector(`[data-d="${d}"]`);
+  const stop = () => { clearTimeout(hold); clearTimeout(rep); };
+  const show = dir => {
+    f.value = v; f.setAttribute("aria-valuenow", v); f.setAttribute("aria-valuetext", v + " months");
+    btn(-1).setAttribute("aria-disabled", v <= MIN); btn(1).setAttribute("aria-disabled", v >= MAX);
+    if (dir) { f.classList.remove("is-up", "is-down"); void f.offsetWidth; f.classList.add(dir > 0 ? "is-up" : "is-down"); }
+  };
+  const step = d => {
+    const n = v + d * STEP;
+    if (n < MIN || n > MAX) {
+      stop(); box.classList.remove("mi-shake"); void box.offsetWidth; box.classList.add("mi-shake");
+      m.textContent = d > 0 ? `${MAX} months is the longest tenor` : `${MIN} months is the shortest tenor`;
+      return false;
+    }
+    v = n; m.textContent = HINT; show(d); return true;
+  };
+  box.querySelectorAll("button").forEach(b => {
+    const d = +b.dataset.d;
+    b.addEventListener("pointerdown", e => {
+      if (e.button) return; e.preventDefault(); b.focus();
+      if (!step(d)) return;
+      let n = 0;
+      const again = () => { if (step(d)) rep = setTimeout(again, ++n > 4 ? 70 : 150); };
+      hold = setTimeout(again, 400);
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(t => b.addEventListener(t, stop));
+    b.addEventListener("click", e => { if (e.detail === 0) step(d); }); // Enter and Space from the keyboard
+  });
+  f.addEventListener("keydown", e => { if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); step(e.key === "ArrowUp" ? 1 : -1); } });
+  f.addEventListener("input", () => { f.value = f.value.replace(/\D/g, "").slice(0, 2); });
+  f.addEventListener("blur", () => {
+    const raw = +f.value || MIN, n = Math.min(MAX, Math.max(MIN, Math.round(raw / STEP) * STEP));
+    m.textContent = n !== raw ? `Changed to ${n} months, the nearest tenor on offer` : HINT;
+    v = n; show(0);
+  });
+  show(0);
 },
 
 "bottom-sheet"() {
@@ -199,6 +254,81 @@ toast() {
 
 "floating-label"() {},
 
+"password-toggle"() {
+  const f = document.querySelector("#d-pw"), b = document.querySelector("#d-pwb");
+  let had = false;
+  b.addEventListener("pointerdown", e => { had = document.activeElement === f; if (had) e.preventDefault(); });
+  b.addEventListener("click", () => {
+    const s = f.selectionStart, e = f.selectionEnd, show = f.type === "password";
+    f.type = show ? "text" : "password"; b.setAttribute("aria-pressed", show);
+    if (had) { f.focus(); f.setSelectionRange(s, e); }
+    had = false;
+  });
+},
+
+"char-counter"() {
+  const f = document.querySelector("#d-cc"), n = document.querySelector("#d-ccn"), live = document.querySelector("#d-ccl"), MAX = 50;
+  let band = "";
+  const draw = () => {
+    const len = f.value.length, left = MAX - len;
+    const st = left < 0 ? "over" : len >= MAX * .8 ? "near" : "";
+    n.dataset.st = st;
+    n.textContent = st === "over" ? `${-left} over` : st === "near" ? `${left} left` : `${len} / ${MAX}`;
+    st === "over" ? f.setAttribute("aria-invalid", "true") : f.removeAttribute("aria-invalid");
+    const b = left < 0 ? "over" : left === 0 ? "zero" : left <= 10 ? "ten" : "";
+    if (b === band) return;
+    if (b === "over" || (b === "zero" && band !== "over")) { n.classList.remove("is-bump"); void n.offsetWidth; n.classList.add("is-bump"); }
+    live.textContent = b === "over" ? "Over the 50 character limit" : b === "zero" ? "Limit reached" : b === "ten" ? `${left} characters left` : "";
+    band = b;
+  };
+  f.addEventListener("input", draw); draw();
+},
+
+"pin-pad"() {
+  const w = document.querySelector("#d-pin"), dots = document.querySelector("#d-pind"), m = document.querySelector("#d-pinm");
+  const cells = [...dots.children], keys = [...w.querySelectorAll(".mi-keys button")], HINT = "Demo PIN: 123456";
+  let pin = "", tries = 3, busy = false, locked = false, timer;
+  const draw = () => {
+    cells.forEach((c, i) => c.classList.toggle("is-fill", i < pin.length));
+    dots.setAttribute("aria-label", `${pin.length} of 6 digits entered`);
+  };
+  const say = (t, c) => { m.style.color = c || ""; m.textContent = t; };
+  const lock = on => { locked = on; keys.forEach(k => { if (k.dataset.k !== "forgot") k.disabled = on; }); };
+  const lockout = () => {
+    let s = 15; lock(true); clearInterval(timer);
+    const tick = () => {
+      if (s <= 0) { clearInterval(timer); lock(false); tries = 3; say(HINT); return; }
+      say(`Too many wrong PINs. Try again in 0:${String(s).padStart(2, "0")}`, "var(--err)"); s--;
+    };
+    tick(); timer = setInterval(tick, 1000);
+  };
+  const submit = () => {
+    busy = true; say("Checking");
+    setTimeout(() => {
+      if (pin === "123456") {
+        dots.dataset.st = "ok"; say("PIN accepted", "var(--ok)");
+        setTimeout(() => { pin = ""; dots.dataset.st = ""; busy = false; draw(); say(HINT); }, MI.T(2000));
+        return;
+      }
+      tries--; dots.dataset.st = "err"; dots.classList.remove("mi-shake"); void dots.offsetWidth; dots.classList.add("mi-shake");
+      if (tries > 0) say(`Wrong PIN. ${tries} ${tries > 1 ? "tries" : "try"} left.`, "var(--err)");
+      setTimeout(() => { pin = ""; dots.dataset.st = ""; busy = false; draw(); if (tries <= 0) lockout(); }, MI.T(600));
+    }, MI.T(500));
+  };
+  const press = k => {
+    if (k === "forgot") { if (!locked) say("In the app, this opens PIN reset."); return; }
+    if (busy || locked) return;
+    if (k === "del") pin = pin.slice(0, -1);
+    else if (pin.length < 6) pin += k;
+    draw(); if (pin.length === 6) submit();
+  };
+  w.querySelector(".mi-keys").addEventListener("click", e => { const b = e.target.closest("button"); if (b) press(b.dataset.k); });
+  w.addEventListener("keydown", e => {
+    if (/^\d$/.test(e.key)) { e.preventDefault(); press(e.key); }
+    else if (e.key === "Backspace") { e.preventDefault(); press("del"); }
+  });
+},
+
 "skeleton-loader"() {
   const box = document.querySelector("#d-skel");
   const ROWS = [["Rina Hartono", "Repaid Rp 2.150.000", "On time"], ["CV Maju Jaya", "Funded Rp 25.000.000", "Active"], ["Budi Santoso", "Repaid Rp 980.000", "On time"]];
@@ -267,6 +397,30 @@ toast() {
     const step = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - (1 - p) ** 3; shown = from + (to - from) * e; el.textContent = fmt(p < 1 ? shown : to); if (p < 1) raf = requestAnimationFrame(step); else shown = to; };
     raf = requestAnimationFrame(step);
   });
+},
+
+"inline-retry"() {
+  const box = document.querySelector("#d-rtyb"), btn = document.querySelector("#d-rtyx"), msg = document.querySelector("#d-rtym"), list = box.querySelector(".mi-rty-list"), live = document.querySelector("#d-rtyl"), head = document.querySelector("#d-rtyh"), reset = document.querySelector("#d-rtyr");
+  const ROWS = [["Rina Hartono", "Rp 2.150.000 · Today"], ["CV Maju Jaya", "Rp 4.375.000 · 2 Dec"], ["Toko Sinar Abadi", "Rp 1.020.000 · 28 Nov"]];
+  let fails = 0;
+  btn.addEventListener("click", () => {
+    if (box.dataset.st === "busy") return;
+    box.dataset.st = "busy"; btn.setAttribute("aria-disabled", "true"); live.textContent = "Loading repayments";
+    const ok = document.querySelector('input[name="d-rtyo"]:checked').value === "ok";
+    setTimeout(() => {
+      btn.removeAttribute("aria-disabled");
+      if (ok) {
+        fails = 0; box.dataset.st = "ok"; reset.hidden = false;
+        list.innerHTML = ROWS.map(r => `<div><span>${r[0]}</span><span class="num">${r[1]}</span></div>`).join("");
+        live.textContent = "Repayments loaded"; head.focus({ preventScroll: true });
+        return;
+      }
+      fails++; box.dataset.st = "err";
+      msg.textContent = fails >= 3 ? "Still couldn't load. Check your connection, or contact support." : "Couldn't load repayments.";
+      live.textContent = msg.textContent;
+    }, MI.T(1200));
+  });
+  reset.addEventListener("click", () => { box.dataset.st = "err"; reset.hidden = true; fails = 0; msg.textContent = "Couldn't load repayments."; btn.focus(); });
 },
 
 "save-to-watchlist"() {
@@ -394,6 +548,57 @@ toast() {
     else if (b.dataset.act === "hist") s.firstChild.nodeValue = "History opens here in the app. ";
     else { timers.forEach(clearTimeout); timers = []; tx.dataset.st = "idle"; t.textContent = ""; s.textContent = ""; a.innerHTML = ""; $("#d-txnb").focus({ preventScroll: true }); }
   });
+},
+
+"status-chip"() {
+  const chip = document.querySelector("#d-chip"), btn = document.querySelector("#d-chipb"), live = document.querySelector("#d-chipl"), t = chip.querySelector(".mi-chip-t");
+  const ST = [["funding", "Funding"], ["funded", "Funded"], ["repaying", "Repaying"], ["late", "Late 3 days"], ["repaid", "Repaid"]];
+  let i = 0, clean;
+  btn.addEventListener("click", () => {
+    i = (i + 1) % ST.length;
+    const w0 = chip.offsetWidth;
+    t.querySelectorAll(".is-out").forEach(s => s.remove());
+    t.lastElementChild.className = "is-out";
+    const nu = document.createElement("span"); nu.className = "is-in"; nu.textContent = ST[i][1]; t.appendChild(nu);
+    chip.dataset.st = ST[i][0];
+    const w1 = chip.offsetWidth;
+    chip.style.width = w0 + "px"; void chip.offsetWidth; chip.style.width = w1 + "px";
+    chip.classList.remove("is-pulse"); void chip.offsetWidth; chip.classList.add("is-pulse");
+    live.textContent = `Loan LN-1042 is now ${ST[i][1]}`;
+    clearTimeout(clean); clean = setTimeout(() => { chip.style.width = ""; t.querySelectorAll(".is-out").forEach(s => s.remove()); }, MI.T(320));
+  });
+},
+
+"auto-save"() {
+  const f = document.querySelector("#d-as"), s = document.querySelector("#d-ass"), t = document.querySelector("#d-ast"), x = document.querySelector("#d-asx"), live = document.querySelector("#d-asl");
+  let wait, slow, settle, saving = false, again = false, dirty = false;
+  const hhmm = () => new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  const set = (st, html, say) => {
+    if (say) live.textContent = say;
+    if (s.dataset.st === st && t.innerHTML === html) return;
+    s.dataset.st = st; t.innerHTML = html; t.classList.remove("is-in"); void t.offsetWidth; t.classList.add("is-in");
+  };
+  const save = () => {
+    clearTimeout(wait); if (!dirty) return;
+    if (saving) { again = true; return; }
+    saving = true; dirty = false; clearTimeout(settle);
+    slow = setTimeout(() => set("saving", "Saving…"), MI.T(300));
+    setTimeout(() => {
+      clearTimeout(slow); saving = false;
+      if (x.checked) { dirty = true; again = false; set("err", 'Couldn’t save. <button class="lnk" type="button">Retry</button>', "Couldn't save. Your text is kept on this device."); return; }
+      set("saved", "Saved", "Saved");
+      settle = setTimeout(() => set("idle", "Saved at " + hhmm()), MI.T(2000));
+      if (again) { again = false; dirty = true; save(); }
+    }, MI.T(900));
+  };
+  f.addEventListener("input", () => {
+    dirty = true; clearTimeout(wait);
+    if (!saving && s.dataset.st !== "err") { clearTimeout(settle); set("idle", "Unsaved changes"); }
+    wait = setTimeout(save, MI.T(1000));
+  });
+  f.addEventListener("blur", save);
+  s.addEventListener("click", e => { if (e.target.closest("button")) save(); });
+  x.addEventListener("change", () => { if (!x.checked && s.dataset.st === "err") save(); });
 },
 
 "pull-to-refresh"() {

@@ -1,0 +1,86 @@
+/* Range slider with value bubble. Needs the variables from tokens.css. */
+.mi-range {
+  position: relative;
+  width: 100%;
+  padding-top: 38px;
+}
+.mi-range input {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+}
+.mi-range input:focus-visible {
+  outline: 0;
+}
+.mi-range input::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(var(--ink) 0 0) 0/calc(12px + (100% - 24px) * var(--p)) 100% no-repeat,var(--well);
+}
+.mi-range input::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(var(--ink) 0 0) 0/calc(12px + (100% - 24px) * var(--p)) 100% no-repeat,var(--well);
+}
+.mi-range input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -9px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--panel);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.mi-range input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--panel);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.mi-range input:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+.mi-range input:active::-moz-range-thumb {
+  transform: scale(1.15);
+}
+.mi-range input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--panel),0 0 0 5px var(--accent);
+}
+.mi-range input:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 3px var(--panel),0 0 0 5px var(--accent);
+}
+.mi-rng-b {
+  position: absolute;
+  top: 0;
+  left: clamp(36px,calc(12px + (100% - 24px) * var(--p)),calc(100% - 36px));
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: var(--panel);
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translateX(-50%) scale(.92);
+  transform-origin: 50% 100%;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.mi-range:has(input:active) .mi-rng-b,.mi-range:has(input:focus-visible) .mi-rng-b {
+  transform: translateX(-50%) translateY(-2px);
+}
+@media (prefers-reduced-motion:reduce) {
+  .mi-rng-b,.mi-range:has(input:active) .mi-rng-b,.mi-range:has(input:focus-visible) .mi-rng-b {
+    transform: translateX(-50%);
+  }
+  .mi-range input:active::-webkit-slider-thumb,.mi-range input:active::-moz-range-thumb {
+    transform: none;
+  }
+}

@@ -41,7 +41,7 @@ const RULES = [
 
 const PATTERNS = [
 {
-  id:"button-press", cat:"Press and hover", name:"Button press",
+  id:"button-press", cat:"Press, hover and focus", name:"Button press",
   use:"Any tappable element: buttons, cards, list rows, icon buttons.",
   avoid:"Disabled elements, and text links inside paragraphs.",
   trigger:"Pointer or key down on the element.",
@@ -55,7 +55,7 @@ const PATTERNS = [
 .mi-press:active{transform:scale(.96)}`
 },
 {
-  id:"hover-lift", cat:"Press and hover", name:"Hover lift",
+  id:"hover-lift", cat:"Press, hover and focus", name:"Hover lift",
   use:"Clickable cards and rows on desktop, so people know the whole block is a target.",
   avoid:"Touch devices, and blocks that are not clickable.",
   trigger:"Mouse pointer enters the element.",
@@ -69,7 +69,7 @@ const PATTERNS = [
 @media (hover:hover){.mi-lift:hover{transform:translateY(-2px);border-color:var(--ink)}}`
 },
 {
-  id:"table-row", cat:"Press and hover", name:"Table row hover and select",
+  id:"table-row", cat:"Press, hover and focus", name:"Table row hover and select",
   use:"Tables where clicking a row opens or selects it: loan lists, transactions, lender portfolios.",
   avoid:"Read-only tables. A hover highlight on rows that do nothing promises an action that never comes.",
   trigger:"Pointer enters a row (hover); click, tap or Enter on a row (select).",
@@ -88,7 +88,7 @@ const PATTERNS = [
 .mi-row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}`
 },
 {
-  id:"filter-option", cat:"Press and hover", name:"Filter option highlight",
+  id:"filter-option", cat:"Press, hover and focus", name:"Filter option highlight",
   use:"Picking filter values from a fixed list: loan grade, tenor, status, bank.",
   avoid:"Free-text search. Use a search field with suggestions instead.",
   trigger:"Pointer moves over an option, or arrow keys move through the list.",
@@ -106,6 +106,22 @@ const PATTERNS = [
 .mi-opt[aria-selected=true] .ck{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--panel)}
 .mi-opt[aria-disabled=true]{opacity:.45;cursor:default}
 .mi-opts:focus-visible{outline:2px solid var(--ink);outline-offset:2px}`
+},
+{
+  id:"focus-ring", cat:"Press, hover and focus", name:"Focus ring",
+  use:"Every element people can reach with Tab: buttons, links, fields, chips, cards.",
+  avoid:"Mouse clicks and taps on buttons. Use :focus-visible so the ring never flashes on a click.",
+  trigger:"Keyboard focus landing on an element: Tab, Shift+Tab, or arrow keys inside a group.",
+  rules:["Use :focus-visible, so the ring shows for keyboard users and stays away from mouse clicks.","The ring tightens in from 6px to 2px away from the element, so the eye catches where focus went.","It appears with a short ease-out and disappears at once, so it never trails behind the element that lost focus.","2px solid, at least 3:1 contrast against both the element and the background. One ring style across the whole product.","Never remove the outline without putting a visible replacement in its place."],
+  feedback:"A ring closes in around the focused element and follows focus as people tab.",
+  edge:["Text fields show the ring on click too, because browsers treat focus for typing as keyboard focus. That is expected.","A parent with overflow:hidden clips an outside ring. Use outline-offset:-2px (an inside ring) there.","Sticky headers can cover the focused element. Add scroll-padding so it stays in view (WCAG 2.4.11).","Windows high-contrast mode drops box-shadow rings but keeps outline, so draw the ring with outline."],
+  timing:"Enter --dur-fast --ease-out, exit instant",
+  a11y:"Essential: WCAG 2.4.7 needs a visible focus indicator, and 2.4.13 sets its size and contrast. Under reduced motion the ring appears in place without tightening.",
+  demo:`<div class="col"><span class="k">Press Tab to move through these, then click one with the mouse</span><div class="row"><button class="b mi-focus" type="button">Fund</button><button class="b mi-focus" type="button">Details</button><a class="mi-focus mi-focus-l" href="#focus-ring">Loan terms</a></div><input class="in mi-focus" aria-label="Search loans" placeholder="Search loans"></div>`,
+  css:`.mi-focus{outline:2px solid transparent;outline-offset:6px}
+.mi-focus:focus-visible{outline-color:var(--accent);outline-offset:2px;transition:outline-offset var(--dur-fast) var(--ease-out),outline-color var(--dur-fast) var(--ease-out)}
+.mi-focus-l{padding:2px 4px;border-radius:4px;font-size:15px}
+@media (prefers-reduced-motion:reduce){.mi-focus{outline-offset:2px}}`
 },
 {
   id:"loading-button", cat:"Buttons and actions", name:"Loading to success button",
@@ -223,6 +239,61 @@ const PATTERNS = [
   css:`.mi-seg{position:relative;display:inline-flex;padding:3px;border-radius:10px;background:var(--well)}
 .mi-seg button{position:relative;z-index:1;min-width:52px;padding:8px 12px;border:0;background:none;font:inherit;cursor:pointer}
 .mi-seg-ind{position:absolute;top:3px;bottom:3px;left:0;border-radius:8px;background:var(--panel);transition:transform var(--dur-base) var(--ease-move),width var(--dur-base) var(--ease-move)}`
+},
+{
+  id:"range-slider", cat:"Selection", name:"Range slider with value bubble",
+  use:"Picking a value from a wide range where the feel matters more than the exact number: loan amount, tenor, auto-invest budget.",
+  avoid:"Exact amounts people already know, like a transfer. Use an amount field. Under about 5 options, use a segmented control.",
+  trigger:"Dragging the thumb, tapping the track, or arrow keys on the focused slider.",
+  rules:["The thumb snaps to fixed steps (Rp 1 jt here), so the bubble never shows an odd number like Rp 13.471.200.","A bubble above the thumb shows the formatted value and follows it. It grows slightly while dragging or focused, and settles on release.","The track fills from the minimum up to the thumb.","Numbers that depend on it, like the monthly repayment, update while dragging, not only on release.","Pair it with a typed field or quick picks when people may need an exact amount."],
+  feedback:"The bubble value, the track fill and the repayment line all move with the thumb.",
+  edge:["Near the ends, the bubble stays inside the track instead of hanging off the edge.","Tapping the track jumps the thumb there.","A minimum that changes (by credit limit) moves the start label and clamps the current value, with a note saying why.","Very wide ranges (Rp 1 jt to Rp 2 M) need bigger steps at the top, or a typed field."],
+  timing:"Bubble and thumb grow --dur-fast --ease-out; the value follows the pointer with no delay",
+  a11y:"Essential. A native range input, so arrows, Page Up/Down, Home and End work. aria-valuetext reads 'Rp 14 juta' instead of 14. The bubble is an output linked to the input. Under reduced motion the bubble does not grow.",
+  demo:`<div class="col wide"><label class="lab" for="d-rng">Loan amount</label><div class="mi-range" id="d-rngw" style="--p:.2"><output class="mi-rng-b" for="d-rng" id="d-rngo">Rp 14 jt</output><input type="range" id="d-rng" min="5" max="50" step="1" value="14" aria-valuetext="Rp 14 juta" aria-describedby="d-rngm"></div><div class="row sb k"><span>Rp 5 jt</span><span>Rp 50 jt</span></div><p class="msg" id="d-rngm">About Rp 1.307.000 a month for 12 months</p></div>`,
+  css:`.mi-range{position:relative;width:100%;padding-top:38px}
+.mi-range input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:0;background:none;cursor:pointer}
+.mi-range input:focus-visible{outline:0}
+.mi-range input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(var(--ink) 0 0) 0/calc(12px + (100% - 24px) * var(--p)) 100% no-repeat,var(--well)}
+.mi-range input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(var(--ink) 0 0) 0/calc(12px + (100% - 24px) * var(--p)) 100% no-repeat,var(--well)}
+.mi-range input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border:2px solid var(--ink);border-radius:50%;background:var(--panel);transition:transform var(--dur-fast) var(--ease-out)}
+.mi-range input::-moz-range-thumb{width:20px;height:20px;border:2px solid var(--ink);border-radius:50%;background:var(--panel);transition:transform var(--dur-fast) var(--ease-out)}
+.mi-range input:active::-webkit-slider-thumb{transform:scale(1.15)}
+.mi-range input:active::-moz-range-thumb{transform:scale(1.15)}
+.mi-range input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--accent)}
+.mi-range input:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--accent)}
+.mi-rng-b{position:absolute;top:0;left:clamp(36px,calc(12px + (100% - 24px) * var(--p)),calc(100% - 36px));padding:3px 9px;border-radius:7px;background:var(--ink);color:var(--panel);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;transform:translateX(-50%) scale(.92);transform-origin:50% 100%;transition:transform var(--dur-fast) var(--ease-out)}
+.mi-range:has(input:active) .mi-rng-b,.mi-range:has(input:focus-visible) .mi-rng-b{transform:translateX(-50%) translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.mi-rng-b,.mi-range:has(input:active) .mi-rng-b,.mi-range:has(input:focus-visible) .mi-rng-b{transform:translateX(-50%)}.mi-range input:active::-webkit-slider-thumb,.mi-range input:active::-moz-range-thumb{transform:none}}`
+},
+{
+  id:"stepper", cat:"Selection", name:"Stepper with hold to repeat",
+  use:"Small whole numbers people nudge up or down: tenor in months, number of loan units, auto-invest count.",
+  avoid:"Large or precise numbers (use a field), and ranges wider than about 20 steps (use a slider).",
+  trigger:"Tapping or holding − or +, arrow keys in the field, or typing a number.",
+  rules:["One tap moves one step. Holding repeats after 400ms, then speeds up, so long trips don't need 20 taps.","The number slides in from the direction it moved: up for +, down for −.","At the limit the button looks disabled but stays focusable. Pressing it gives a small shake and a message that names the limit.","Typing works too. The value is checked on blur and moved to the nearest allowed step, with a note when it changed.","Up and Down arrows step the value when the field is focused."],
+  feedback:"The number changes with a short slide, and the hint line names the limits.",
+  edge:["Holding into the limit stops the repeat at once; it shakes one time, not on every repeat.","Releasing or sliding the pointer off the button stops the repeat.","A typed value off the step grid (13 with steps of 3) rounds to the nearest valid step and says so.","Dependent numbers (repayment, total) update on each step, not only at the end of a hold."],
+  timing:"Value slide --dur-fast --ease-out; limit shake --dur-slow --ease-move; hold delay 400ms, then every 150ms, then every 70ms",
+  a11y:"Essential. The field has role=spinbutton with aria-valuemin, aria-valuemax, aria-valuenow and aria-valuetext; − and + have labels like 'Fewer months'. The limit message sits in a polite live region. Under reduced motion the number changes without sliding or shaking.",
+  demo:`<div class="col"><span class="lab" id="d-stpl">Tenor</span><div class="row"><div class="mi-step" id="d-stp"><button type="button" data-d="-1" aria-label="Fewer months"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><span class="mi-step-v"><input id="d-stpv" value="12" inputmode="numeric" autocomplete="off" role="spinbutton" aria-labelledby="d-stpl" aria-valuemin="3" aria-valuemax="24" aria-valuenow="12" aria-valuetext="12 months"></span><button type="button" data-d="1" aria-label="More months"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div><span>months</span></div><p class="msg" id="d-stpm" role="status">3 to 24 months, in steps of 3. Hold + to repeat.</p></div>`,
+  css:`.mi-step{display:inline-flex;align-items:center;height:48px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.mi-step button{display:grid;place-items:center;width:48px;height:100%;padding:0;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:transform var(--dur-instant) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.mi-step button:active{transform:scale(.88)}
+.mi-step button[aria-disabled=true]{color:var(--track);cursor:default}
+.mi-step button[aria-disabled=true]:active{transform:none}
+.mi-step button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.mi-step svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.mi-step-v{display:block;width:52px;overflow:hidden;border-inline:1px solid var(--line)}
+.mi-step input{display:block;width:100%;height:46px;border:0;background:none;color:var(--ink);font:inherit;font-size:20px;font-weight:500;font-variant-numeric:tabular-nums;text-align:center;outline:0}
+.mi-step input:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+.mi-step input.is-up{animation:mi-step-up var(--dur-fast) var(--ease-out)}
+.mi-step input.is-down{animation:mi-step-down var(--dur-fast) var(--ease-out)}
+@keyframes mi-step-up{from{transform:translateY(40%);opacity:.3}}
+@keyframes mi-step-down{from{transform:translateY(-40%);opacity:.3}}
+.mi-step.mi-shake{animation:mi-shake var(--dur-slow) var(--ease-move)}
+@keyframes mi-shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.mi-step input.is-up,.mi-step input.is-down,.mi-step.mi-shake{animation:none}}`
 },
 {
   id:"toast", cat:"Enter and exit", name:"Toast slide-in",
@@ -418,6 +489,79 @@ const PATTERNS = [
 .mi-money input{flex:1;width:100%;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:26px;font-weight:500;font-variant-numeric:tabular-nums}`
 },
 {
+  id:"password-toggle", cat:"Forms", name:"Show and hide password",
+  use:"Password fields people type blind and want to check: sign up, login, changing a password.",
+  avoid:"OTP codes, which are short-lived and shown openly anyway. With this toggle, a confirm-password field is no longer needed.",
+  trigger:"Tapping the eye button at the end of the field.",
+  rules:["Starts hidden. The button is labelled 'Show password' and reports pressed while the password is visible.","Toggling keeps focus and the caret where they were, so people can keep typing without tapping the field again.","The icon changes by erasing or drawing a slash across the eye, not by jumping to a new icon.","Hide it again when the form is submitted or the page is left, so it is not visible when people come back.","Paste and password managers keep working."],
+  feedback:"The dots turn into readable text and the slash across the eye erases.",
+  edge:["Showing the password must not clear it or move the caret to the end.","The button is type=button, so it never submits the form.","Screen readers hear the button's pressed state; the password itself is never read out on toggle.","Some browsers add their own reveal button (Edge). Hide it with ::-ms-reveal so there are not two."],
+  timing:"Slash draws --dur-base --ease-move",
+  a11y:"Essential. The toggle is a button with aria-pressed and a fixed label; the field keeps its visible label and autocomplete=current-password. Under reduced motion the slash appears without drawing.",
+  demo:`<div class="col"><label class="lab" for="d-pw">Password</label><div class="mi-pw"><input class="in" id="d-pw" type="password" value="pinjam-aman-24" autocomplete="current-password" spellcheck="false"><button type="button" id="d-pwb" aria-pressed="false" aria-label="Show password" aria-controls="d-pw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 4l16 16"/></svg></button></div><p class="msg k">Put the caret in the middle of the password, then tap the eye</p></div>`,
+  css:`.mi-pw{position:relative;width:100%}
+.mi-pw input{padding-right:48px}
+.mi-pw input::-ms-reveal{display:none}
+.mi-pw button{position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer}
+@media (hover:hover){.mi-pw button:hover{color:var(--ink)}}
+.mi-pw button:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+.mi-pw svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mi-pw .sl{stroke-dasharray:23;stroke-dashoffset:0;transition:stroke-dashoffset var(--dur-base) var(--ease-move)}
+.mi-pw button[aria-pressed=true] .sl{stroke-dashoffset:23}
+@media (prefers-reduced-motion:reduce){.mi-pw .sl{transition:none}}`
+},
+{
+  id:"char-counter", cat:"Forms", name:"Character counter",
+  use:"Fields with a length limit people are likely to hit: transfer notes, bank remarks, loan purpose, display names.",
+  avoid:"Limits far beyond normal use, like a 2,000-character message box. The counter is just noise there.",
+  trigger:"Typing or pasting in the field.",
+  rules:["Show the count quietly from the start ('34 / 50'), so the limit is no surprise.","From 80% of the limit, switch to what is left ('8 left') in ink, so it reads as a warning without relying on color.","Let people type past the limit instead of cutting them off. The counter turns red with how far over they are, and submit says what to fix.","Never silently trim pasted text. Show all of it and let people choose what to cut.","Screen readers hear the count only at thresholds (10 left, limit reached, over), not on every keystroke."],
+  feedback:"The counter changes from a count to characters left, then turns red with a small bump when the limit is crossed.",
+  edge:["Emoji and some letters count as more than one character on a server. Count what the server counts.","When the server limit is strict, like a bank transfer remark, block submit while over. Never cut the text after submit.","Line breaks count as characters; say so if the field allows them."],
+  timing:"Color --dur-fast --ease-out; limit bump --dur-base --ease-spring",
+  a11y:"Essential. The counter is linked to the field with aria-describedby, and threshold messages go to a separate polite live region so they are not read on every key. Over the limit, the field gets aria-invalid. Under reduced motion the counter changes color without the bump.",
+  demo:`<div class="col wide"><label class="lab" for="d-cc">Transfer note</label><textarea class="in mi-cc-f" id="d-cc" rows="2" aria-describedby="d-ccn d-cch">Repayment for invoice INV-2026-118</textarea><div class="row sb"><span class="k" id="d-cch">Shown on the borrower's bank statement</span><span class="mi-cc" id="d-ccn" data-st="">34 / 50</span></div><span class="mi-sr" id="d-ccl" role="status"></span></div>`,
+  css:`.mi-cc-f{height:auto;min-height:68px;padding:10px 12px;line-height:1.4;resize:vertical;transition:border-color var(--dur-fast) var(--ease-out)}
+.mi-cc-f[aria-invalid=true]{border-color:var(--err)}
+.mi-cc{display:inline-block;flex:none;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;transition:color var(--dur-fast) var(--ease-out)}
+.mi-cc[data-st=near]{color:var(--ink);font-weight:500}
+.mi-cc[data-st=over]{color:var(--err);font-weight:500}
+.mi-cc.is-bump{animation:mi-cc-bump var(--dur-base) var(--ease-spring)}
+@keyframes mi-cc-bump{40%{transform:scale(1.2)}}
+.mi-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.mi-cc.is-bump{animation:none}}`
+},
+{
+  id:"pin-pad", cat:"Forms", name:"PIN pad",
+  use:"PINs people chose themselves to approve money actions: e-wallet payments, withdrawals, unlocking the app.",
+  avoid:"One-time codes from SMS (use the OTP input, so autofill works), and passwords.",
+  trigger:"A screen asks for the PIN before a sensitive action.",
+  rules:["Six dots fill as digits are entered, each with a light pop. Digits are never shown, not even for a moment.","The sixth digit submits on its own. The delete key removes the last digit.","Wrong PIN: the dots turn red, shake and clear, and the message says how many tries are left.","After 3 wrong tries, entry locks with a visible countdown. Each lockout lasts longer, and then the account asks for a PIN reset.","Physical keyboards work too: digits and Backspace."],
+  feedback:"Filled dots show progress without showing the digits. Color, shake and the message give the result.",
+  edge:["The lockout is stored on the server, so closing and reopening the app does not reset it.","'Forgot PIN' stays visible and usable during the lockout.","Keys keep the same layout every time. A shuffled keypad slows everyone down; use one only if a security review asks for it.","A double tap enters the digit twice. That is expected, so keys have no debounce."],
+  timing:"Dot pop --dur-fast --ease-spring; shake --dur-slow --ease-move",
+  a11y:"Essential. Keys are real buttons with labels, the dots have a text alternative ('3 of 6 digits entered'), and the result goes to a polite live region. Under reduced motion the dots fill without popping and do not shake; red and the message carry the error.",
+  demo:`<div class="col mi-pin-w" id="d-pin"><span class="k">Enter your PIN to withdraw Rp 5.000.000</span><div class="mi-pin" id="d-pind" role="img" aria-label="0 of 6 digits entered"><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="msg" id="d-pinm" role="status">Demo PIN: 123456</p><div class="mi-keys"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="mi-key-l" data-k="forgot">Forgot?</button><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="Delete last digit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></button></div></div>`,
+  css:`.mi-pin-w{align-items:center;gap:8px}
+.mi-pin{display:flex;gap:14px;padding:6px 0}
+.mi-pin i{width:14px;height:14px;border:1.5px solid var(--track);border-radius:50%;transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+.mi-pin i.is-fill{background:var(--ink);border-color:var(--ink);animation:mi-pin-pop var(--dur-fast) var(--ease-spring)}
+@keyframes mi-pin-pop{from{transform:scale(.5)}}
+.mi-pin[data-st=err] i{border-color:var(--err);background:var(--err)}
+.mi-pin[data-st=ok] i{border-color:var(--ok);background:var(--ok)}
+.mi-pin.mi-shake{animation:mi-shake var(--dur-slow) var(--ease-move)}
+@keyframes mi-shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.mi-keys{display:grid;grid-template-columns:repeat(3,64px);gap:6px}
+.mi-keys button{display:grid;place-items:center;height:44px;padding:0;border:0;border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-size:20px;font-variant-numeric:tabular-nums;cursor:pointer;touch-action:manipulation;transition:transform var(--dur-instant) var(--ease-out),background-color var(--dur-instant) var(--ease-out)}
+.mi-keys button:active{transform:scale(.94);background:var(--well)}
+.mi-keys button:disabled{color:var(--track);cursor:default}
+.mi-keys button:disabled:active{transform:none;background:var(--panel)}
+.mi-keys button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mi-keys .mi-key-l{font-size:13px;color:var(--muted)}
+.mi-keys svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){.mi-pin i.is-fill,.mi-pin.mi-shake{animation:none}}`
+},
+{
   id:"skeleton-loader", cat:"Loading and progress", name:"Skeleton loader",
   use:"Lists, cards and dashboards loading for more than ~300ms.",
   avoid:"Loads under 300ms (it only flashes) and actions on a single button.",
@@ -503,6 +647,40 @@ const PATTERNS = [
 @keyframes mi-rise{0%{opacity:0;transform:translateY(6px)}20%,70%{opacity:1;transform:none}100%{opacity:0}}`
 },
 {
+  id:"inline-retry", cat:"Loading and progress", name:"Inline retry",
+  use:"One section of a page that failed to load while the rest worked: recent repayments, a portfolio chart, a list of documents.",
+  avoid:"Whole-page failures (use a full error state), and failed money actions (use Transaction status).",
+  trigger:"System: the request for one section fails or times out.",
+  rules:["The error takes the place of the section that failed, at about its size, so the page does not jump.","Say what did not load and what to do in plain words, 'Couldn't load repayments' and Retry. No error codes up front.","Retry shows its spinner inside the same button, which keeps its width. Then the content fades in.","Retry once on its own, quietly, before showing the error at all. When the connection comes back, retry without being asked.","After the third failed try, add another way out: check the connection, or contact support."],
+  feedback:"A quiet row with an icon, a message and Retry. Retry turns into a spinner, then the rows fade in.",
+  edge:["Cached data exists: show it with 'Last updated 10:42' and a small retry, instead of an error.","Several sections fail at once: it is probably the connection, so show one banner instead of five errors.","Very fast failures: keep the spinner for at least 400ms so people see that a retry happened."],
+  timing:"Rows fade --dur-base --ease-out; spinner shown at least 400ms",
+  a11y:"Essential. The error and the result are announced through a polite live region. Retry keeps focus while loading; on success focus moves to the section heading, so keyboard users are not left on a button that is gone. Under reduced motion the rows appear without fading.",
+  demo:`<div class="col wide"><div class="row" role="radiogroup" aria-label="Demo outcome"><label class="opt"><input type="radio" name="d-rtyo" value="ok" checked> Next try works</label><label class="opt"><input type="radio" name="d-rtyo" value="fail"> Next try fails</label></div><div class="mi-rty-box"><div class="mi-rty-hd"><b class="mi-rty-h" tabindex="-1" id="d-rtyh">Recent repayments</b><button class="lnk k" id="d-rtyr" type="button" hidden>Simulate failure again</button></div><div class="mi-rty" id="d-rtyb" data-st="err"><div class="mi-rty-err"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.01"/></svg><span id="d-rtym">Couldn't load repayments.</span><button class="b mi-rty-btn" id="d-rtyx" type="button"><span>Retry</span><i class="mi-spin" aria-hidden="true"></i></button></div><div class="mi-rty-list"></div></div></div><span class="mi-sr" id="d-rtyl" role="status"></span></div>`,
+  css:`.mi-rty-box{align-self:stretch;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.mi-rty-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.mi-rty-h{font-weight:500;outline:0}
+.mi-rty{display:grid;min-height:114px}
+.mi-rty-err{display:flex;align-items:center;align-self:center;gap:10px;padding:14px;font-size:14px;color:var(--muted)}
+.mi-rty-err svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.mi-rty-err span{flex:1}
+.mi-rty-btn{position:relative;flex:none;height:36px;padding:0 14px;font-size:14px}
+.mi-rty-btn .mi-spin{position:absolute;left:50%;top:50%;margin:-7px 0 0 -7px;opacity:0}
+.mi-rty[data-st=busy] .mi-rty-btn>span{opacity:0}
+.mi-rty[data-st=busy] .mi-rty-btn .mi-spin{opacity:1}
+.mi-rty[data-st=ok] .mi-rty-err{display:none}
+.mi-rty-list{display:none}
+.mi-rty[data-st=ok] .mi-rty-list{display:block}
+.mi-rty-list div{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;border-top:1px solid var(--line);font-size:14px;animation:mi-rty-in var(--dur-base) var(--ease-out) backwards}
+.mi-rty-list div:first-child{border-top:0}
+.mi-rty-list div:nth-child(2){animation-delay:40ms}
+.mi-rty-list div:nth-child(3){animation-delay:80ms}
+@keyframes mi-rty-in{from{opacity:0;transform:translateY(4px)}}
+.mi-spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:mi-rot var(--dur-spin) linear infinite}
+@keyframes mi-rot{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.mi-rty-list div{animation:none}}`
+},
+{
   id:"save-to-watchlist", cat:"Reactions and status", name:"Save to watchlist",
   use:"Bookmark, favourite, watchlist, like.",
   avoid:"Serious actions. Bounce makes things feel playful.",
@@ -574,6 +752,64 @@ const PATTERNS = [
 .mi-txn-d .k{line-height:1.4}
 .mi-txn-a{justify-content:center}
 @keyframes mi-txn-up{from{opacity:0;transform:translateY(4px)}}`
+},
+{
+  id:"status-chip", cat:"Reactions and status", name:"Status change chip",
+  use:"An item's status changing while people look at it: a loan going from Funding to Funded to Repaid, a KYC check, a payout.",
+  avoid:"Statuses on a list that just loaded; only animate changes that happen while the screen is open. The result of the person's own action belongs on the button or in a toast.",
+  trigger:"System: a new status arrives from the server or a live update.",
+  rules:["The old label slides up and out while the new one slides in from below, so the change is noticed without a jump.","The chip's color and width change smoothly to fit the new label.","Every status has a label, a color and a dot, so it never depends on color alone.","One soft pulse around the chip marks a change that came from outside. No pulse when the list first loads.","If several updates arrive at once, show only the latest; don't play every step in a row."],
+  feedback:"The label rolls to the new status, the color shifts, and a single ring pulses around the chip.",
+  edge:["A status that goes backwards (Funded back to Funding after a cancelled investment) uses the same motion and explains why in the row.","Rows off screen update without animation; nobody is there to see it.","Late or failed statuses also show elsewhere, in a banner or notification, because one chip in a long list is easy to miss."],
+  timing:"Label roll, color and width --dur-base --ease-move; pulse --dur-slower --ease-out",
+  a11y:"Essential: the label carries the status. For the item people are looking at, a polite live region says 'Loan LN-1042 is now Funded'. Under reduced motion the label and color change in place, without the roll or the pulse.",
+  demo:`<div class="col wide"><div class="mi-chiprow"><div><b>LN-1042 · CV Maju Jaya</b><span class="k">Rp 50.000.000 · 12 months</span></div><span class="mi-chip" id="d-chip" data-st="funding"><i></i><span class="mi-chip-t"><span>Funding</span></span></span></div><button class="b" id="d-chipb" type="button">Simulate server update</button><span class="mi-sr" id="d-chipl" role="status"></span></div>`,
+  css:`.mi-chiprow{display:flex;align-items:center;justify-content:space-between;gap:12px;align-self:stretch;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.mi-chiprow>div{display:flex;flex-direction:column;font-size:14px}
+.mi-chiprow b{font-weight:500}
+.mi-chip{display:inline-flex;align-items:center;gap:6px;flex:none;height:28px;padding:0 10px;border-radius:14px;background:var(--well);color:var(--muted);font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;transition:background-color var(--dur-base) var(--ease-move),color var(--dur-base) var(--ease-move),width var(--dur-base) var(--ease-move)}
+.mi-chip i{width:6px;height:6px;flex:none;border-radius:50%;background:currentColor}
+.mi-chip-t{position:relative;display:block;height:28px;line-height:28px;overflow:hidden}
+.mi-chip-t span{display:block}
+.mi-chip-t .is-out{position:absolute;left:0;top:0;animation:mi-chip-out var(--dur-base) var(--ease-move) forwards}
+.mi-chip-t .is-in{animation:mi-chip-in var(--dur-base) var(--ease-move)}
+@keyframes mi-chip-out{to{transform:translateY(-100%);opacity:0}}
+@keyframes mi-chip-in{from{transform:translateY(100%);opacity:0}}
+.mi-chip[data-st=funded]{background:var(--ok-bg);color:var(--ok)}
+.mi-chip[data-st=repaying]{color:var(--ink)}
+.mi-chip[data-st=late]{background:var(--err-bg);color:var(--err)}
+.mi-chip[data-st=repaid]{background:var(--ink);color:var(--panel)}
+.mi-chip.is-pulse{animation:mi-chip-pulse var(--dur-slower) var(--ease-out)}
+@keyframes mi-chip-pulse{from{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 45%,transparent)}to{box-shadow:0 0 0 8px transparent}}
+@media (prefers-reduced-motion:reduce){.mi-chip-t .is-out{display:none}.mi-chip-t .is-in,.mi-chip.is-pulse{animation:none}}`
+},
+{
+  id:"auto-save", cat:"Reactions and status", name:"Auto-save indicator",
+  use:"Drafts and settings that save without a button: loan application drafts, notes on a borrower, profile fields.",
+  avoid:"Anything that moves money or sends something to someone; those need an explicit button. Forms where a half-finished state would be wrong to keep.",
+  trigger:"People stop typing for about a second, or leave the field.",
+  rules:["Save 1s after typing stops and on blur, not on every keystroke.","The status goes Saving…, then Saved with a check, and after 2s settles into a quiet 'Saved at 14:02'.","Show Saving… only if the save takes longer than about 300ms, so fast saves don't flicker.","Typing is never blocked while a save runs. Changes made during a save trigger one more save after it.","A failed save says so in place, keeps the text on the device and offers Retry. It also retries on its own when the connection comes back."],
+  feedback:"A small status line next to the field: a spinner and Saving…, a check and Saved, then a timestamp.",
+  edge:["Leaving the page with unsaved changes asks first.","Two tabs editing the same draft: the later save wins and the other tab says it is out of date.","Offline: say 'Saved on this device', never 'Saved'."],
+  timing:"Status swap --dur-fast --ease-out; check draws --dur-base --ease-out; settles after 2s",
+  a11y:"Essential. Saved and errors go to a polite live region; Saving… does not, so screen readers are not chatty. Under reduced motion the check appears without drawing.",
+  demo:`<div class="col wide"><div class="row sb"><label class="lab" for="d-as">Loan purpose</label><span class="mi-save" id="d-ass" data-st="idle"><span class="mi-save-ic"><i class="mi-spin"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="mi-save-t" id="d-ast">All changes saved</span></span></div><textarea class="in mi-as-f" id="d-as" rows="3">Working capital for 3 new delivery vans before Lebaran.</textarea><label class="opt"><input type="checkbox" id="d-asx"> Simulate no connection</label><span class="mi-sr" id="d-asl" role="status"></span></div>`,
+  css:`.mi-as-f{height:auto;padding:10px 12px;line-height:1.45;resize:vertical}
+.mi-save{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap}
+.mi-save[data-st=saved]{color:var(--ink)}
+.mi-save[data-st=err]{color:var(--err)}
+.mi-save-ic{display:inline-grid;place-items:center;width:14px;height:14px}
+.mi-save-ic>*{grid-area:1/1;opacity:0;transition:opacity var(--dur-fast) var(--ease-out)}
+.mi-save .mi-spin{width:12px;height:12px;border-width:1.5px}
+.mi-save svg{width:14px;height:14px;fill:none;stroke:var(--ok);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:22;stroke-dashoffset:22}
+.mi-save[data-st=saving] .mi-spin{opacity:1}
+.mi-save[data-st=saved] svg{opacity:1;stroke-dashoffset:0;transition:opacity var(--dur-fast) var(--ease-out),stroke-dashoffset var(--dur-base) var(--ease-out)}
+.mi-save-t{display:inline-block}
+.mi-save-t.is-in{animation:mi-save-in var(--dur-fast) var(--ease-out)}
+@keyframes mi-save-in{from{opacity:0;transform:translateY(3px)}}
+.mi-spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:mi-rot var(--dur-spin) linear infinite}
+@keyframes mi-rot{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.mi-save svg{stroke-dashoffset:0}.mi-save-t.is-in{animation:none}}`
 },
 {
   id:"pull-to-refresh", cat:"Gestures", name:"Pull to refresh",

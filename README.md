@@ -12,16 +12,19 @@ Most micro-interaction collections give you the animation. This one also gives y
 
 | Interaction | Category | What it is for |
 | --- | --- | --- |
-| [Button press](interactions/button-press/) | Press and hover | Any tappable element: buttons, cards, list rows, icon buttons. |
-| [Hover lift](interactions/hover-lift/) | Press and hover | Clickable cards and rows on desktop, so people know the whole block is a target. |
-| [Table row hover and select](interactions/table-row/) | Press and hover | Tables where clicking a row opens or selects it: loan lists, transactions, lender portfolios. |
-| [Filter option highlight](interactions/filter-option/) | Press and hover | Picking filter values from a fixed list: loan grade, tenor, status, bank. |
+| [Button press](interactions/button-press/) | Press, hover and focus | Any tappable element: buttons, cards, list rows, icon buttons. |
+| [Hover lift](interactions/hover-lift/) | Press, hover and focus | Clickable cards and rows on desktop, so people know the whole block is a target. |
+| [Table row hover and select](interactions/table-row/) | Press, hover and focus | Tables where clicking a row opens or selects it: loan lists, transactions, lender portfolios. |
+| [Filter option highlight](interactions/filter-option/) | Press, hover and focus | Picking filter values from a fixed list: loan grade, tenor, status, bank. |
+| [Focus ring](interactions/focus-ring/) | Press, hover and focus | Every element people can reach with Tab: buttons, links, fields, chips, cards. |
 | [Loading to success button](interactions/loading-button/) | Buttons and actions | Any action that waits on a server: pay, disburse, submit, top up. |
 | [Copy to clipboard](interactions/copy-to-clipboard/) | Buttons and actions | Virtual account numbers, referral codes, transaction IDs, API keys. |
 | [Show and hide balance](interactions/balance-hide/) | Buttons and actions | Money people may not want seen over their shoulder: wallet balance, total funded, outstanding loan. |
 | [Toggle switch](interactions/toggle-switch/) | Selection | Settings that take effect immediately: auto-invest, notifications, biometric login. |
 | [Checkbox draw](interactions/checkbox/) | Selection | Consent, terms agreement, multi-select lists. |
 | [Segmented control](interactions/segmented-control/) | Selection | Switching views of the same data: 1M / 3M / 1Y, Active / Repaid, list / grid. |
+| [Range slider with value bubble](interactions/range-slider/) | Selection | Loan amount, tenor or auto-invest budget, where the feel matters more than the exact number. |
+| [Stepper with hold to repeat](interactions/stepper/) | Selection | Small whole numbers people nudge up or down: tenor in months, loan units. |
 | [Toast slide-in](interactions/toast/) | Enter and exit | Confirming a low-risk action that just happened: saved, copied, sent. |
 | [Bottom sheet](interactions/bottom-sheet/) | Enter and exit | Picking from a short list on mobile: bank, tenor, payment method. |
 | [Dropdown menu](interactions/dropdown-menu/) | Enter and exit | Sort, filter and overflow menus attached to a button. |
@@ -33,13 +36,19 @@ Most micro-interaction collections give you the animation. This one also gives y
 | [Validate when typing stops](interactions/validate-on-pause/) | Forms | Checks people want before moving on: bank account name lookup, referral code, NIK already registered. |
 | [OTP code input](interactions/otp-input/) | Forms | One-time codes from SMS, WhatsApp or email: login, transaction approval, changing a bank account. |
 | [Amount input formatting](interactions/amount-input/) | Forms | Any Rupiah amount people type: top up, funding, withdrawal, loan amount. |
+| [Show and hide password](interactions/password-toggle/) | Forms | Password fields people type blind and want to check: sign up, login, changing a password. |
+| [Character counter](interactions/char-counter/) | Forms | Fields with a length limit people are likely to hit: transfer notes, bank remarks, loan purpose. |
+| [PIN pad](interactions/pin-pad/) | Forms | PINs people chose themselves to approve money actions: payments, withdrawals, unlocking the app. |
 | [Skeleton loader](interactions/skeleton-loader/) | Loading and progress | Lists, cards and dashboards loading for more than ~300ms. |
 | [Progress bar](interactions/progress-bar/) | Loading and progress | Uploads, multi-step processes, anything with a known percentage. |
 | [Step progress](interactions/step-progress/) | Loading and progress | Flows with three or more named steps: KYC, loan application, adding a bank account. |
 | [Number count-up](interactions/number-count-up/) | Loading and progress | A balance or total changing because of something that just happened: repayment received, top-up done. |
+| [Inline retry](interactions/inline-retry/) | Loading and progress | One section that failed to load while the rest of the page worked: recent repayments, a chart, documents. |
 | [Save to watchlist](interactions/save-to-watchlist/) | Reactions and status | Bookmark, favourite, watchlist, like. |
 | [Badge bump](interactions/badge-bump/) | Reactions and status | Unread counts on notifications, inbox, cart. |
 | [Transaction status](interactions/transaction-status/) | Reactions and status | The screen after a money action, like withdraw, pay or disburse: pending, then success or failure. |
+| [Status change chip](interactions/status-chip/) | Reactions and status | A loan, KYC check or payout changing status while people look at it. |
+| [Auto-save indicator](interactions/auto-save/) | Reactions and status | Drafts and settings that save without a button: application drafts, notes, profile fields. |
 | [Pull to refresh](interactions/pull-to-refresh/) | Gestures | Mobile feeds and lists where new items arrive: transactions, notifications, loan marketplace. Apps have no browser refresh button. |
 | [Drag to reorder](interactions/drag-to-reorder/) | Gestures | Lists people order themselves: task queues, watchlists, saved bank accounts, dashboard widgets. |
 | [Swipe to reveal actions](interactions/swipe-actions/) | Gestures | One quick action on mobile list rows: archive a notification, mark as read, remove from watchlist. |

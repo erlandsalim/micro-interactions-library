@@ -1,0 +1,57 @@
+/* Show and hide password. Needs the variables from tokens.css. */
+.mi-pw {
+  position: relative;
+  width: 100%;
+}
+.mi-pw input {
+  padding-right: 48px;
+}
+.mi-pw input::-ms-reveal {
+  display: none;
+}
+.mi-pw button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+@media (hover:hover) {
+  .mi-pw button:hover {
+    color: var(--ink);
+  }
+}
+.mi-pw button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+}
+.mi-pw svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mi-pw .sl {
+  stroke-dasharray: 23;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--dur-base) var(--ease-move);
+}
+.mi-pw button[aria-pressed=true] .sl {
+  stroke-dashoffset: 23;
+}
+@media (prefers-reduced-motion:reduce) {
+  .mi-pw .sl {
+    transition: none;
+  }
+}

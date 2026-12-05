@@ -3,7 +3,7 @@
 [Live demo](https://erlandsalim.github.io/micro-interactions-library/interactions/filter-option/) · [All interactions](../../README.md)
 
 
-- **Category:** Press and hover
+- **Category:** Press, hover and focus
 - **Use for:** Picking filter values from a fixed list: loan grade, tenor, status, bank.
 - **Avoid:** Free-text search. Use a search field with suggestions instead.
 - **Trigger:** Pointer moves over an option, or arrow keys move through the list.
