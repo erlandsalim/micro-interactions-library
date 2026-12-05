@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Micro-interaction library</title>
-<meta name="description" content="31 UI micro-interactions with live demos, specs for PRDs and copy-paste CSS. Plain HTML, CSS and JavaScript.">
+<meta name="description" content="40 UI micro-interactions with live demos, specs for PRDs and copy-paste CSS. Plain HTML, CSS and JavaScript.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
@@ -18,10 +18,10 @@
 <div class="head">
 <div class="intro">
 <h1>Micro-interaction library</h1>
-<p>31 small moments that make an interface feel responsive. Each one has a live demo, a spec you can paste into a PRD, and CSS you can copy as is. Every timing comes from one shared set of tokens.</p>
-<div class="links"><a class="cp pri" href="#tokens">Get the tokens</a><a class="cp" href="https://github.com/erlandsalim/micro-interactions-library">View on GitHub</a></div>
+<p>40 small moments that make an interface feel responsive. Each one has a live demo, a spec you can paste into a PRD, and CSS you can copy as is. Every timing comes from one shared set of tokens.</p>
+<div class="links"><a class="cp pri" href="#tokens">Get the tokens</a><a class="cp" href="https://github.com/erlandsalim/micro-interactions-library">View on GitHub</a><button class="cp" id="speedb" type="button" aria-expanded="false" aria-controls="speed">Timing and easing<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
 </div>
-<div class="scale" id="speed" aria-label="Timing and easing scale">
+<div class="scale" id="speed" role="region" aria-label="Timing and easing scale" hidden>
 <div class="readout" aria-live="polite"><b id="ro">220ms</b><span id="rol">--dur-base · toggles, tabs, exits</span></div>
 <div class="fig"><svg id="ruler" role="img" aria-label="Duration scale from 0 to 500 milliseconds with motion tokens marked"></svg></div>
 <div class="tokrow" id="toks" aria-label="Pick a duration"></div>

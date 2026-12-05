@@ -1,0 +1,108 @@
+/* Status change chip. Needs the variables from tokens.css. */
+.mi-chiprow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  align-self: stretch;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.mi-chiprow>div {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+.mi-chiprow b {
+  font-weight: 500;
+}
+.mi-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 14px;
+  background: var(--well);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background-color var(--dur-base) var(--ease-move),color var(--dur-base) var(--ease-move),width var(--dur-base) var(--ease-move);
+}
+.mi-chip i {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+.mi-chip-t {
+  position: relative;
+  display: block;
+  height: 28px;
+  line-height: 28px;
+  overflow: hidden;
+}
+.mi-chip-t span {
+  display: block;
+}
+.mi-chip-t .is-out {
+  position: absolute;
+  left: 0;
+  top: 0;
+  animation: mi-chip-out var(--dur-base) var(--ease-move) forwards;
+}
+.mi-chip-t .is-in {
+  animation: mi-chip-in var(--dur-base) var(--ease-move);
+}
+@keyframes mi-chip-out {
+  to {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+@keyframes mi-chip-in {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+.mi-chip[data-st=funded] {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+.mi-chip[data-st=repaying] {
+  color: var(--ink);
+}
+.mi-chip[data-st=late] {
+  background: var(--err-bg);
+  color: var(--err);
+}
+.mi-chip[data-st=repaid] {
+  background: var(--ink);
+  color: var(--panel);
+}
+.mi-chip.is-pulse {
+  animation: mi-chip-pulse var(--dur-slower) var(--ease-out);
+}
+@keyframes mi-chip-pulse {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb,currentColor 45%,transparent);
+  }
+  to {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .mi-chip-t .is-out {
+    display: none;
+  }
+  .mi-chip-t .is-in,.mi-chip.is-pulse {
+    animation: none;
+  }
+}

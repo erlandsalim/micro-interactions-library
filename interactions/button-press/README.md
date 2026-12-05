@@ -3,7 +3,7 @@
 [Live demo](https://erlandsalim.github.io/micro-interactions-library/interactions/button-press/) · [All interactions](../../README.md)
 
 
-- **Category:** Press and hover
+- **Category:** Press, hover and focus
 - **Use for:** Any tappable element: buttons, cards, list rows, icon buttons.
 - **Avoid:** Disabled elements, and text links inside paragraphs.
 - **Trigger:** Pointer or key down on the element.

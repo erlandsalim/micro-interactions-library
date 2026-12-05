@@ -63,7 +63,13 @@ const setTok = i => {
 };
 $("#toks").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) setTok(+b.dataset.i); });
 $("#play").addEventListener("click", play);
-setTimeout(() => { if (!off()) play(); }, 600);
+/* the speed panel stays folded until asked for, and plays once when opened */
+const sb = $("#speedb"), sp = $("#speed");
+sb.addEventListener("click", () => {
+  const on = sb.getAttribute("aria-expanded") !== "true";
+  sb.setAttribute("aria-expanded", on); sp.hidden = !on;
+  if (on) { drawRuler(); setTimeout(() => { if (!off()) play(); }, 250); }
+});
 
 /* pattern cards */
 const cats = ["All", ...new Set(PATTERNS.map(p => p.cat))];
@@ -78,7 +84,8 @@ const AUTO = {
   "toggle-switch": ["#d-sw", 1400], "checkbox": [".mi-check input", 1400], "segmented-control": ["#d-seg button:nth-of-type(3)", 0],
   "accordion": ["#d-acc", 1800], "save-to-watchlist": ["#d-like", 1600], "toast": ["#d-toastb", 0],
   "loading-button": ["#d-load", 0], "skeleton-loader": ["#d-skelb", 0], "progress-bar": ["#d-progb", 0],
-  "number-count-up": ["#d-balb", 0], "badge-bump": ["#d-badgeb", 0]
+  "number-count-up": ["#d-balb", 0], "badge-bump": ["#d-badgeb", 0],
+  "password-toggle": ["#d-pwb", 1600], "status-chip": ["#d-chipb", 0]
 };
 const runAuto = id => {
   const a = AUTO[id], el = a && document.querySelector(a[0]); if (!el) return;

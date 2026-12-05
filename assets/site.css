@@ -145,3 +145,16 @@ pre{overflow-x:auto;margin:10px 0 0;padding:12px;border-radius:8px;background:va
   .opt input{width:20px;height:20px}
   .ch h3 a{display:inline-block;padding-block:10px;margin-block:-10px}
 }
+/* Speed panel: folded behind a button in the hero. Desktop opens it on the right, phones below the intro. */
+.head{grid-template-columns:minmax(0,1fr)}
+.head:has(#speed:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+@media(max-width:960px){.head:has(#speed:not([hidden])){grid-template-columns:minmax(0,1fr)}}
+.scale[hidden]{display:none}
+.scale:not([hidden]){animation:sp-in var(--dur-slow) var(--ease-out)}
+@keyframes sp-in{from{opacity:0;transform:translateY(-6px)}}
+#speedb{gap:6px}
+#speedb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;transition:transform var(--dur-base) var(--ease-move)}
+#speedb[aria-expanded=true]{border-color:var(--ink)}
+#speedb[aria-expanded=true] svg{transform:rotate(180deg)}
+/* Room for the timing label so tall demos never sit under it */
+.card .stage{padding-top:40px}

@@ -3,7 +3,7 @@
 [Live demo](https://erlandsalim.github.io/micro-interactions-library/interactions/table-row/) · [All interactions](../../README.md)
 
 
-- **Category:** Press and hover
+- **Category:** Press, hover and focus
 - **Use for:** Tables where clicking a row opens or selects it: loan lists, transactions, lender portfolios.
 - **Avoid:** Read-only tables. A hover highlight on rows that do nothing promises an action that never comes.
 - **Trigger:** Pointer enters a row (hover); click, tap or Enter on a row (select).
