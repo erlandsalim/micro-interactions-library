@@ -66,4 +66,7 @@
   transform: none;
   transition: opacity var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out),visibility 0s;
 }
+.mi-menuwrap {
+  align-self: start;
+}
 ```
