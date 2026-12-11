@@ -13,7 +13,7 @@
 
 **Rules**
 
-1. Save 1s after typing stops and on blur, not on every keystroke.
+1. Save 1s after typing stops and when people leave the field, not on every keystroke.
 2. The status goes Saving…, then Saved with a check, and after 2s settles into a quiet 'Saved at 14:02'.
 3. Show Saving… only if the save takes longer than about 300ms, so fast saves don't flicker.
 4. Typing is never blocked while a save runs. Changes made during a save trigger one more save after it.
@@ -23,12 +23,12 @@
 
 - Leaving the page with unsaved changes asks first.
 - Two tabs editing the same draft: the later save wins and the other tab says it is out of date.
-- Offline: say 'Saved on this device', never 'Saved'.
+- When offline, say 'Saved on this device', never 'Saved'.
 
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

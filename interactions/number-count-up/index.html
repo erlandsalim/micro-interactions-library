@@ -32,12 +32,12 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <dl>
 <dt>Use for</dt><dd>A balance or total changing because of something that just happened: repayment received, top-up done.</dd>
 <dt>Avoid</dt><dd>First page load (it looks like a slot machine), and numbers people must read exactly while they change.</dd>
-<dt>Trigger</dt><dd>System, the value changes while on screen.</dd>
-<dt>Rules</dt><dd><ul><li>Count from old to new value with ease-out.</li><li>A delta chip (+Rp 2.350.000) appears and fades.</li><li>The final number is exact.</li></ul></dd>
+<dt>Trigger</dt><dd>The value changes while it is on screen.</dd>
+<dt>Rules</dt><dd><ul><li>Count from the old value to the new one with ease-out.</li><li>A small chip with the change (+Rp 2.350.000) appears, then fades.</li><li>The final number is exact.</li></ul></dd>
 <dt>Feedback</dt><dd>The movement draws the eye to what changed and by how much.</dd>
-<dt>Edge cases</dt><dd><ul><li>Value changes again mid-count: continue from the current shown value.</li><li>Tab in background: jump straight to the final value.</li></ul></dd>
+<dt>Edge cases</dt><dd><ul><li>If the value changes again mid-count, continue from the number on screen.</li><li>If the browser tab is in the background, jump straight to the final value.</li></ul></dd>
 <dt>Timing</dt><dd><code>--dur-count, ease-out</code></dd>
-<dt>Accessibility</dt><dd>Under reduced motion show the final value. Announce only the final value.</dd>
+<dt>Accessibility</dt><dd>Essential. Under reduced motion, show the final value straight away. Screen readers hear only the final value.</dd>
 </dl>
 <h2>CSS</h2>
 <pre>.mi-delta {

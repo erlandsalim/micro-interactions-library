@@ -32,10 +32,10 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <dl>
 <dt>Use for</dt><dd>Mobile feeds and lists where new items arrive: transactions, notifications, loan marketplace. Apps have no browser refresh button.</dd>
 <dt>Avoid</dt><dd>Desktop web, screens without a list at the top, and data that already updates live. Never the only way to refresh.</dd>
-<dt>Trigger</dt><dd>Drag down while the list is scrolled to the very top.</dd>
-<dt>Rules</dt><dd><ul><li>Starts only at scroll position 0; anywhere else it is a normal scroll.</li><li>Content follows the finger at half speed and stops at 96px.</li><li>The arrow turns with the pull and switches to the accent color at the 64px threshold.</li><li>Released past the threshold, the indicator stays and spins until data returns. Released before it, everything springs back.</li><li>New items fade in at the top and the status reads 'Updated just now'.</li></ul></dd>
+<dt>Trigger</dt><dd>Dragging down while the list is scrolled to the very top.</dd>
+<dt>Rules</dt><dd><ul><li>It starts only when the list is at the very top. Anywhere else it is a normal scroll.</li><li>Content follows the finger at half speed and stops at 96px.</li><li>The arrow turns with the pull and switches to the accent color at the 64px threshold.</li><li>Released past the threshold, the indicator stays and spins until data returns. Released before it, everything springs back.</li><li>New items fade in at the top and the status reads 'Updated just now'.</li></ul></dd>
 <dt>Feedback</dt><dd>Pull distance, arrow rotation and the color change tell people how far is enough before they let go.</dd>
-<dt>Edge cases</dt><dd><ul><li>Refresh fails: spring back, keep the old data, say 'Couldn't refresh. Pull to try again.'</li><li>Pulling again while refreshing does nothing.</li><li>Mobile browsers have their own pull to refresh: set overscroll-behavior-y:contain on the list.</li><li>Fast responses still show the spinner for at least 400ms so the gesture feels answered.</li></ul></dd>
+<dt>Edge cases</dt><dd><ul><li>If the refresh fails, spring back, keep the old data, and say 'Couldn't refresh. Pull to try again.'</li><li>Pulling again while refreshing does nothing.</li><li>Mobile browsers have their own pull to refresh: set overscroll-behavior-y:contain on the list.</li><li>Fast responses still show the spinner for at least 400ms so the gesture feels answered.</li></ul></dd>
 <dt>Timing</dt><dd><code>No easing while pulling; spring back --dur-slow --ease-out; spinner --dur-spin</code></dd>
 <dt>Accessibility</dt><dd>A gesture alone is not accessible: keep a Refresh button or auto-refresh. aria-busy on the list while loading.</dd>
 </dl>

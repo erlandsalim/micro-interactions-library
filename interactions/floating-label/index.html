@@ -32,12 +32,12 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <dl>
 <dt>Use for</dt><dd>Dense forms where space is tight but labels must stay visible.</dd>
 <dt>Avoid</dt><dd>Long labels that would not fit when shrunk.</dd>
-<dt>Trigger</dt><dd>Focus on the field, or the field has a value.</dd>
-<dt>Rules</dt><dd><ul><li>Label sits inside the field like a placeholder, then moves up and shrinks on focus.</li><li>Label stays up while there is a value.</li><li>Never use a placeholder alone as the label.</li></ul></dd>
-<dt>Feedback</dt><dd>Label moves to make room for typing, so context is never lost.</dd>
-<dt>Edge cases</dt><dd><ul><li>Browser autofill: style :autofill the same as filled.</li><li>Error state turns the label red too.</li></ul></dd>
+<dt>Trigger</dt><dd>The field gets focus, or already has a value.</dd>
+<dt>Rules</dt><dd><ul><li>The label sits inside the field like a placeholder, then moves up and shrinks when the field gets focus.</li><li>It stays up while the field has a value.</li><li>Never use a placeholder alone as the label.</li></ul></dd>
+<dt>Feedback</dt><dd>The label moves aside to make room for typing, so people never lose track of what the field is for.</dd>
+<dt>Edge cases</dt><dd><ul><li>When the browser autofills the field, style :autofill like a filled field, so the label moves up.</li><li>An error turns the label red too.</li></ul></dd>
 <dt>Timing</dt><dd><code>--dur-fast, --ease-out</code></dd>
-<dt>Accessibility</dt><dd>Essential label stays in the DOM and linked with for/id.</dd>
+<dt>Accessibility</dt><dd>Essential. The label stays a real label, linked to the input with for and id.</dd>
 </dl>
 <h2>CSS</h2>
 <pre>.mi-float {

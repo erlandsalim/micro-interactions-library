@@ -4,18 +4,18 @@
 
 
 - **Category:** Selection
-- **Use for:** Consent, terms agreement, multi-select lists.
+- **Use for:** Consent, agreeing to terms, and lists where people pick several items.
 - **Avoid:** Single on/off settings that apply instantly. Use a switch.
-- **Trigger:** Tap on the box or its label.
-- **Feedback:** Fill plus drawn check.
+- **Trigger:** Tapping the box or its label.
+- **Feedback:** The box fills and a check draws in.
 - **Timing:** `--dur-base, --ease-out`
-- **Accessibility:** Essential. Native input stays in the DOM for keyboard and screen readers.
+- **Accessibility:** Essential. Keep the real checkbox input in the page, so keyboards and screen readers still work.
 
 **Rules**
 
-1. Box fills, then the check mark draws from left to right.
-2. Unchecking reverses quickly.
-3. The whole label is the tap target.
+1. The box fills, then the check draws from left to right.
+2. Unchecking plays it backwards, faster.
+3. Tapping the label works too.
 
 **Edge cases**
 

@@ -32,12 +32,12 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <dl>
 <dt>Use for</dt><dd>Picking from a short list on mobile: bank, tenor, payment method.</dd>
 <dt>Avoid</dt><dd>Long forms or flows with several steps. Use a full screen.</dd>
-<dt>Trigger</dt><dd>Tap on a field or button that opens choices.</dd>
-<dt>Rules</dt><dd><ul><li>Scrim fades in while the sheet slides up from the bottom.</li><li>Tap on the scrim, swipe down or Esc closes it.</li><li>Choosing an option closes it and fills the field.</li></ul></dd>
+<dt>Trigger</dt><dd>Tapping a field or button that opens a list of choices.</dd>
+<dt>Rules</dt><dd><ul><li>The page behind dims while the sheet slides up from the bottom.</li><li>Tapping the dimmed area, swiping down or pressing Esc closes it.</li><li>Choosing an option closes it and fills the field.</li></ul></dd>
 <dt>Feedback</dt><dd>Sheet rises from the edge it belongs to; the page dims behind it.</dd>
-<dt>Edge cases</dt><dd><ul><li>Content taller than 80% of the screen: the sheet scrolls inside, the page does not.</li><li>Focus moves into the sheet and returns to the trigger on close.</li></ul></dd>
+<dt>Edge cases</dt><dd><ul><li>If the content is taller than 80% of the screen, the sheet scrolls inside and the page stays still.</li><li>Focus moves into the sheet and returns to the trigger on close.</li></ul></dd>
 <dt>Timing</dt><dd><code>Enter --dur-slow --ease-out, exit --dur-base --ease-in</code></dd>
-<dt>Accessibility</dt><dd>Essential context. Under reduced motion, fade instead of slide.</dd>
+<dt>Accessibility</dt><dd>Essential. Under reduced motion it fades in instead of sliding.</dd>
 </dl>
 <h2>CSS</h2>
 <pre>.mi-scrim {

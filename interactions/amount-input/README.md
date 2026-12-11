@@ -6,18 +6,18 @@
 - **Category:** Forms
 - **Use for:** Any Rupiah amount people type: top up, funding, withdrawal, loan amount.
 - **Avoid:** Account numbers, phone numbers and IDs. Separators there cause copy mistakes.
-- **Trigger:** Every keystroke, and taps on quick-pick chips.
+- **Trigger:** Every keystroke, and tapping a quick-pick chip.
 - **Feedback:** 1000000 reads as 1.000.000 while typing, and the helper line repeats the full amount.
 - **Timing:** `Formatting is instant; border color --dur-fast`
 - **Accessibility:** Essential. Visible label, inputmode=numeric, errors linked with aria-describedby.
 
 **Rules**
 
-1. Group thousands with dots as people type and keep the caret where it was.
+1. Group thousands with dots as people type, and keep the cursor where it was.
 2. Store the raw number; dots are for display only.
-3. Large type, a fixed Rp prefix and the numeric keypad on mobile.
-4. Hard limits (over balance) show at once because more typing cannot fix them. Minimums wait for blur.
-5. Offer chips for common amounts and Max.
+3. Use large type, a fixed Rp in front, and the number keypad on mobile.
+4. Hard limits, like going over the balance, show at once, because more typing can't fix them. A minimum waits until people leave the field.
+5. Offer quick-pick chips for common amounts and for Max.
 
 **Edge cases**
 
@@ -28,7 +28,7 @@
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

@@ -30,12 +30,12 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <div class="stage"><div class="col"><div class="row sb"><span>KTP photo.jpg</span><span class="num" id="d-pct">0%</span></div><div class="mi-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="d-bar"><i></i></div><button class="b" id="d-progb">Upload</button></div></div>
 <h2>Spec</h2>
 <dl>
-<dt>Use for</dt><dd>Uploads, multi-step processes, anything with a known percentage.</dd>
-<dt>Avoid</dt><dd>Unknown duration. Use the indeterminate version or a spinner.</dd>
-<dt>Trigger</dt><dd>System, while a task runs.</dd>
-<dt>Rules</dt><dd><ul><li>Bar width follows real progress, eased between updates.</li><li>Never go backward.</li><li>At 100% show the result, then hide the bar.</li></ul></dd>
-<dt>Feedback</dt><dd>Bar fills plus a percentage; ends with a clear done state.</dd>
-<dt>Edge cases</dt><dd><ul><li>Stuck at one value for 10s: add 'This is taking longer than usual'.</li><li>Failure: bar turns red and offers retry.</li></ul></dd>
+<dt>Use for</dt><dd>Uploads, processes with several steps, and anything with a known percentage.</dd>
+<dt>Avoid</dt><dd>Tasks with no known end. Use a looping bar or a spinner instead.</dd>
+<dt>Trigger</dt><dd>A task is running.</dd>
+<dt>Rules</dt><dd><ul><li>The bar follows real progress and moves smoothly between updates.</li><li>It never goes backward.</li><li>At 100%, show the result, then hide the bar.</li></ul></dd>
+<dt>Feedback</dt><dd>The bar fills and shows a percentage, then ends in a clear done state.</dd>
+<dt>Edge cases</dt><dd><ul><li>If it is stuck on one value for 10s, add 'This is taking longer than usual'.</li><li>On failure, the bar turns red and offers Retry.</li></ul></dd>
 <dt>Timing</dt><dd><code>--dur-slow --ease-move per update</code></dd>
 <dt>Accessibility</dt><dd>Essential. role=progressbar with aria-valuenow.</dd>
 </dl>

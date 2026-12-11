@@ -4,9 +4,9 @@
 
 
 - **Category:** Selection
-- **Use for:** Picking a value from a wide range where the feel matters more than the exact number: loan amount, tenor, auto-invest budget.
-- **Avoid:** Exact amounts people already know, like a transfer. Use an amount field. Under about 5 options, use a segmented control.
-- **Trigger:** Dragging the thumb, tapping the track, or arrow keys on the focused slider.
+- **Use for:** Picking from a wide range where a rough value is fine: loan amount, tenor, auto-invest budget.
+- **Avoid:** Exact amounts people already know, like a transfer, where an amount field works better. With fewer than about 5 options, use a segmented control.
+- **Trigger:** Dragging the thumb, tapping the track, or pressing arrow keys on the focused slider.
 - **Feedback:** The bubble value, the track fill and the repayment line all move with the thumb.
 - **Timing:** `Bubble and thumb grow --dur-fast --ease-out; the value follows the pointer with no delay`
 - **Accessibility:** Essential. A native range input, so arrows, Page Up/Down, Home and End work. aria-valuetext reads 'Rp 14 juta' instead of 14. The bubble is an output linked to the input. Under reduced motion the bubble does not grow.
@@ -29,7 +29,7 @@
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

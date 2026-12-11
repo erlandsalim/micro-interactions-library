@@ -31,13 +31,13 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <h2>Spec</h2>
 <dl>
 <dt>Use for</dt><dd>Unread counts on notifications, inbox, cart.</dd>
-<dt>Avoid</dt><dd>Counts that change every second. It becomes noise.</dd>
-<dt>Trigger</dt><dd>System, the count goes up.</dd>
-<dt>Rules</dt><dd><ul><li>Badge scales up briefly and settles.</li><li>Only bump on increase, never on decrease.</li><li>Above 99 show 99+.</li></ul></dd>
-<dt>Feedback</dt><dd>Bump catches the eye without a sound or banner.</dd>
-<dt>Edge cases</dt><dd><ul><li>Several new items at once: one bump, not one per item.</li><li>Count reaches 0: badge fades out.</li></ul></dd>
+<dt>Avoid</dt><dd>Counts that change every second, where the bump turns into noise.</dd>
+<dt>Trigger</dt><dd>The count goes up.</dd>
+<dt>Rules</dt><dd><ul><li>The badge grows briefly, then settles.</li><li>It bumps only when the count goes up, never when it goes down.</li><li>Above 99, show 99+.</li></ul></dd>
+<dt>Feedback</dt><dd>The bump catches the eye without a sound or a banner.</dd>
+<dt>Edge cases</dt><dd><ul><li>When several items arrive at once, bump once, not once per item.</li><li>When the count reaches 0, the badge fades out.</li></ul></dd>
 <dt>Timing</dt><dd><code>--dur-slow --ease-spring</code></dd>
-<dt>Accessibility</dt><dd>Bump removed under reduced motion; label says 'Notifications, 3 unread'.</dd>
+<dt>Accessibility</dt><dd>Non-essential motion. Under reduced motion there is no bump, and the label reads 'Notifications, 3 unread'.</dd>
 </dl>
 <h2>CSS</h2>
 <pre>.mi-badge {

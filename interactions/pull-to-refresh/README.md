@@ -6,14 +6,14 @@
 - **Category:** Gestures
 - **Use for:** Mobile feeds and lists where new items arrive: transactions, notifications, loan marketplace. Apps have no browser refresh button.
 - **Avoid:** Desktop web, screens without a list at the top, and data that already updates live. Never the only way to refresh.
-- **Trigger:** Drag down while the list is scrolled to the very top.
+- **Trigger:** Dragging down while the list is scrolled to the very top.
 - **Feedback:** Pull distance, arrow rotation and the color change tell people how far is enough before they let go.
 - **Timing:** `No easing while pulling; spring back --dur-slow --ease-out; spinner --dur-spin`
 - **Accessibility:** A gesture alone is not accessible: keep a Refresh button or auto-refresh. aria-busy on the list while loading.
 
 **Rules**
 
-1. Starts only at scroll position 0; anywhere else it is a normal scroll.
+1. It starts only when the list is at the very top. Anywhere else it is a normal scroll.
 2. Content follows the finger at half speed and stops at 96px.
 3. The arrow turns with the pull and switches to the accent color at the 64px threshold.
 4. Released past the threshold, the indicator stays and spins until data returns. Released before it, everything springs back.
@@ -21,7 +21,7 @@
 
 **Edge cases**
 
-- Refresh fails: spring back, keep the old data, say 'Couldn't refresh. Pull to try again.'
+- If the refresh fails, spring back, keep the old data, and say 'Couldn't refresh. Pull to try again.'
 - Pulling again while refreshing does nothing.
 - Mobile browsers have their own pull to refresh: set overscroll-behavior-y:contain on the list.
 - Fast responses still show the spinner for at least 400ms so the gesture feels answered.
@@ -29,7 +29,7 @@
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

@@ -6,26 +6,26 @@
 - **Category:** Buttons and actions
 - **Use for:** Virtual account numbers, referral codes, transaction IDs, API keys.
 - **Avoid:** Long text people would rather select themselves.
-- **Trigger:** Tap on the copy icon.
-- **Feedback:** Icon morph plus a small tip near the button.
+- **Trigger:** Tapping the copy icon.
+- **Feedback:** The icon changes shape and a small label appears next to the button.
 - **Timing:** `--dur-fast for swap, 1.5s hold`
 - **Accessibility:** Essential. Tip uses role=status so screen readers hear 'Copied'.
 
 **Rules**
 
-1. Icon swaps to a check and a 'Copied' tip appears.
-2. Reverts after 1.5s.
+1. The icon changes to a check, and a small 'Copied' label appears.
+2. Both go back to normal after 1.5s.
 3. Copy the raw value without spaces or formatting.
 
 **Edge cases**
 
-- Clipboard blocked by the browser: show 'Select and copy' and highlight the text.
-- Repeated taps restart the 1.5s timer instead of stacking tips.
+- If the browser blocks copying, show 'Select and copy' and highlight the text.
+- Repeated taps restart the 1.5s timer instead of stacking labels.
 
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

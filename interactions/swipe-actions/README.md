@@ -5,8 +5,8 @@
 
 - **Category:** Gestures
 - **Use for:** One quick action on mobile list rows: archive a notification, mark as read, remove from watchlist.
-- **Avoid:** The only path to an action, anything that moves money, and desktop.
-- **Trigger:** Horizontal swipe left on a row.
+- **Avoid:** Using it as the only way to an action, for anything that moves money, or on desktop.
+- **Trigger:** Swiping a row to the left.
 - **Feedback:** The action appears behind the row as it slides, so people see what they are about to do.
 - **Timing:** `No easing while dragging; snap --dur-base --ease-out; collapse --dur-base --ease-in`
 - **Accessibility:** Every swipe action must also work without a swipe: a menu, long press or the detail screen. Focusing the action reveals it.
@@ -21,13 +21,13 @@
 **Edge cases**
 
 - Pulling past the action adds resistance instead of showing empty space.
-- Action fails: the row slides back and a toast explains.
+- If the action fails, the row slides back and a toast explains why.
 - Right-to-left languages swipe the other way.
 
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

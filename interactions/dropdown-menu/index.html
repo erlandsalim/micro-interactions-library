@@ -30,12 +30,12 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <div class="stage"><div class="mi-menuwrap"><button class="b" id="d-menub" aria-expanded="false" aria-haspopup="menu">Sort: <b id="d-sort">Newest</b></button><div class="mi-menu" id="d-menu" role="menu"><button role="menuitem">Newest</button><button role="menuitem">Highest return</button><button role="menuitem">Shortest tenor</button></div></div></div>
 <h2>Spec</h2>
 <dl>
-<dt>Use for</dt><dd>Sort, filter and overflow menus attached to a button.</dd>
+<dt>Use for</dt><dd>Sort, filter and 'more' (⋯) menus attached to a button.</dd>
 <dt>Avoid</dt><dd>Primary navigation on mobile. Use a sheet.</dd>
-<dt>Trigger</dt><dd>Tap on the menu button.</dd>
-<dt>Rules</dt><dd><ul><li>Grows from the button's corner: scale 0.96 to 1 plus fade.</li><li>Closes on choice, outside tap or Esc.</li><li>Closing is almost instant.</li></ul></dd>
-<dt>Feedback</dt><dd>Menu appears attached to the thing that opened it.</dd>
-<dt>Edge cases</dt><dd><ul><li>Near the screen bottom: open upward and set the origin to bottom.</li><li>Opening a second menu closes the first without both animating.</li></ul></dd>
+<dt>Trigger</dt><dd>Tapping the menu button.</dd>
+<dt>Rules</dt><dd><ul><li>It grows out of the button's corner, from 96% to full size, as it fades in.</li><li>It closes when people pick an option, tap outside or press Esc.</li><li>Closing is almost instant.</li></ul></dd>
+<dt>Feedback</dt><dd>The menu appears attached to the button that opened it.</dd>
+<dt>Edge cases</dt><dd><ul><li>Near the bottom of the screen, open upward and grow from the bottom instead.</li><li>Opening a second menu closes the first without both animating.</li></ul></dd>
 <dt>Timing</dt><dd><code>Enter --dur-fast --ease-out, exit --dur-instant --ease-in</code></dd>
 <dt>Accessibility</dt><dd>Essential. aria-expanded on the button; arrow keys inside the menu.</dd>
 </dl>

@@ -6,7 +6,7 @@
 - **Category:** Reactions and status
 - **Use for:** An item's status changing while people look at it: a loan going from Funding to Funded to Repaid, a KYC check, a payout.
 - **Avoid:** Statuses on a list that just loaded; only animate changes that happen while the screen is open. The result of the person's own action belongs on the button or in a toast.
-- **Trigger:** System: a new status arrives from the server or a live update.
+- **Trigger:** A new status arrives from the server or a live update.
 - **Feedback:** The label rolls to the new status, the color shifts, and a single ring pulses around the chip.
 - **Timing:** `Label roll, color and width --dur-base --ease-move; pulse --dur-slower --ease-out`
 - **Accessibility:** Essential: the label carries the status. For the item people are looking at, a polite live region says 'Loan LN-1042 is now Funded'. Under reduced motion the label and color change in place, without the roll or the pulse.
@@ -28,7 +28,7 @@
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

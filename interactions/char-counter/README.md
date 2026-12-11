@@ -14,21 +14,21 @@
 **Rules**
 
 1. Show the count quietly from the start ('34 / 50'), so the limit is no surprise.
-2. From 80% of the limit, switch to what is left ('8 left') in ink, so it reads as a warning without relying on color.
+2. From 80% of the limit, switch to what is left ('8 left') in the normal text color, so it reads as a warning without relying on color.
 3. Let people type past the limit instead of cutting them off. The counter turns red with how far over they are, and submit says what to fix.
 4. Never silently trim pasted text. Show all of it and let people choose what to cut.
 5. Screen readers hear the count only at thresholds (10 left, limit reached, over), not on every keystroke.
 
 **Edge cases**
 
-- Emoji and some letters count as more than one character on a server. Count what the server counts.
+- Emoji and some letters count as more than one character on the server, so count the way the server does.
 - When the server limit is strict, like a bank transfer remark, block submit while over. Never cut the text after submit.
 - Line breaks count as characters; say so if the field allows them.
 
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

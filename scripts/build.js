@@ -21,7 +21,7 @@ for (const p of PATTERNS) {
   const body = fn ? fn.toString().replace(/^[^{]*\{/, "").replace(/\}\s*$/, "").trim() : "";
   const hasJs = body.length > 0;
   const jsPath = path.join(dir, "script.js");
-  if (hasJs) fs.writeFileSync(jsPath, `// ${p.name}: demo behaviour.\n// MI.T(ms) is a timer helper; replace it with plain numbers in your own code.\n${SHIM}\n{\n  ${body}\n}\n`);
+  if (hasJs) fs.writeFileSync(jsPath, `// ${p.name}: demo behavior.\n// MI.T(ms) is a timer helper; replace it with plain numbers in your own code.\n${SHIM}\n{\n  ${body}\n}\n`);
   else if (fs.existsSync(jsPath)) fs.unlinkSync(jsPath);
 
   const li = a => a.map(x => `<li>${esc(x)}</li>`).join("");
@@ -83,7 +83,7 @@ ${specMd(p).replace(/^### .*\n/, "")}
 ## Files
 
 - \`style.css\`: the pattern's CSS. It reads timing and colors from [\`tokens.css\`](../../tokens.css).
-${hasJs ? "- `script.js`: the demo behaviour (plain JavaScript, no libraries).\n" : "- No JavaScript needed. CSS does all the work.\n"}- \`index.html\`: the standalone demo page with the markup.
+${hasJs ? "- `script.js`: the demo behavior (plain JavaScript, no libraries).\n" : "- No JavaScript needed. CSS does all the work.\n"}- \`index.html\`: the standalone demo page with the markup.
 
 ## Markup
 

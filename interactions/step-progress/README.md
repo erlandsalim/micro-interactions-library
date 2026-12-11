@@ -9,7 +9,7 @@
 - **Trigger:** Finishing a step with Continue, or tapping a completed step to go back.
 - **Feedback:** The filling line shows forward movement, and the check confirms the finished step is saved.
 - **Timing:** `Line fill --dur-base --ease-move, then the next step --dur-fast; check --dur-fast`
-- **Accessibility:** Essential. aria-current=step on the current step, and its name in a polite live region. States are also written as text, not shown by colour alone. Under reduced motion the line does not fill; states change at once.
+- **Accessibility:** Essential. aria-current=step on the current step, and its name in a polite live region. States are also written as text, not shown by color alone. Under reduced motion the line does not fill; states change at once.
 
 **Rules**
 
@@ -28,7 +28,7 @@
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

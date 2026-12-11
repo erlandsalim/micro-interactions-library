@@ -1,4 +1,4 @@
-// Bottom sheet: demo behaviour.
+// Bottom sheet: demo behavior.
 // MI.T(ms) is a timer helper; replace it with plain numbers in your own code.
 window.MI = window.MI || { T: ms => ms, off: () => matchMedia("(prefers-reduced-motion: reduce)").matches, k: () => 1 };
 {

@@ -6,7 +6,7 @@
 - **Category:** Reactions and status
 - **Use for:** The screen after a money action, like withdraw, pay or disburse: pending, then success or failure.
 - **Avoid:** Actions that finish at once or move no money. Use the loading button or a toast.
-- **Trigger:** System, after the person confirms a transaction.
+- **Trigger:** The person confirms a transaction.
 - **Feedback:** The ring turns into a drawn check or a still warning icon. The title says what happened, and the reference number proves it.
 - **Timing:** `Circle --dur-slow --ease-out, then check --dur-base, then details --dur-base; ring --dur-spin`
 - **Accessibility:** Essential. Pending text sits in a polite live region and focus moves to the result title. Under reduced motion the icons appear without drawing and the ring turns slower.
@@ -21,7 +21,7 @@
 
 **Edge cases**
 
-- The app is closed while pending: show this status again when it reopens.
+- If the app is closed while pending, show this status again when it reopens.
 - Success arrives after the person left: send a push notification and show a toast on their next visit.
 - Pending for hours, like over a bank holiday: say when the money will likely land instead of repeating 'Processing'.
 - A timeout is not a failure: check the status before offering Try again.
@@ -29,7 +29,7 @@
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

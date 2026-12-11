@@ -4,28 +4,28 @@
 
 
 - **Category:** Enter and exit
-- **Use for:** Sort, filter and overflow menus attached to a button.
+- **Use for:** Sort, filter and 'more' (⋯) menus attached to a button.
 - **Avoid:** Primary navigation on mobile. Use a sheet.
-- **Trigger:** Tap on the menu button.
-- **Feedback:** Menu appears attached to the thing that opened it.
+- **Trigger:** Tapping the menu button.
+- **Feedback:** The menu appears attached to the button that opened it.
 - **Timing:** `Enter --dur-fast --ease-out, exit --dur-instant --ease-in`
 - **Accessibility:** Essential. aria-expanded on the button; arrow keys inside the menu.
 
 **Rules**
 
-1. Grows from the button's corner: scale 0.96 to 1 plus fade.
-2. Closes on choice, outside tap or Esc.
+1. It grows out of the button's corner, from 96% to full size, as it fades in.
+2. It closes when people pick an option, tap outside or press Esc.
 3. Closing is almost instant.
 
 **Edge cases**
 
-- Near the screen bottom: open upward and set the origin to bottom.
+- Near the bottom of the screen, open upward and grow from the bottom instead.
 - Opening a second menu closes the first without both animating.
 
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

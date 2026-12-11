@@ -4,28 +4,28 @@
 
 
 - **Category:** Reactions and status
-- **Use for:** Bookmark, favourite, watchlist, like.
-- **Avoid:** Serious actions. Bounce makes things feel playful.
-- **Trigger:** Tap on the icon.
-- **Feedback:** Pop plus fill makes a small reward for a small action.
+- **Use for:** Bookmark, favorite, watchlist and like buttons.
+- **Avoid:** Serious actions, because the bounce makes things feel playful.
+- **Trigger:** Tapping the icon.
+- **Feedback:** The pop and fill feel like a small reward for a small action.
 - **Timing:** `--dur-slow --ease-spring`
-- **Accessibility:** Pop removed under reduced motion; aria-pressed carries the state.
+- **Accessibility:** Non-essential motion. Under reduced motion there is no pop, and aria-pressed carries the state.
 
 **Rules**
 
-1. Icon fills and pops with a slight overshoot.
-2. Count updates at the same time.
-3. Undo by tapping again; no pop on the way out.
+1. The icon fills and pops, overshooting slightly.
+2. The count updates at the same time.
+3. Tapping again undoes it, with no pop on the way out.
 
 **Edge cases**
 
-- Server fails: unfill and show a toast.
-- Double tap: treat as one toggle, not two.
+- If the server fails, empty the icon again and show a toast.
+- Treat a double tap as one toggle, not two.
 
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup
