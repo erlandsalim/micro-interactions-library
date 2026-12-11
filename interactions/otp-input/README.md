@@ -6,7 +6,7 @@
 - **Category:** Forms
 - **Use for:** One-time codes from SMS, WhatsApp or email: login, transaction approval, changing a bank account.
 - **Avoid:** PINs people chose themselves (use a masked PIN pad), and codes longer than 8 characters.
-- **Trigger:** Screen opens with focus on the code field.
+- **Trigger:** The screen opens with focus on the code field.
 - **Feedback:** Highlight shows where the next digit goes. Color and message give the result.
 - **Timing:** `Digit pop --dur-fast --ease-spring; shake --dur-slow`
 - **Accessibility:** One input and one label, so screen readers hear one field, not six. Pop and shake off under reduced motion.
@@ -15,21 +15,21 @@
 
 1. One real input with autocomplete=one-time-code, drawn as 6 boxes, so SMS autofill and paste just work.
 2. The box for the next digit is highlighted; each digit pops in lightly.
-3. The 6th digit submits on its own, no button.
-4. Wrong code: boxes turn red, shake and clear, with tries left in the message.
+3. The 6th digit submits the code on its own, with no button.
+4. On a wrong code, the boxes turn red, shake and clear, and the message says how many tries are left.
 5. Resend stays disabled behind a 30s countdown, then becomes a link.
 
 **Edge cases**
 
-- Pasted '123 456' or '123-456': keep the digits only.
-- Out of tries: lock the field and point to Resend.
+- If people paste '123 456' or '123-456', keep only the digits.
+- When people run out of tries, lock the field and point to Resend.
 - Expired code says 'Code expired', not 'Wrong code'.
 - Leaving the app to read the SMS keeps typed digits when people return.
 
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

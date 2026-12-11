@@ -6,26 +6,26 @@
 - **Category:** Enter and exit
 - **Use for:** Destructive or costly actions: cancel funding, withdraw all, delete account.
 - **Avoid:** Routine confirmations. Too many dialogs train people to click through.
-- **Trigger:** Tap on a destructive action.
+- **Trigger:** Tapping a destructive action.
 - **Feedback:** Page dims; dialog appears in place, not from an edge.
 - **Timing:** `Enter --dur-base --ease-out, exit --dur-fast --ease-in`
-- **Accessibility:** Essential. role=alertdialog, focus trapped inside.
+- **Accessibility:** Essential. Use role=alertdialog, and keep focus inside the dialog until it closes.
 
 **Rules**
 
-1. Scrim fades; dialog fades in while scaling from 0.96 to 1.
+1. The page dims, and the dialog fades in while growing from 96% to full size.
 2. Buttons name the outcome ('Cancel funding'), not 'OK'.
-3. The safe option is the default focus.
+3. Focus starts on the safe option.
 
 **Edge cases**
 
-- Esc and scrim tap equal the safe option.
-- Action fails after confirm: keep the dialog open with the error inside.
+- Pressing Esc or tapping the dimmed area counts as choosing the safe option.
+- If the action fails after people confirm, keep the dialog open and show the error inside it.
 
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

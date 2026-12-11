@@ -6,7 +6,7 @@
 - **Category:** Press, hover and focus
 - **Use for:** Picking filter values from a fixed list: loan grade, tenor, status, bank.
 - **Avoid:** Free-text search. Use a search field with suggestions instead.
-- **Trigger:** Pointer moves over an option, or arrow keys move through the list.
+- **Trigger:** Moving the pointer over an option, or using the arrow keys in the list.
 - **Feedback:** Instant background tint on the option being pointed at; checkbox fills on select; result count changes.
 - **Timing:** `Highlight --dur-instant, checkbox --dur-fast, --ease-out`
 - **Accessibility:** Essential. role=listbox with aria-multiselectable and aria-activedescendant for the highlight.
@@ -15,7 +15,7 @@
 
 1. The option under the pointer is highlighted; only one option is highlighted at a time.
 2. Arrow keys move the same highlight, so mouse and keyboard users see one cursor.
-3. Highlight is not selection: highlight is a background tint, selection is a filled checkbox.
+3. Highlighting is not selecting. A highlight is a background tint, while a selected option has a filled checkbox.
 4. Click, Space or Enter toggles the highlighted option and the result count updates right away.
 5. Each option shows how many items it will match.
 
@@ -23,12 +23,12 @@
 
 - Options with 0 matches are dimmed, skip the highlight and cannot be selected.
 - Long lists: the highlighted option scrolls into view when moved by keyboard.
-- Pointer leaving the list keeps the last keyboard highlight, so focus is never lost.
+- When the pointer leaves the list, the last highlight stays, so focus is never lost.
 
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

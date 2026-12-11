@@ -6,7 +6,7 @@
 - **Category:** Loading and progress
 - **Use for:** One section of a page that failed to load while the rest worked: recent repayments, a portfolio chart, a list of documents.
 - **Avoid:** Whole-page failures (use a full error state), and failed money actions (use Transaction status).
-- **Trigger:** System: the request for one section fails or times out.
+- **Trigger:** The request for one section fails or times out.
 - **Feedback:** A quiet row with an icon, a message and Retry. Retry turns into a spinner, then the rows fade in.
 - **Timing:** `Rows fade --dur-base --ease-out; spinner shown at least 400ms`
 - **Accessibility:** Essential. The error and the result are announced through a polite live region. Retry keeps focus while loading; on success focus moves to the section heading, so keyboard users are not left on a button that is gone. Under reduced motion the rows appear without fading.
@@ -28,7 +28,7 @@
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

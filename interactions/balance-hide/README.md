@@ -4,9 +4,9 @@
 
 
 - **Category:** Buttons and actions
-- **Use for:** Money people may not want seen over their shoulder: wallet balance, total funded, outstanding loan.
+- **Use for:** Amounts people may not want others to see over their shoulder: wallet balance, total funded, outstanding loan.
 - **Avoid:** Amounts people must check before they act, like the total on a payment screen. Hiding those causes mistakes.
-- **Trigger:** Tap on the eye button next to the balance.
+- **Trigger:** Tapping the eye button next to the balance.
 - **Feedback:** The eye icon and the dots both show the current state, and the button stays in place so a second tap undoes the first.
 - **Timing:** `--dur-fast, --ease-move`
 - **Accessibility:** Essential. A button with aria-pressed and a fixed label ('Hide balances'). Under reduced motion the swap is instant.
@@ -14,7 +14,7 @@
 **Rules**
 
 1. One button hides or shows every amount on the screen, not only the one next to it.
-2. Digits crossfade to a fixed mask of six dots, so the mask does not reveal how long the number is.
+2. The digits fade into six dots. It is always six, so the dots don't give away how long the number is.
 3. The amount keeps its width while it swaps, so nothing around it moves.
 4. The eye icon swaps on the same beat as the digits.
 5. The choice is remembered on this device and applied before the screen first shows, without animation.
@@ -29,7 +29,7 @@
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

@@ -5,7 +5,7 @@
 
 - **Category:** Forms
 - **Use for:** Password fields people type blind and want to check: sign up, login, changing a password.
-- **Avoid:** OTP codes, which are short-lived and shown openly anyway. With this toggle, a confirm-password field is no longer needed.
+- **Avoid:** OTP codes, which expire quickly and are shown openly anyway. Also drop the 'confirm password' field, because this toggle replaces it.
 - **Trigger:** Tapping the eye button at the end of the field.
 - **Feedback:** The dots turn into readable text and the slash across the eye erases.
 - **Timing:** `Slash draws --dur-base --ease-move`
@@ -13,15 +13,15 @@
 
 **Rules**
 
-1. Starts hidden. The button is labelled 'Show password' and reports pressed while the password is visible.
-2. Toggling keeps focus and the caret where they were, so people can keep typing without tapping the field again.
+1. The password starts hidden. The button is labeled 'Show password' and shows as pressed while the password is visible.
+2. Toggling keeps focus and the cursor where they were, so people can keep typing without tapping the field again.
 3. The icon changes by erasing or drawing a slash across the eye, not by jumping to a new icon.
 4. Hide it again when the form is submitted or the page is left, so it is not visible when people come back.
 5. Paste and password managers keep working.
 
 **Edge cases**
 
-- Showing the password must not clear it or move the caret to the end.
+- Showing the password must not clear it or move the cursor to the end.
 - The button is type=button, so it never submits the form.
 - Screen readers hear the button's pressed state; the password itself is never read out on toggle.
 - Some browsers add their own reveal button (Edge). Hide it with ::-ms-reveal so there are not two.
@@ -29,7 +29,7 @@
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup
@@ -47,7 +47,7 @@
 </svg>
 </button>
 </div>
-<p class="msg k">Put the caret in the middle of the password, then tap the eye</p>
+<p class="msg k">Put the cursor in the middle of the password, then tap the eye</p>
 </div>
 ```
 

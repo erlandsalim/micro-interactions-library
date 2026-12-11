@@ -32,10 +32,10 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <dl>
 <dt>Use for</dt><dd>One-time codes from SMS, WhatsApp or email: login, transaction approval, changing a bank account.</dd>
 <dt>Avoid</dt><dd>PINs people chose themselves (use a masked PIN pad), and codes longer than 8 characters.</dd>
-<dt>Trigger</dt><dd>Screen opens with focus on the code field.</dd>
-<dt>Rules</dt><dd><ul><li>One real input with autocomplete=one-time-code, drawn as 6 boxes, so SMS autofill and paste just work.</li><li>The box for the next digit is highlighted; each digit pops in lightly.</li><li>The 6th digit submits on its own, no button.</li><li>Wrong code: boxes turn red, shake and clear, with tries left in the message.</li><li>Resend stays disabled behind a 30s countdown, then becomes a link.</li></ul></dd>
+<dt>Trigger</dt><dd>The screen opens with focus on the code field.</dd>
+<dt>Rules</dt><dd><ul><li>One real input with autocomplete=one-time-code, drawn as 6 boxes, so SMS autofill and paste just work.</li><li>The box for the next digit is highlighted; each digit pops in lightly.</li><li>The 6th digit submits the code on its own, with no button.</li><li>On a wrong code, the boxes turn red, shake and clear, and the message says how many tries are left.</li><li>Resend stays disabled behind a 30s countdown, then becomes a link.</li></ul></dd>
 <dt>Feedback</dt><dd>Highlight shows where the next digit goes. Color and message give the result.</dd>
-<dt>Edge cases</dt><dd><ul><li>Pasted '123 456' or '123-456': keep the digits only.</li><li>Out of tries: lock the field and point to Resend.</li><li>Expired code says 'Code expired', not 'Wrong code'.</li><li>Leaving the app to read the SMS keeps typed digits when people return.</li></ul></dd>
+<dt>Edge cases</dt><dd><ul><li>If people paste '123 456' or '123-456', keep only the digits.</li><li>When people run out of tries, lock the field and point to Resend.</li><li>Expired code says 'Code expired', not 'Wrong code'.</li><li>Leaving the app to read the SMS keeps typed digits when people return.</li></ul></dd>
 <dt>Timing</dt><dd><code>Digit pop --dur-fast --ease-spring; shake --dur-slow</code></dd>
 <dt>Accessibility</dt><dd>One input and one label, so screen readers hear one field, not six. Pop and shake off under reduced motion.</dd>
 </dl>

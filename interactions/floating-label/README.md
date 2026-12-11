@@ -6,21 +6,21 @@
 - **Category:** Forms
 - **Use for:** Dense forms where space is tight but labels must stay visible.
 - **Avoid:** Long labels that would not fit when shrunk.
-- **Trigger:** Focus on the field, or the field has a value.
-- **Feedback:** Label moves to make room for typing, so context is never lost.
+- **Trigger:** The field gets focus, or already has a value.
+- **Feedback:** The label moves aside to make room for typing, so people never lose track of what the field is for.
 - **Timing:** `--dur-fast, --ease-out`
-- **Accessibility:** Essential label stays in the DOM and linked with for/id.
+- **Accessibility:** Essential. The label stays a real label, linked to the input with for and id.
 
 **Rules**
 
-1. Label sits inside the field like a placeholder, then moves up and shrinks on focus.
-2. Label stays up while there is a value.
+1. The label sits inside the field like a placeholder, then moves up and shrinks when the field gets focus.
+2. It stays up while the field has a value.
 3. Never use a placeholder alone as the label.
 
 **Edge cases**
 
-- Browser autofill: style :autofill the same as filled.
-- Error state turns the label red too.
+- When the browser autofills the field, style :autofill like a filled field, so the label moves up.
+- An error turns the label red too.
 
 ## Files
 

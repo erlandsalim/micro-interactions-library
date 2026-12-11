@@ -28,7 +28,7 @@ const DEMOS = {
   const opts = [...box.querySelectorAll(".mi-opt")], usable = opts.filter(o => o.getAttribute("aria-disabled") !== "true");
   let act = null;
   const light = o => { opts.forEach(x => x.classList.toggle("is-active", x === o)); act = o; if (o) { box.setAttribute("aria-activedescendant", o.id); o.scrollIntoView({ block: "nearest" }); } };
-  const count = () => { const n = usable.filter(o => o.getAttribute("aria-selected") === "true").reduce((a, o) => a + +o.dataset.n, 0); m.textContent = n ? `Showing ${n} loans` : "No grade picked, showing all 57 loans"; };
+  const count = () => { const n = usable.filter(o => o.getAttribute("aria-selected") === "true").reduce((a, o) => a + +o.dataset.n, 0); m.textContent = n ? `Showing ${n} loans` : "No grade picked, so all 57 loans are shown"; };
   const toggle = o => { if (!o || o.getAttribute("aria-disabled") === "true") return; o.setAttribute("aria-selected", o.getAttribute("aria-selected") !== "true"); count(); };
   box.addEventListener("mousemove", e => { const o = e.target.closest(".mi-opt"); if (o && o !== act && usable.includes(o)) light(o); });
   box.addEventListener("mouseleave", () => { if (document.activeElement !== box) light(null); });
@@ -372,7 +372,7 @@ toast() {
     });
     back.disabled = cur <= 0; rej.setAttribute("aria-disabled", st[1] !== "done"); // stays focusable so the keyboard order never changes
     next.textContent = cur < 0 ? "Start again" : "Continue";
-    m.textContent = cur < 0 ? `All ${N} steps done. We are reviewing your application.` : `Step ${cur + 1} of ${N}: ${NAMES[cur]}` + (st[cur] === "err" ? " needs attention. The photo is blurry, take it again." : "");
+    m.textContent = cur < 0 ? `All ${N} steps done. We are reviewing your application.` : `Step ${cur + 1} of ${N}: ${NAMES[cur]}` + (st[cur] === "err" ? " needs attention. The photo is blurry, so please take it again." : "");
     if (had && had.disabled) next.focus({ preventScroll: true }); // a control that just turned off must not drop focus to the page
   };
   next.addEventListener("click", () => {

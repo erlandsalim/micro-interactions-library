@@ -30,14 +30,14 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <div class="stage"><label class="mi-check"><input type="checkbox"><span class="box"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span>I agree to the loan agreement</label></div>
 <h2>Spec</h2>
 <dl>
-<dt>Use for</dt><dd>Consent, terms agreement, multi-select lists.</dd>
+<dt>Use for</dt><dd>Consent, agreeing to terms, and lists where people pick several items.</dd>
 <dt>Avoid</dt><dd>Single on/off settings that apply instantly. Use a switch.</dd>
-<dt>Trigger</dt><dd>Tap on the box or its label.</dd>
-<dt>Rules</dt><dd><ul><li>Box fills, then the check mark draws from left to right.</li><li>Unchecking reverses quickly.</li><li>The whole label is the tap target.</li></ul></dd>
-<dt>Feedback</dt><dd>Fill plus drawn check.</dd>
+<dt>Trigger</dt><dd>Tapping the box or its label.</dd>
+<dt>Rules</dt><dd><ul><li>The box fills, then the check draws from left to right.</li><li>Unchecking plays it backwards, faster.</li><li>Tapping the label works too.</li></ul></dd>
+<dt>Feedback</dt><dd>The box fills and a check draws in.</dd>
 <dt>Edge cases</dt><dd><ul><li>Indeterminate state (some children selected) shows a dash, not a check.</li><li>Consent boxes start unchecked. A pre-ticked box is not clear consent under most data-protection laws, including Indonesia's PDP Law.</li></ul></dd>
 <dt>Timing</dt><dd><code>--dur-base, --ease-out</code></dd>
-<dt>Accessibility</dt><dd>Essential. Native input stays in the DOM for keyboard and screen readers.</dd>
+<dt>Accessibility</dt><dd>Essential. Keep the real checkbox input in the page, so keyboards and screen readers still work.</dd>
 </dl>
 <h2>CSS</h2>
 <pre>.mi-check {

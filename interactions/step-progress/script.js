@@ -1,4 +1,4 @@
-// Step progress: demo behaviour.
+// Step progress: demo behavior.
 // MI.T(ms) is a timer helper; replace it with plain numbers in your own code.
 window.MI = window.MI || { T: ms => ms, off: () => matchMedia("(prefers-reduced-motion: reduce)").matches, k: () => 1 };
 {
@@ -17,7 +17,7 @@ window.MI = window.MI || { T: ms => ms, off: () => matchMedia("(prefers-reduced-
     });
     back.disabled = cur <= 0; rej.setAttribute("aria-disabled", st[1] !== "done"); // stays focusable so the keyboard order never changes
     next.textContent = cur < 0 ? "Start again" : "Continue";
-    m.textContent = cur < 0 ? `All ${N} steps done. We are reviewing your application.` : `Step ${cur + 1} of ${N}: ${NAMES[cur]}` + (st[cur] === "err" ? " needs attention. The photo is blurry, take it again." : "");
+    m.textContent = cur < 0 ? `All ${N} steps done. We are reviewing your application.` : `Step ${cur + 1} of ${N}: ${NAMES[cur]}` + (st[cur] === "err" ? " needs attention. The photo is blurry, so please take it again." : "");
     if (had && had.disabled) next.focus({ preventScroll: true }); // a control that just turned off must not drop focus to the page
   };
   next.addEventListener("click", () => {

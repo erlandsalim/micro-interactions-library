@@ -6,26 +6,26 @@
 - **Category:** Enter and exit
 - **Use for:** FAQs, fee breakdowns, optional detail under a summary.
 - **Avoid:** Content most people need. Show it open.
-- **Trigger:** Tap on the header row.
+- **Trigger:** Tapping the header row.
 - **Feedback:** Panel unfolds from the header; chevron shows open or closed.
 - **Timing:** `--dur-base, --ease-move`
 - **Accessibility:** Essential. aria-expanded on the header button.
 
 **Rules**
 
-1. Height grows to fit content; chevron rotates 180°.
-2. Content below is pushed down smoothly, not snapped.
-3. Several sections can be open unless the design says one at a time.
+1. The panel grows to fit its content, and the arrow turns 180°.
+2. Content below slides down smoothly instead of jumping.
+3. Several sections can be open at once, unless the design allows only one.
 
 **Edge cases**
 
-- Very long content: cap the animation; it should not take longer than --dur-slow.
-- Deep links to an answer open that section on load without animating.
+- For very long content, cap the animation so it never takes longer than --dur-slow.
+- A link straight to one answer opens that section on load, without animating.
 
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

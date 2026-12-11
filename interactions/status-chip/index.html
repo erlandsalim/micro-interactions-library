@@ -32,7 +32,7 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <dl>
 <dt>Use for</dt><dd>An item's status changing while people look at it: a loan going from Funding to Funded to Repaid, a KYC check, a payout.</dd>
 <dt>Avoid</dt><dd>Statuses on a list that just loaded; only animate changes that happen while the screen is open. The result of the person's own action belongs on the button or in a toast.</dd>
-<dt>Trigger</dt><dd>System: a new status arrives from the server or a live update.</dd>
+<dt>Trigger</dt><dd>A new status arrives from the server or a live update.</dd>
 <dt>Rules</dt><dd><ul><li>The old label slides up and out while the new one slides in from below, so the change is noticed without a jump.</li><li>The chip's color and width change smoothly to fit the new label.</li><li>Every status has a label, a color and a dot, so it never depends on color alone.</li><li>One soft pulse around the chip marks a change that came from outside. No pulse when the list first loads.</li><li>If several updates arrive at once, show only the latest; don't play every step in a row.</li></ul></dd>
 <dt>Feedback</dt><dd>The label rolls to the new status, the color shifts, and a single ring pulses around the chip.</dd>
 <dt>Edge cases</dt><dd><ul><li>A status that goes backwards (Funded back to Funding after a cancelled investment) uses the same motion and explains why in the row.</li><li>Rows off screen update without animation; nobody is there to see it.</li><li>Late or failed statuses also show elsewhere, in a banner or notification, because one chip in a long list is easy to miss.</li></ul></dd>

@@ -9,7 +9,7 @@
 - **Trigger:** Pointer enters a row (hover); click, tap or Enter on a row (select).
 - **Feedback:** Row tint on hover, chevron on hover, stronger tint and check on select.
 - **Timing:** `Hover --dur-instant, chevron and select --dur-fast, --ease-out`
-- **Accessibility:** Essential. Tint and check carry the state; aria-selected on the row.
+- **Accessibility:** Essential. The tint and check show the state, and the row has aria-selected.
 
 **Rules**
 
@@ -28,7 +28,7 @@
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

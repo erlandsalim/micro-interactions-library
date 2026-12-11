@@ -17,7 +17,7 @@ $("#rules").innerHTML = RULES.map(r => `<li><b>${esc(r[0])}</b><span>${esc(r[1])
 
 /* timing scale and easing lanes */
 const TOK = [["instant", 100, "press, hover color"], ["fast", 150, "hover, menus, labels"], ["base", 220, "toggles, tabs, exits"], ["slow", 300, "toasts, sheets, dialogs"], ["slower", 450, "large panels"]];
-const EASE = [["ease-out", ".2,.8,.2,1", "things entering"], ["ease-in", ".4,0,1,1", "things leaving"], ["ease-move", ".4,0,.2,1", "moving on screen"], ["linear", "0,0,1,1", "spinners only"]];
+const EASE = [["ease-out", ".2,.8,.2,1", "things entering"], ["ease-in", ".4,0,1,1", "things leaving"], ["ease-move", ".4,0,.2,1", "things moving on screen"], ["linear", "0,0,1,1", "spinners only"]];
 let cur = 2;
 $("#toks").innerHTML = TOK.map((t, i) => `<button class="chip" aria-pressed="${i === cur}" data-i="${i}">${t[0]} ${t[1]}ms</button>`).join("");
 $("#lanes").innerHTML = EASE.map(e => {
@@ -118,7 +118,7 @@ $("#cats").addEventListener("click", e => {
 const copy = async (btn, text) => {
   const ic = btn.classList.contains("ic"), old = ic ? btn.title : btn.textContent;
   let msg;
-  try { await navigator.clipboard.writeText(text); msg = "Copied"; } catch (_) { msg = ic ? "Copy blocked" : "Copy blocked, open the spec and select"; }
+  try { await navigator.clipboard.writeText(text); msg = "Copied"; } catch (_) { msg = ic ? "Copy blocked" : "Copying is blocked. Open the spec and select the text."; }
   if (ic) { btn.title = msg; btn.classList.add("is-done"); } else btn.textContent = msg;
   setTimeout(() => { if (ic) { btn.title = old; btn.classList.remove("is-done"); } else btn.textContent = old; }, 1500);
 };

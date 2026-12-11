@@ -6,29 +6,29 @@
 - **Category:** Buttons and actions
 - **Use for:** Any action that waits on a server: pay, disburse, submit, top up.
 - **Avoid:** Instant local actions. Use plain press feedback instead.
-- **Trigger:** Tap on the button.
-- **Feedback:** Label swaps to spinner and 'Processing', then a check and 'Disbursed', or an error message.
+- **Trigger:** Tapping the button.
+- **Feedback:** The label changes to a spinner and 'Processing', then to a check and 'Disbursed', or to an error message.
 - **Timing:** `--dur-base for color change, --dur-spin per rotation`
-- **Accessibility:** Essential. Spinner slows under reduced motion; announce result in an aria-live region.
+- **Accessibility:** Essential. Under reduced motion the spinner turns slower, and the result is announced in an aria-live region.
 
 **Rules**
 
-1. Lock the button the moment it is tapped to prevent double submit.
+1. Lock the button the moment it is tapped, so a second tap can't send it twice.
 2. Keep the button width fixed so the layout does not jump.
 3. Show success only after the server confirms.
-4. Success holds 2s, then returns to idle or moves to the next screen.
+4. Success stays for 2s, then the button goes back to normal or moves to the next screen.
 5. Failure unlocks the button, says what happened and offers retry.
 
 **Edge cases**
 
 - Slow network: after 8s change the label to 'Still working…'.
-- User leaves the page mid-request: the result must still be shown when they return.
-- Timeout is not failure for money: show 'Checking status' and verify before allowing retry.
+- If people leave the page mid-request, show the result when they come back.
+- With money, a timeout is not a failure. Show 'Checking status' and confirm the result before allowing a retry.
 
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

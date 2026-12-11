@@ -4,28 +4,28 @@
 
 
 - **Category:** Loading and progress
-- **Use for:** Uploads, multi-step processes, anything with a known percentage.
-- **Avoid:** Unknown duration. Use the indeterminate version or a spinner.
-- **Trigger:** System, while a task runs.
-- **Feedback:** Bar fills plus a percentage; ends with a clear done state.
+- **Use for:** Uploads, processes with several steps, and anything with a known percentage.
+- **Avoid:** Tasks with no known end. Use a looping bar or a spinner instead.
+- **Trigger:** A task is running.
+- **Feedback:** The bar fills and shows a percentage, then ends in a clear done state.
 - **Timing:** `--dur-slow --ease-move per update`
 - **Accessibility:** Essential. role=progressbar with aria-valuenow.
 
 **Rules**
 
-1. Bar width follows real progress, eased between updates.
-2. Never go backward.
-3. At 100% show the result, then hide the bar.
+1. The bar follows real progress and moves smoothly between updates.
+2. It never goes backward.
+3. At 100%, show the result, then hide the bar.
 
 **Edge cases**
 
-- Stuck at one value for 10s: add 'This is taking longer than usual'.
-- Failure: bar turns red and offers retry.
+- If it is stuck on one value for 10s, add 'This is taking longer than usual'.
+- On failure, the bar turns red and offers Retry.
 
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

@@ -4,9 +4,9 @@
 
 
 - **Category:** Loading and progress
-- **Use for:** Lists, cards and dashboards loading for more than ~300ms.
-- **Avoid:** Loads under 300ms (it only flashes) and actions on a single button.
-- **Trigger:** System, data requested.
+- **Use for:** Lists, cards and dashboards that take more than about 300ms to load.
+- **Avoid:** Loads under 300ms, where it only flashes, and a single button waiting on an action (use the loading button).
+- **Trigger:** The app starts loading data.
 - **Feedback:** Gentle pulse says 'content is coming, and it will look like this'.
 - **Timing:** `Pulse 1.35s loop, content fade --dur-base`
 - **Accessibility:** Essential. aria-busy=true on the container while loading. The pulse stops under reduced motion.
@@ -14,18 +14,18 @@
 **Rules**
 
 1. Wait 300ms before showing the skeleton.
-2. Skeleton matches the real layout: same rows, same sizes.
-3. Real content fades in over the skeleton, it does not jump.
+2. The skeleton matches the real layout, with the same rows and sizes.
+3. The real content fades in over the skeleton instead of jumping in.
 
 **Edge cases**
 
-- Load fails: replace skeleton with an error and retry, never an endless pulse.
-- Empty result: show the empty state, not a skeleton.
+- If loading fails, replace the skeleton with an error and a Retry button, never an endless pulse.
+- If there is nothing to show, show the empty state, not a skeleton.
 
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

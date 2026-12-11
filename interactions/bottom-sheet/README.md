@@ -6,26 +6,26 @@
 - **Category:** Enter and exit
 - **Use for:** Picking from a short list on mobile: bank, tenor, payment method.
 - **Avoid:** Long forms or flows with several steps. Use a full screen.
-- **Trigger:** Tap on a field or button that opens choices.
+- **Trigger:** Tapping a field or button that opens a list of choices.
 - **Feedback:** Sheet rises from the edge it belongs to; the page dims behind it.
 - **Timing:** `Enter --dur-slow --ease-out, exit --dur-base --ease-in`
-- **Accessibility:** Essential context. Under reduced motion, fade instead of slide.
+- **Accessibility:** Essential. Under reduced motion it fades in instead of sliding.
 
 **Rules**
 
-1. Scrim fades in while the sheet slides up from the bottom.
-2. Tap on the scrim, swipe down or Esc closes it.
+1. The page behind dims while the sheet slides up from the bottom.
+2. Tapping the dimmed area, swiping down or pressing Esc closes it.
 3. Choosing an option closes it and fills the field.
 
 **Edge cases**
 
-- Content taller than 80% of the screen: the sheet scrolls inside, the page does not.
+- If the content is taller than 80% of the screen, the sheet scrolls inside and the page stays still.
 - Focus moves into the sheet and returns to the trigger on close.
 
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

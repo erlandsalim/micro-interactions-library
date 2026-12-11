@@ -5,27 +5,27 @@
 
 - **Category:** Reactions and status
 - **Use for:** Unread counts on notifications, inbox, cart.
-- **Avoid:** Counts that change every second. It becomes noise.
-- **Trigger:** System, the count goes up.
-- **Feedback:** Bump catches the eye without a sound or banner.
+- **Avoid:** Counts that change every second, where the bump turns into noise.
+- **Trigger:** The count goes up.
+- **Feedback:** The bump catches the eye without a sound or a banner.
 - **Timing:** `--dur-slow --ease-spring`
-- **Accessibility:** Bump removed under reduced motion; label says 'Notifications, 3 unread'.
+- **Accessibility:** Non-essential motion. Under reduced motion there is no bump, and the label reads 'Notifications, 3 unread'.
 
 **Rules**
 
-1. Badge scales up briefly and settles.
-2. Only bump on increase, never on decrease.
-3. Above 99 show 99+.
+1. The badge grows briefly, then settles.
+2. It bumps only when the count goes up, never when it goes down.
+3. Above 99, show 99+.
 
 **Edge cases**
 
-- Several new items at once: one bump, not one per item.
-- Count reaches 0: badge fades out.
+- When several items arrive at once, bump once, not once per item.
+- When the count reaches 0, the badge fades out.
 
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

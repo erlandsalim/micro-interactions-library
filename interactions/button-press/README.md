@@ -6,20 +6,20 @@
 - **Category:** Press, hover and focus
 - **Use for:** Any tappable element: buttons, cards, list rows, icon buttons.
 - **Avoid:** Disabled elements, and text links inside paragraphs.
-- **Trigger:** Pointer or key down on the element.
-- **Feedback:** Element shrinks slightly. Optional light haptic on mobile.
+- **Trigger:** A finger, mouse button or key pressing down on the element.
+- **Feedback:** The element shrinks slightly, with an optional light vibration on mobile.
 - **Timing:** `--dur-instant, --ease-out`
-- **Accessibility:** Essential. Keep it, the movement is tiny.
+- **Accessibility:** Essential. Keep it under reduced motion, because the movement is tiny.
 
 **Rules**
 
-1. Scale to 0.96 while held, return on release.
-2. Drag off the element cancels the action, and the scale returns.
+1. Shrink to 96% while held, and return to full size on release.
+2. Dragging off the element cancels the action, and it returns to full size.
 3. Space and Enter show the same pressed state as a tap.
 
 **Edge cases**
 
-- Fast taps under 100ms must still register the action.
+- Quick taps under 100ms must still count as a tap.
 - Do not combine with a color flash; one signal is enough.
 
 ## Files

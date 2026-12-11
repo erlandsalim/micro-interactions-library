@@ -32,12 +32,12 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <dl>
 <dt>Use for</dt><dd>Any action that waits on a server: pay, disburse, submit, top up.</dd>
 <dt>Avoid</dt><dd>Instant local actions. Use plain press feedback instead.</dd>
-<dt>Trigger</dt><dd>Tap on the button.</dd>
-<dt>Rules</dt><dd><ul><li>Lock the button the moment it is tapped to prevent double submit.</li><li>Keep the button width fixed so the layout does not jump.</li><li>Show success only after the server confirms.</li><li>Success holds 2s, then returns to idle or moves to the next screen.</li><li>Failure unlocks the button, says what happened and offers retry.</li></ul></dd>
-<dt>Feedback</dt><dd>Label swaps to spinner and 'Processing', then a check and 'Disbursed', or an error message.</dd>
-<dt>Edge cases</dt><dd><ul><li>Slow network: after 8s change the label to 'Still working…'.</li><li>User leaves the page mid-request: the result must still be shown when they return.</li><li>Timeout is not failure for money: show 'Checking status' and verify before allowing retry.</li></ul></dd>
+<dt>Trigger</dt><dd>Tapping the button.</dd>
+<dt>Rules</dt><dd><ul><li>Lock the button the moment it is tapped, so a second tap can't send it twice.</li><li>Keep the button width fixed so the layout does not jump.</li><li>Show success only after the server confirms.</li><li>Success stays for 2s, then the button goes back to normal or moves to the next screen.</li><li>Failure unlocks the button, says what happened and offers retry.</li></ul></dd>
+<dt>Feedback</dt><dd>The label changes to a spinner and 'Processing', then to a check and 'Disbursed', or to an error message.</dd>
+<dt>Edge cases</dt><dd><ul><li>Slow network: after 8s change the label to 'Still working…'.</li><li>If people leave the page mid-request, show the result when they come back.</li><li>With money, a timeout is not a failure. Show 'Checking status' and confirm the result before allowing a retry.</li></ul></dd>
 <dt>Timing</dt><dd><code>--dur-base for color change, --dur-spin per rotation</code></dd>
-<dt>Accessibility</dt><dd>Essential. Spinner slows under reduced motion; announce result in an aria-live region.</dd>
+<dt>Accessibility</dt><dd>Essential. Under reduced motion the spinner turns slower, and the result is announced in an aria-live region.</dd>
 </dl>
 <h2>CSS</h2>
 <pre>.mi-load {

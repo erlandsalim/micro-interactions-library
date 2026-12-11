@@ -6,8 +6,8 @@
 - **Category:** Selection
 - **Use for:** Switching views of the same data: 1M / 3M / 1Y, Active / Repaid, list / grid.
 - **Avoid:** More than 5 options, or options that go to different pages.
-- **Trigger:** Tap on an option.
-- **Feedback:** Sliding highlight shows where you came from and where you are.
+- **Trigger:** Tapping an option.
+- **Feedback:** The sliding highlight shows where you came from and where you are now.
 - **Timing:** `--dur-base, --ease-move`
 - **Accessibility:** Essential. aria-pressed on each option; arrow keys move between them.
 
@@ -19,13 +19,13 @@
 
 **Edge cases**
 
-- Labels of different widths: the highlight resizes as it moves.
-- Data still loading: keep the highlight on the new option and show a skeleton below.
+- When labels have different widths, the highlight resizes as it moves.
+- While the data is still loading, keep the highlight on the new option and show a skeleton below.
 
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

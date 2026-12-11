@@ -1,4 +1,4 @@
-// Validate when typing stops: demo behaviour.
+// Validate when typing stops: demo behavior.
 // MI.T(ms) is a timer helper; replace it with plain numbers in your own code.
 window.MI = window.MI || { T: ms => ms, off: () => matchMedia("(prefers-reduced-motion: reduce)").matches, k: () => 1 };
 {

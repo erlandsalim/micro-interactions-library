@@ -15,7 +15,7 @@
 
 1. Six dots fill as digits are entered, each with a light pop. Digits are never shown, not even for a moment.
 2. The sixth digit submits on its own. The delete key removes the last digit.
-3. Wrong PIN: the dots turn red, shake and clear, and the message says how many tries are left.
+3. On a wrong PIN, the dots turn red, shake and clear, and the message says how many tries are left.
 4. After 3 wrong tries, entry locks with a visible countdown. Each lockout lasts longer, and then the account asks for a PIN reset.
 5. Physical keyboards work too: digits and Backspace.
 
@@ -29,7 +29,7 @@
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

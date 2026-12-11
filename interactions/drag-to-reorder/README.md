@@ -5,10 +5,10 @@
 
 - **Category:** Gestures
 - **Use for:** Lists people order themselves: task queues, watchlists, saved bank accounts, dashboard widgets.
-- **Avoid:** Lists ordered by data (date, amount, risk). Give a sort menu instead. Long lists without search.
-- **Trigger:** Press and drag the grip handle.
+- **Avoid:** Lists ordered by data, like date, amount or risk, where a sort menu works better. Also avoid it in long lists without search.
+- **Trigger:** Pressing and dragging the grip handle.
 - **Feedback:** The lift says 'you are holding it'; the moving gap says 'it will land here'.
-- **Timing:** `Lift --dur-fast; neighbours --dur-base --ease-move; settle --dur-base --ease-out`
+- **Timing:** `Lift --dur-fast; neighbors --dur-base --ease-move; settle --dur-base --ease-out`
 - **Accessibility:** Dragging needs a non-drag alternative (WCAG 2.5.7): arrow keys or Move up/Move down in a menu. Announce the new position.
 
 **Rules**
@@ -22,14 +22,14 @@
 **Edge cases**
 
 - Dragging near the top or bottom of a scrolling list auto-scrolls it.
-- Save fails: the row animates back to its old place with a message.
-- Dropped outside the list: cancel and return to the start.
-- Rows with different heights: shift by each row's own height.
+- If saving fails, the row slides back to its old place with a message.
+- If the row is dropped outside the list, cancel and return it to where it started.
+- When rows have different heights, shift each one by its own height.
 
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup
@@ -38,7 +38,7 @@
 <div class="col">
 <ol class="mi-sort" id="d-ro">
 </ol>
-<p class="msg" id="d-ros" role="status">Drag a grip, or focus it and press the arrow keys.</p>
+<p class="msg" id="d-ros" role="status">Drag a row by its grip, or focus the grip and press the arrow keys.</p>
 </div>
 ```
 

@@ -31,11 +31,11 @@ pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--stage);font
 <h2>Spec</h2>
 <dl>
 <dt>Use for</dt><dd>Checks people want before moving on: bank account name lookup, referral code, NIK already registered.</dd>
-<dt>Avoid</dt><dd>Simple format rules that can wait for blur, and paid lookups fired on every pause without a rate limit.</dd>
-<dt>Trigger</dt><dd>No keystroke for 700ms, a paste, or leaving the field.</dd>
-<dt>Rules</dt><dd><ul><li>Reward early, punish late: confirm the moment the value is valid; show an error only when more typing cannot fix it, or on blur.</li><li>While the value is still too short, show a neutral hint ('3 more digits'), not a red error.</li><li>Any new keystroke clears the error and cancels the check in flight.</li><li>Remote checks show 'Checking account' inline and never block typing.</li></ul></dd>
+<dt>Avoid</dt><dd>Simple format rules, which can wait until people leave the field. Also avoid paid lookups that fire on every pause without a rate limit.</dd>
+<dt>Trigger</dt><dd>A 700ms pause in typing, a paste, or leaving the field.</dd>
+<dt>Rules</dt><dd><ul><li>Reward early, punish late: confirm the moment the value is valid, but show an error only when more typing can't fix it or when people leave the field.</li><li>While the value is still too short, show a neutral hint ('3 more digits'), not a red error.</li><li>Any new keystroke clears the error and cancels the check in flight.</li><li>Checks that go to the server show 'Checking account' under the field and never block typing.</li></ul></dd>
 <dt>Feedback</dt><dd>The line under the field moves from hint to checking to result. The border turns red only for real errors.</dd>
-<dt>Edge cases</dt><dd><ul><li>An older response arriving after a newer one is ignored (track a request id).</li><li>Pasting a full value checks at once, no waiting.</li><li>Lookup service down: say so, let people continue, and check again on submit.</li></ul></dd>
+<dt>Edge cases</dt><dd><ul><li>An older response arriving after a newer one is ignored (track a request id).</li><li>Pasting a full value checks it at once, without the pause.</li><li>If the lookup service is down, say so, let people continue, and check again on submit.</li></ul></dd>
 <dt>Timing</dt><dd><code>Debounce 700ms; message change --dur-fast</code></dd>
 <dt>Accessibility</dt><dd>Essential. Message in an aria-live=polite region; aria-invalid only while an error shows.</dd>
 </dl>

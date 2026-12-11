@@ -16,12 +16,12 @@
 1. One tap moves one step. Holding repeats after 400ms, then speeds up, so long trips don't need 20 taps.
 2. The number slides in from the direction it moved: up for +, down for −.
 3. At the limit the button looks disabled but stays focusable. Pressing it gives a small shake and a message that names the limit.
-4. Typing works too. The value is checked on blur and moved to the nearest allowed step, with a note when it changed.
+4. Typing works too. When people leave the field, the value moves to the nearest allowed step, with a note if it changed.
 5. Up and Down arrows step the value when the field is focused.
 
 **Edge cases**
 
-- Holding into the limit stops the repeat at once; it shakes one time, not on every repeat.
+- Holding into the limit stops the repeat at once, and it shakes once, not on every repeat.
 - Releasing or sliding the pointer off the button stops the repeat.
 - A typed value off the step grid (13 with steps of 3) rounds to the nearest valid step and says so.
 - Dependent numbers (repayment, total) update on each step, not only at the end of a hold.
@@ -29,7 +29,7 @@
 ## Files
 
 - `style.css`: the pattern's CSS. It reads timing and colors from [`tokens.css`](../../tokens.css).
-- `script.js`: the demo behaviour (plain JavaScript, no libraries).
+- `script.js`: the demo behavior (plain JavaScript, no libraries).
 - `index.html`: the standalone demo page with the markup.
 
 ## Markup

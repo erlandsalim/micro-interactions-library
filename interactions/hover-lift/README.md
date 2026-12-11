@@ -7,20 +7,20 @@
 - **Use for:** Clickable cards and rows on desktop, so people know the whole block is a target.
 - **Avoid:** Touch devices, and blocks that are not clickable.
 - **Trigger:** Mouse pointer enters the element.
-- **Feedback:** Card rises slightly; border darkens.
+- **Feedback:** The card rises slightly and its border darkens.
 - **Timing:** `--dur-fast, --ease-out`
-- **Accessibility:** Non-essential. Off under reduced motion; border change stays.
+- **Accessibility:** Non-essential. Under reduced motion the card stays still and only the border changes.
 
 **Rules**
 
-1. Move up 2px and strengthen the border.
-2. Only on devices that can hover (media query).
+1. Lift the card 2px and darken its border.
+2. Only on devices that can hover, using the (hover:hover) media query.
 3. Never put essential information only on hover.
 
 **Edge cases**
 
 - Keyboard focus needs its own visible focus ring.
-- Large grids: do not lift neighbours or reflow the layout.
+- In large grids, lift only the hovered card and never push the layout around.
 
 ## Files
 
