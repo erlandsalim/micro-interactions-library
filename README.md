@@ -6,6 +6,8 @@ I built this as my own reference as a product manager, but feel free to browse a
 
 **[Open the live demo](https://erlandsalim.github.io/micro-interactions-library/)**
 
+The live demo opens in Bahasa Indonesia. Tap EN at the top, or add `?lang=en` to the link, to read it in English.
+
 Most micro-interaction collections give you the animation. This one also gives you the rules behind it: when to use it, when not to, what triggers it, what happens on a slow network or a double tap, and how it behaves for people who turn motion off. That makes it useful for product managers and designers writing specs, not only for engineers writing CSS.
 
 ## What's inside
@@ -102,6 +104,8 @@ assets/
   demos.js            demo behavior for each pattern
   base.css, site.css  page styles
   app.js              gallery logic
+  id.js               Bahasa Indonesia text for the gallery
+  i18n.js             language switch (Bahasa by default, ?lang=en for English)
 interactions/<name>/  one self-contained folder per pattern (generated)
 scripts/build.js      regenerates interactions/ and tokens.css
 ```

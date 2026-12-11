@@ -4,6 +4,7 @@ const REPO = "https://github.com/erlandsalim/micro-interactions-library/tree/mai
 const $ = s => document.querySelector(s);
 const root = document.documentElement;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const T = I18N.t, tx = I18N.tx, SL = I18N.spec || { avoid: "Avoid", trigger: "Trigger", rules: "Rules", feedback: "Feedback", edge: "Edge cases", timing: "Timing", a11y: "Accessibility" };
 let K = 1;
 const off = () => root.classList.contains("nomo");
 window.MI = { T: ms => ms * K, off, k: () => K };
@@ -16,8 +17,8 @@ $("#durs").innerHTML = DURS.map(d => `<div class="dr"><span class="mono">--dur-$
 $("#rules").innerHTML = RULES.map(r => `<li><b>${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join("");
 
 /* timing scale and easing lanes */
-const TOK = [["instant", 100, "press, hover color"], ["fast", 150, "hover, menus, labels"], ["base", 220, "toggles, tabs, exits"], ["slow", 300, "toasts, sheets, dialogs"], ["slower", 450, "large panels"]];
-const EASE = [["ease-out", ".2,.8,.2,1", "things entering"], ["ease-in", ".4,0,1,1", "things leaving"], ["ease-move", ".4,0,.2,1", "things moving on screen"], ["linear", "0,0,1,1", "spinners only"]];
+const TOK = [["instant", 100, T("press, hover color")], ["fast", 150, T("hover, menus, labels")], ["base", 220, T("toggles, tabs, exits")], ["slow", 300, T("toasts, sheets, dialogs")], ["slower", 450, T("large panels")]];
+const EASE = [["ease-out", ".2,.8,.2,1", T("things entering")], ["ease-in", ".4,0,1,1", T("things leaving")], ["ease-move", ".4,0,.2,1", T("things moving on screen")], ["linear", "0,0,1,1", T("spinners only")]];
 let cur = 2;
 $("#toks").innerHTML = TOK.map((t, i) => `<button class="chip" aria-pressed="${i === cur}" data-i="${i}">${t[0]} ${t[1]}ms</button>`).join("");
 $("#lanes").innerHTML = EASE.map(e => {
@@ -29,7 +30,7 @@ const svg = $("#ruler");
 const drawRuler = () => {
   const W = svg.clientWidth, H = svg.clientHeight, x = v => v / 500 * W, base = H - 26, sm = W < 520;
   let s = `<rect x="0" y="${base - 40}" width="${x(100)}" height="40" fill="var(--track)" opacity=".35"/>`;
-  s += `<text x="4" y="${base - 46}" font-size="13" fill="var(--muted)">${sm ? "too fast" : "under 100ms: barely noticed"}</text>`;
+  s += `<text x="4" y="${base - 46}" font-size="13" fill="var(--muted)">${sm ? T("too fast") : T("under 100ms: barely noticed")}</text>`;
   s += `<line x1="0" y1="${base}" x2="${W}" y2="${base}" stroke="var(--ink)"/>`;
   for (let v = 0; v <= 500; v += 50) {
     const big = v % 100 === 0;
@@ -41,7 +42,7 @@ const drawRuler = () => {
     s += `<line x1="${X}" y1="${on ? ly + 6 : base - 30}" x2="${X}" y2="${base}" stroke="${on ? "var(--accent)" : "var(--ink)"}" stroke-width="${on ? 2.5 : 1}"/>`;
     if (on) s += `<circle cx="${X}" cy="${base}" r="5" fill="var(--accent)"/><text x="${X}" y="${ly}" font-size="13" font-weight="500" fill="var(--ink)" text-anchor="middle">${t[0]}</text>`;
   });
-  if (!sm) s += `<text x="${W}" y="${base - 46}" font-size="13" fill="var(--muted)" text-anchor="end">past 500ms feels slow</text>`;
+  if (!sm) s += `<text x="${W}" y="${base - 46}" font-size="13" fill="var(--muted)" text-anchor="end">${T("past 500ms feels slow")}</text>`;
   svg.innerHTML = s;
 };
 const rulerObs = new ResizeObserver(drawRuler); rulerObs.observe(svg);
@@ -72,8 +73,8 @@ sb.addEventListener("click", () => {
 });
 
 /* pattern cards */
-const cats = ["All", ...new Set(PATTERNS.map(p => p.cat))];
-$("#cats").innerHTML = cats.map((c, i) => `<button class="chip" aria-pressed="${i === 0}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+const cats = ["All", ...new Set(PATTERNS.map(p => p.cat))]; // English keys; labels are translated
+$("#cats").innerHTML = cats.map((c, i) => `<button class="chip" aria-pressed="${i === 0}" data-c="${esc(c)}">${esc(tx(c))}</button>`).join("");
 const MS = { instant: 100, fast: 150, base: 220, slow: 300, slower: 450, spin: 700, count: 600 };
 const tlabel = t => {
   const d = /--dur-([a-z]+)/.exec(t), e = /--ease-([a-z]+)/.exec(t);
@@ -95,15 +96,15 @@ const runAuto = id => {
 };
 const li = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
 $("#grid").innerHTML = PATTERNS.map(p => `<article class="card" id="${p.id}" data-c="${esc(p.cat)}">
-<div class="ch"><h3><a href="interactions/${p.id}/">${esc(p.name)}</a></h3><span>${esc(p.cat)}</span></div>
-<div class="stage">${p.demo}${tlabel(p.timing)}${AUTO[p.id] ? `<button class="st-r" data-replay="${p.id}" aria-label="Replay ${esc(p.name)} demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></button>` : ""}</div>
+<div class="ch"><h3><a href="interactions/${p.id}/">${esc(p.name)}</a></h3><span>${esc(tx(p.cat))}</span></div>
+<div class="stage">${p.demo}${tlabel(p.timing)}${AUTO[p.id] ? `<button class="st-r" data-replay="${p.id}" aria-label="${esc(T("Replay {name} demo", { name: p.name }))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></button>` : ""}</div>
 <div class="cb"><p class="use">${esc(p.use)}</p>
-<div class="acts"><button class="cp pri" data-css="${p.id}">Copy CSS</button><button class="mi-acc-h more" aria-expanded="false" aria-controls="sp-${p.id}">Spec<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="sp"></span><button class="cp ic" data-spec="${p.id}" aria-label="Copy spec as Markdown" title="Copy spec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM9 5.5H6.5A1.5 1.5 0 0 0 5 7v12.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V7a1.5 1.5 0 0 0-1.5-1.5H15M9 12h6M9 16h4"/></svg></button><a class="cp ic" href="interactions/${p.id}/" aria-label="Open ${esc(p.name)} on its own page" title="Open on its own"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg></a><a class="cp ic" href="${REPO}${p.id}" aria-label="${esc(p.name)} source on GitHub" title="Source"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></a></div>
-<div class="mi-acc-b" id="sp-${p.id}"><div><div class="spec"><p class="avoid">Avoid: ${esc(p.avoid)}</p>
-<dl><dt>Trigger</dt><dd>${esc(p.trigger)}</dd><dt>Rules</dt><dd>${li(p.rules)}</dd><dt>Feedback</dt><dd>${esc(p.feedback)}</dd><dt>Edge cases</dt><dd>${li(p.edge)}</dd><dt>Timing</dt><dd><code>${esc(p.timing)}</code></dd><dt>Accessibility</dt><dd>${esc(p.a11y)}</dd></dl>
+<div class="acts"><button class="cp pri" data-css="${p.id}">${T("Copy CSS")}</button><button class="mi-acc-h more" aria-expanded="false" aria-controls="sp-${p.id}">${T("Spec")}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="sp"></span><button class="cp ic" data-spec="${p.id}" aria-label="${T("Copy spec as Markdown")}" title="${T("Copy spec")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM9 5.5H6.5A1.5 1.5 0 0 0 5 7v12.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V7a1.5 1.5 0 0 0-1.5-1.5H15M9 12h6M9 16h4"/></svg></button><a class="cp ic" href="interactions/${p.id}/" aria-label="${esc(T("Open {name} on its own page", { name: p.name }))}" title="${T("Open on its own")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg></a><a class="cp ic" href="${REPO}${p.id}" aria-label="${esc(T("{name} source on GitHub", { name: p.name }))}" title="${T("Source")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></a></div>
+<div class="mi-acc-b" id="sp-${p.id}"><div><div class="spec"><p class="avoid">${SL.avoid}: ${esc(p.avoid)}</p>
+<dl><dt>${SL.trigger}</dt><dd>${esc(p.trigger)}</dd><dt>${SL.rules}</dt><dd>${li(p.rules)}</dd><dt>${SL.feedback}</dt><dd>${esc(p.feedback)}</dd><dt>${SL.edge}</dt><dd>${li(p.edge)}</dd><dt>${SL.timing}</dt><dd><code>${esc(p.timing)}</code></dd><dt>${SL.a11y}</dt><dd>${esc(p.a11y)}</dd></dl>
 <pre>${esc(prettyCss(p.css))}</pre></div></div></div></div></article>`).join("");
 
-const count = () => { $("#cnt").textContent = `Showing ${document.querySelectorAll(".card:not([hidden])").length} of ${PATTERNS.length}`; };
+const count = () => { $("#cnt").textContent = T("Showing {n} of {t}", { n: document.querySelectorAll(".card:not([hidden])").length, t: PATTERNS.length }); };
 count();
 $("#cats").addEventListener("click", e => {
   const b = e.target.closest(".chip"); if (!b) return;
@@ -118,14 +119,14 @@ $("#cats").addEventListener("click", e => {
 const copy = async (btn, text) => {
   const ic = btn.classList.contains("ic"), old = ic ? btn.title : btn.textContent;
   let msg;
-  try { await navigator.clipboard.writeText(text); msg = "Copied"; } catch (_) { msg = ic ? "Copy blocked" : "Copying is blocked. Open the spec and select the text."; }
+  try { await navigator.clipboard.writeText(text); msg = T("Copied"); } catch (_) { msg = ic ? T("Copy blocked") : T("Copying is blocked. Open the spec and select the text."); }
   if (ic) { btn.title = msg; btn.classList.add("is-done"); } else btn.textContent = msg;
   setTimeout(() => { if (ic) { btn.title = old; btn.classList.remove("is-done"); } else btn.textContent = old; }, 1500);
 };
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-spec],[data-css]"); if (!b) return;
   const p = PATTERNS.find(q => q.id === (b.dataset.spec || b.dataset.css));
-  copy(b, b.dataset.spec ? specMd(p) : prettyCss(p.css));
+  copy(b, b.dataset.spec ? specMd(p, I18N.spec, tx) : prettyCss(p.css));
 });
 $("#cptok").addEventListener("click", e => copy(e.currentTarget, TOKENS_CSS));
 
@@ -154,10 +155,11 @@ document.addEventListener("click", e => {
 const ex = $("#expall");
 ex.addEventListener("click", () => {
   const on = ex.getAttribute("aria-pressed") !== "true";
-  ex.setAttribute("aria-pressed", on); ex.textContent = on ? "Collapse all specs" : "Expand all specs";
+  ex.setAttribute("aria-pressed", on); ex.textContent = on ? T("Collapse all specs") : T("Expand all specs");
   document.querySelectorAll(".more").forEach(b => setOpen(b, on));
 });
 
+I18N.page(); I18N.watch($("#grid"));
 Object.values(DEMOS).forEach(fn => fn());
 
 /* sticky bar height feeds scroll-padding, and a #card link lands below the bar even after fonts load */

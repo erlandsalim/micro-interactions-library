@@ -573,10 +573,11 @@ toast() {
   const f = document.querySelector("#d-as"), s = document.querySelector("#d-ass"), t = document.querySelector("#d-ast"), x = document.querySelector("#d-asx"), live = document.querySelector("#d-asl");
   let wait, slow, settle, saving = false, again = false, dirty = false;
   const hhmm = () => new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  let shown = "";
   const set = (st, html, say) => {
     if (say) live.textContent = say;
-    if (s.dataset.st === st && t.innerHTML === html) return;
-    s.dataset.st = st; t.innerHTML = html; t.classList.remove("is-in"); void t.offsetWidth; t.classList.add("is-in");
+    if (s.dataset.st === st && shown === html) return;
+    shown = html; s.dataset.st = st; t.innerHTML = html; t.classList.remove("is-in"); void t.offsetWidth; t.classList.add("is-in");
   };
   const save = () => {
     clearTimeout(wait); if (!dirty) return;
