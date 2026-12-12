@@ -17,12 +17,13 @@
 <div class="wrap">
 <div class="head">
 <div class="intro">
+<div class="lang" role="group" aria-label="Bahasa / Language"><a data-lang="id" lang="id" href="?lang=id">ID</a><a data-lang="en" lang="en" href="?lang=en">EN</a></div>
 <h1>Micro-interaction library</h1>
-<p>40 small moments that make an interface feel responsive, like a button that sinks a little when you tap it. Each one comes with a live demo, a spec you can paste into a PRD, and CSS you can copy as it is. I've worked in fintech for years, so most examples come from there, and you'll see plenty of loans, balances and bank transfers below.</p>
+<p data-i18n-html="intro">40 small moments that make an interface feel responsive, like a button that sinks a little when you tap it. Each one comes with a live demo, a spec you can paste into a PRD, and CSS you can copy as it is. I've worked in fintech for years, so most examples come from there, and you'll see plenty of loans, balances and bank transfers below.</p>
 <div class="links"><a class="cp pri" href="#tokens">Get the tokens</a><a class="cp" href="https://github.com/erlandsalim/micro-interactions-library">View on GitHub</a><button class="cp" id="speedb" type="button" aria-expanded="false" aria-controls="speed">Timing and easing<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
 </div>
 <div class="scale" id="speed" role="region" aria-labelledby="sph" hidden>
-<div class="sp-intro"><h2 id="sph">Get the speed right</h2><p>When people tap something, they should feel the interface answer them. If it moves too slowly it feels sluggish, but if it moves too fast they miss it. Each kind of movement has a speed that feels right, and easing (how a movement speeds up and slows down) changes the feel just as much. Play with both below until you find what fits the interaction you have in mind.</p></div>
+<div class="sp-intro"><h2 id="sph">Get the speed right</h2><p data-i18n-html="spIntro">When people tap something, they should feel the interface answer them. If it moves too slowly it feels sluggish, but if it moves too fast they miss it. Each kind of movement has a speed that feels right, and easing (how a movement speeds up and slows down) changes the feel just as much. Play with both below until you find what fits the interaction you have in mind.</p></div>
 <div class="readout" aria-live="polite"><b id="ro">220ms</b><span id="rol">--dur-base · toggles, tabs, exits</span></div>
 <div class="fig"><svg id="ruler" role="img" aria-label="Duration scale from 0 to 500 milliseconds with motion tokens marked"></svg></div>
 <div class="tokrow" id="toks" aria-label="Pick a duration"></div>
@@ -63,15 +64,17 @@
 <section class="band tokens" id="tokens" style="background:var(--alu)" aria-labelledby="th">
 <div class="wrap">
 <div class="row sb"><h2 id="th">Motion tokens</h2><button class="cp" id="cptok">Copy tokens CSS</button></div>
-<p class="note" style="max-width:70ch">Paste this once into your global stylesheet, or link <code>tokens.css</code>. Every pattern reads from these variables, so changing one value updates the timing across your whole product. Map the color variables to your own design system's colors.</p>
+<p class="note" style="max-width:70ch" data-i18n-html="tokNote">Paste this once into your global stylesheet, or link <code>tokens.css</code>. Every pattern reads from these variables, so changing one value updates the timing across your whole product. Map the color variables to your own design system's colors.</p>
 <div class="durs" id="durs" aria-label="Duration tokens compared"></div>
 <pre id="tokpre"></pre>
-<p class="foot">Timing ranges follow Nielsen Norman Group guidance on UI animation, and each spec is built on the trigger, rules and feedback parts of Dan Saffer's microinteraction model. Gesture rules follow WCAG 2.2 criteria 2.5.1 and 2.5.7. Names and amounts in the demos are made up, in the style of an Indonesian lending app: Rp is rupiah, jt is juta (million), and KTP and NIK are the national ID card and its number. Made by <a href="https://github.com/erlandsalim">Erland Andriano</a>, MIT licensed.</p>
+<p class="foot" data-i18n-html="foot">Timing ranges follow Nielsen Norman Group guidance on UI animation, and each spec is built on the trigger, rules and feedback parts of Dan Saffer's microinteraction model. Gesture rules follow WCAG 2.2 criteria 2.5.1 and 2.5.7. Names and amounts in the demos are made up, in the style of an Indonesian lending app: Rp is rupiah, jt is juta (million), and KTP and NIK are the national ID card and its number. Made by <a href="https://github.com/erlandsalim">Erland Andriano</a>, MIT licensed.</p>
 </div>
 </section>
 
 <script src="assets/patterns.js"></script>
 <script src="assets/demos.js"></script>
+<script src="assets/id.js"></script>
+<script src="assets/i18n.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

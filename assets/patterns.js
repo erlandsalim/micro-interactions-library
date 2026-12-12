@@ -873,22 +873,24 @@ const PATTERNS = [
 }
 ];
 
-function specMd(p){
+/* L: optional labels in another language, and tc translates the category name. */
+function specMd(p, L, tc){
+  L = L || { cat: "Category", use: "Use for", avoid: "Avoid", trigger: "Trigger", feedback: "Feedback", timing: "Timing", a11y: "Accessibility", rules: "Rules", edge: "Edge cases" };
   return `### ${p.name}
 
-- **Category:** ${p.cat}
-- **Use for:** ${p.use}
-- **Avoid:** ${p.avoid}
-- **Trigger:** ${p.trigger}
-- **Feedback:** ${p.feedback}
-- **Timing:** \`${p.timing}\`
-- **Accessibility:** ${p.a11y}
+- **${L.cat}:** ${tc ? tc(p.cat) : p.cat}
+- **${L.use}:** ${p.use}
+- **${L.avoid}:** ${p.avoid}
+- **${L.trigger}:** ${p.trigger}
+- **${L.feedback}:** ${p.feedback}
+- **${L.timing}:** \`${p.timing}\`
+- **${L.a11y}:** ${p.a11y}
 
-**Rules**
+**${L.rules}**
 
 ${p.rules.map((r,i)=>(i+1)+". "+r).join("\n")}
 
-**Edge cases**
+**${L.edge}**
 
 ${p.edge.map(r=>"- "+r).join("\n")}`;
 }
