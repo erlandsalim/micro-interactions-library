@@ -22,6 +22,7 @@ Most micro-interaction collections give you the animation. This one also gives y
 | [Loading to success button](interactions/loading-button/) | Buttons and actions | Any action that waits on a server: pay, disburse, submit, top up. |
 | [Copy to clipboard](interactions/copy-to-clipboard/) | Buttons and actions | Virtual account numbers, referral codes, transaction IDs, API keys. |
 | [Show and hide balance](interactions/balance-hide/) | Buttons and actions | Amounts people may not want others to see over their shoulder: wallet balance, total funded, outstanding loan. |
+| [Play to pause icon morph](interactions/play-pause/) | Buttons and actions | Media and timers people start and stop: audio lessons, video, a recording, a countdown. |
 | [Toggle switch](interactions/toggle-switch/) | Selection | Settings that take effect immediately: auto-invest, notifications, biometric login. |
 | [Checkbox draw](interactions/checkbox/) | Selection | Consent, agreeing to terms, and lists where people pick several items. |
 | [Segmented control](interactions/segmented-control/) | Selection | Switching views of the same data: 1M / 3M / 1Y, Active / Repaid, list / grid. |
@@ -30,6 +31,7 @@ Most micro-interaction collections give you the animation. This one also gives y
 | [Toast slide-in](interactions/toast/) | Enter and exit | Confirming a low-risk action that just happened: saved, copied, sent. |
 | [Bottom sheet](interactions/bottom-sheet/) | Enter and exit | Picking from a short list on mobile: bank, tenor, payment method. |
 | [Dropdown menu](interactions/dropdown-menu/) | Enter and exit | Sort, filter and 'more' (⋯) menus attached to a button. |
+| [Add button that morphs into a menu](interactions/add-menu/) | Enter and exit | A + button that offers a few kinds of new item: a page, a file, a link. |
 | [Accordion expand](interactions/accordion/) | Enter and exit | FAQs, fee breakdowns, optional detail under a summary. |
 | [Confirmation dialog](interactions/confirmation-dialog/) | Enter and exit | Destructive or costly actions: cancel funding, withdraw all, delete account. |
 | [Info tooltip](interactions/info-tooltip/) | Enter and exit | Short explanations next to terms and numbers: platform fee, effective rate, loan grade. |

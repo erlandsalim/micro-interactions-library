@@ -1,13 +1,18 @@
 /* Save to watchlist. Needs the variables from tokens.css. */
 .mi-like {
+  position: relative;
+  display: grid;
+  place-items: center;
   width: 44px;
   height: 44px;
+  padding: 0;
   border: 0;
   background: none;
   cursor: pointer;
   color: var(--muted);
 }
 .mi-like svg {
+  position: relative;
   width: 28px;
   height: 28px;
   fill: none;
@@ -28,5 +33,44 @@
   }
   100% {
     transform: scale(1);
+  }
+}
+.mi-like i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+.mi-like i:nth-child(even) {
+  width: 4px;
+  height: 4px;
+  margin: -2px;
+  --d: -20px;
+}
+.mi-like.is-on i {
+  animation: mi-burst var(--dur-slower) var(--ease-out);
+}
+@keyframes mi-burst {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--a)) translateY(-10px) scale(1);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(var(--d,-27px)) scale(.4);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .mi-like i {
+    display: none;
   }
 }

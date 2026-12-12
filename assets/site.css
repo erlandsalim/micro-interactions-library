@@ -4,6 +4,7 @@
 --dur-slow:calc(300ms * var(--mi-k));--dur-slower:calc(450ms * var(--mi-k));--dur-spin:calc(700ms * var(--mi-k));--dur-count:calc(600ms * var(--mi-k))}
 html.nomo{--mi-m:.001;--dur-spin:calc(1400ms * var(--mi-s))}
 html.nomo .mi-skel{animation:none}
+html.nomo .mi-like i{display:none}
 html{scroll-padding-top:calc(var(--bar-h,72px) + 12px)}
 h1{font-size:clamp(32px,5vw,48px);line-height:1.05;text-wrap:balance}
 h2{font-size:24px;line-height:1.2}
