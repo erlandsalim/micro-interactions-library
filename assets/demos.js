@@ -79,6 +79,21 @@ const DEMOS = {
   });
 },
 
+"play-pause"() {
+  const b = document.querySelector("#d-play"), bar = document.querySelector("#d-pbar"), tm = document.querySelector("#d-ptime");
+  const LEN = 30, fmt = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+  let t = 0, tick = 0;
+  const draw = () => { bar.style.transform = `scaleX(${t / LEN})`; tm.textContent = `${fmt(t)} / ${fmt(LEN)}`; };
+  const set = on => {
+    b.classList.toggle("is-on", on); b.setAttribute("aria-label", on ? "Pause" : "Play");
+    clearInterval(tick);
+    if (!on) return;
+    if (t >= LEN) { t = 0; draw(); }
+    tick = setInterval(() => { t = Math.min(LEN, t + .25); draw(); if (t >= LEN) set(false); }, 250);
+  };
+  b.addEventListener("click", () => set(!b.classList.contains("is-on")));
+},
+
 "toggle-switch"() {
   const S = document.querySelector("#d-sw");
   S.addEventListener("click", () => {
@@ -191,6 +206,29 @@ toast() {
   mn.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { document.querySelector("#d-sort").textContent = b.textContent; set(false); } });
   document.addEventListener("click", e => { if (!e.target.closest(".mi-menuwrap")) set(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
+},
+
+"add-menu"() {
+  const w = document.querySelector("#d-add"), b = document.querySelector("#d-addb"), m = document.querySelector("#d-addmsg");
+  const items = [...w.querySelectorAll("[role=menuitem]")];
+  const isOpen = () => w.classList.contains("is-open");
+  const set = (on, back) => {
+    w.classList.toggle("is-open", on); b.setAttribute("aria-expanded", on);
+    if (on) items[0].focus(); else if (back) b.focus();
+  };
+  b.addEventListener("click", e => set(!isOpen(), e.isTrusted));
+  w.addEventListener("click", e => { const it = e.target.closest("[role=menuitem]"); if (it) { m.textContent = it.dataset.done; set(false, true); } });
+  w.addEventListener("keydown", e => {
+    if (!isOpen()) return;
+    const i = items.indexOf(document.activeElement), go = n => { e.preventDefault(); items[(n + items.length) % items.length].focus(); };
+    if (e.key === "ArrowDown") go(i + 1);
+    else if (e.key === "ArrowUp") go(i < 0 ? -1 : i - 1);
+    else if (e.key === "Home") go(0);
+    else if (e.key === "End") go(-1);
+    else if (e.key === "Escape") { e.preventDefault(); set(false, true); }
+    else if (e.key === "Tab") set(false, false);
+  });
+  document.addEventListener("click", e => { if (isOpen() && !w.contains(e.target)) set(false, false); });
 },
 
 "accordion"() {

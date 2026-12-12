@@ -1,0 +1,129 @@
+/* Add button that morphs into a menu. Needs the variables from tokens.css. */
+.mi-addd {
+  align-self: start;
+  justify-self: start;
+  gap: 14px;
+}
+.mi-add {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+.mi-addp {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: 42px 0fr;
+  width: 44px;
+  overflow: clip;
+  border: 1px solid var(--ink);
+  border-radius: 22px;
+  background: var(--ink);
+  color: var(--panel);
+  transition: width var(--dur-fast) var(--ease-in),grid-template-rows var(--dur-fast) var(--ease-in),border-radius var(--dur-fast) var(--ease-in),background-color var(--dur-fast) var(--ease-in),border-color var(--dur-fast) var(--ease-in),color var(--dur-fast) var(--ease-in);
+}
+.mi-add.is-open .mi-addp {
+  width: 208px;
+  grid-template-rows: 42px 1fr;
+  border-radius: 12px;
+  border-color: var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  transition-duration: var(--dur-base);
+  transition-timing-function: var(--ease-out);
+}
+.mi-add:has(.mi-addb:focus-visible) .mi-addp {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.mi-addb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 42px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-align: left;
+  outline: 0;
+  cursor: pointer;
+}
+.mi-addb svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: transform var(--dur-base) var(--ease-move);
+}
+.mi-add.is-open .mi-addb svg {
+  transform: rotate(45deg);
+}
+.mi-addm {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0 4px;
+  border-top: 1px solid var(--line);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-instant) var(--ease-in),visibility 0s linear var(--dur-fast);
+}
+.mi-add.is-open .mi-addm {
+  padding: 4px;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-fast) var(--ease-out) var(--dur-instant),visibility 0s;
+}
+.mi-addm button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  white-space: nowrap;
+  text-align: left;
+  cursor: pointer;
+}
+@media (hover:hover) {
+  .mi-addm button:hover {
+    background: var(--well);
+  }
+}
+.mi-addm button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.mi-addm svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion:reduce) {
+  .mi-addp,.mi-addb svg {
+    transition: none;
+  }
+}

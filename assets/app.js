@@ -86,7 +86,7 @@ const AUTO = {
   "accordion": ["#d-acc", 1800], "save-to-watchlist": ["#d-like", 1600], "toast": ["#d-toastb", 0],
   "loading-button": ["#d-load", 0], "skeleton-loader": ["#d-skelb", 0], "progress-bar": ["#d-progb", 0],
   "number-count-up": ["#d-balb", 0], "badge-bump": ["#d-badgeb", 0],
-  "password-toggle": ["#d-pwb", 1600], "status-chip": ["#d-chipb", 0]
+  "play-pause": ["#d-play", 1800], "password-toggle": ["#d-pwb", 1600], "status-chip": ["#d-chipb", 0]
 };
 const runAuto = id => {
   const a = AUTO[id], el = a && document.querySelector(a[0]); if (!el) return;

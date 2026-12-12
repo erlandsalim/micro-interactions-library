@@ -22,7 +22,7 @@ rules: [
 ],
 
 html: {
-  intro: "40 momen kecil yang bikin antarmuka terasa responsif, seperti tombol yang sedikit tenggelam saat kamu ketuk. Masing-masing punya demo langsung, spec yang bisa kamu tempel ke PRD, dan CSS yang bisa kamu salin apa adanya. Aku sudah bertahun-tahun bekerja di fintech, jadi sebagian besar contohnya dari sana, dan kamu akan banyak melihat pinjaman, saldo, dan transfer bank di bawah ini.",
+  intro: "42 momen kecil yang bikin antarmuka terasa responsif, seperti tombol yang sedikit tenggelam saat kamu ketuk. Masing-masing punya demo langsung, spec yang bisa kamu tempel ke PRD, dan CSS yang bisa kamu salin apa adanya. Aku sudah bertahun-tahun bekerja di fintech, jadi sebagian besar contohnya dari sana, dan kamu akan banyak melihat pinjaman, saldo, dan transfer bank di bawah ini.",
   spIntro: "Saat orang mengetuk sesuatu, mereka harus merasa antarmukanya menjawab. Kalau geraknya terlalu lambat, terasa lemot, tapi kalau terlalu cepat, gerakannya tidak terlihat. Setiap jenis gerakan punya kecepatan yang pas, dan easing (cara gerakan mempercepat dan melambat) sama besar pengaruhnya. Coba mainkan keduanya di bawah sampai kamu menemukan yang cocok dengan interaksi yang kamu bayangkan.",
   tokNote: "Tempel ini sekali di stylesheet global kamu, atau tautkan <code>tokens.css</code>. Semua pattern membaca variabel ini, jadi mengubah satu nilai akan mengubah timing di seluruh produk kamu. Sesuaikan variabel warna dengan warna design system kamu.",
   foot: "Rentang waktu mengikuti panduan Nielsen Norman Group soal animasi UI, dan setiap spec disusun dari bagian pemicu, aturan, dan umpan balik dalam model microinteraction Dan Saffer. Aturan gestur mengikuti kriteria WCAG 2.2 nomor 2.5.1 dan 2.5.7. Nama dan nominal di demo hanya contoh, dibuat seperti aplikasi pinjaman di Indonesia. Dibuat oleh <a href=\"https://github.com/erlandsalim\">Erland Andriano</a>, lisensi MIT."
@@ -130,6 +130,16 @@ patterns: {
   edge: ["Saldo yang disembunyikan tetap tersembunyi di screenshot dan di pratinjau app switcher.", "Masuk di perangkat baru memakai pengaturan default produk, bukan pilihan dari perangkat lain.", "Screen reader tidak boleh membaca nilai yang disembunyikan: sembunyikan dengan visibility, bukan hanya opacity, dan beri titik-titiknya label teks seperti 'Saldo disembunyikan'."],
   a11y: "Essential. Tombol dengan aria-pressed dan label tetap ('Sembunyikan saldo'). Saat animasi dikurangi, pergantiannya instan." },
 
+"play-pause": { name: "Ikon putar berubah jadi jeda",
+  use: "Media dan timer yang dimulai dan dihentikan orang: pelajaran audio, video, rekaman, hitung mundur.",
+  avoid: "Aksi yang tidak bisa dijeda, seperti Kirim. Ikon dua status hanya cocok kalau ketukan kedua benar-benar membatalkan yang pertama.",
+  trigger: "Mengetuk tombol, atau menekan Space dan Enter saat tombol difokus.",
+  rules: ["Ikon selalu menunjukkan apa yang terjadi di ketukan berikutnya, bukan apa yang sedang terjadi. Saat diputar, ikonnya jeda.", "Segitiga terbelah di tengah dan tiap separuhnya berubah bentuk jadi satu batang jeda, jadi orang melihat satu tombol yang berganti tugas, bukan dua ikon yang bertukar.", "Nama aksesibelnya ikut berubah: 'Putar' jadi 'Jeda'.", "Kalau pemutaran selesai sendiri, ikonnya kembali berubah jadi putar."],
+  feedback: "Panah berubah bentuk jadi dua batang dan progress bar mulai bergerak.",
+  edge: ["Ketukan ganda yang cepat mengubah status dua kali dan berakhir di status awal. Jangan diantrekan.", "Kalau media gagal diputar, kembalikan ke ikon putar dan jelaskan alasannya di dekat pemutar.", "Jangan gabungkan label yang berubah dengan aria-pressed; pembaca layar akan menyebut 'Jeda, ditekan'."],
+  timing: "Perubahan ikon --dur-base --ease-move",
+  a11y: "Essential. aria-label tombol berganti antara Putar dan Jeda; ikonnya aria-hidden. Saat animasi dikurangi, ikon langsung berganti tanpa berubah bentuk." },
+
 "toggle-switch": { name: "Toggle switch",
   use: "Pengaturan yang langsung berlaku: auto-invest, notifikasi, login biometrik.",
   avoid: "Pilihan yang butuh tombol Simpan. Pakai checkbox di situ.",
@@ -206,6 +216,16 @@ patterns: {
   edge: ["Di dekat bawah layar, buka ke atas dan tumbuh dari bawah.", "Membuka menu kedua menutup menu pertama tanpa keduanya beranimasi."],
   timing: "Masuk --dur-fast --ease-out, keluar --dur-instant --ease-in",
   a11y: "Essential. aria-expanded di tombol; tombol panah di dalam menu." },
+
+"add-menu": { name: "Tombol tambah yang berubah jadi menu",
+  use: "Tombol + yang menawarkan beberapa jenis item baru: halaman, file, link.",
+  avoid: "Hanya satu jenis item (tombol + langsung membuatnya saja), dan lebih dari sekitar 5 opsi, yang butuh sheet atau pemilih layar penuh.",
+  trigger: "Mengetuk tombol +.",
+  rules: ["Tombolnya sendiri yang tumbuh jadi menu: melebar, meninggi, sudutnya melunak, dan warnanya berubah dari gelap ke warna panel. Tidak ada yang muncul dari tempat lain.", "Tanda + berputar 45 derajat jadi ×, jadi titik yang sama sekarang menutup menu.", "Item memudar masuk sesaat setelah bentuknya selesai, jadi teks tidak pernah muncul di kotak yang masih tumbuh.", "Memilih item, mengetuk di luar, atau menekan Esc mengecilkannya kembali jadi tombol, lebih cepat daripada saat membuka."],
+  feedback: "Tombol berubah jadi menu, dan tanda + jadi × untuk menutupnya.",
+  edge: ["Di dekat tepi bawah atau kanan, tumbuh ke atas atau ke kiri dari sudut seberangnya supaya menu tetap di layar.", "Fokus pindah ke item pertama saat dibuka dan kembali ke + saat ditutup.", "Kalau satu opsi butuh formulir, seperti URL link, buka formulir itu berikutnya. Jangan buat menunya tumbuh lagi."],
+  timing: "Buka --dur-base --ease-out, item --dur-fast setelah --dur-instant, tutup --dur-fast --ease-in",
+  a11y: "Essential. Tombol + adalah tombol menu dengan aria-label='Tambah', aria-haspopup, dan aria-expanded; item memakai role=menuitem dan bisa digerakkan dengan tombol panah, Home, dan End. Saat animasi dikurangi, menu muncul tanpa tumbuh." },
 
 "accordion": { name: "Accordion terbuka",
   use: "FAQ, rincian biaya, detail opsional di bawah ringkasan.",
@@ -369,10 +389,11 @@ patterns: {
   use: "Tombol bookmark, favorit, watchlist, dan suka.",
   avoid: "Aksi yang serius, karena pantulannya bikin terasa main-main.",
   trigger: "Mengetuk ikon.",
-  rules: ["Ikon terisi dan pop, sedikit melewati ukurannya.", "Jumlahnya berubah di saat yang sama.", "Mengetuk lagi membatalkannya, tanpa pop saat keluar."],
-  feedback: "Pop dan isian terasa seperti hadiah kecil untuk aksi kecil.",
-  edge: ["Kalau server gagal, kosongkan ikonnya lagi dan tampilkan toast.", "Anggap ketukan ganda sebagai satu toggle, bukan dua."],
-  a11y: "Gerakan non-essential. Saat animasi dikurangi tidak ada pop, dan aria-pressed menyimpan statusnya." },
+  rules: ["Ikon terisi dan pop, sedikit melewati ukurannya.", "Di saat yang sama, 8 titik kecil berwarna sama memercik keluar dari balik ikon lalu memudar, sekali saja.", "Jumlahnya berubah di saat yang sama.", "Mengetuk lagi membatalkannya, tanpa pop dan tanpa titik saat keluar."],
+  feedback: "Pop, isian, dan percikan titik terasa seperti hadiah kecil untuk aksi kecil.",
+  edge: ["Kalau server gagal, kosongkan ikonnya lagi dan tampilkan toast.", "Anggap ketukan ganda sebagai satu toggle, bukan dua.", "Item yang sudah tersimpan dimuat dalam keadaan terisi, tanpa percikan. Hanya ketukan baru yang mendapatkannya.", "Di daftar tempat orang menyimpan banyak item berturut-turut, biarkan titiknya sekecil dan sesingkat ini, atau hilangkan."],
+  timing: "Pop --dur-slow --ease-spring, titik --dur-slower --ease-out",
+  a11y: "Gerakan non-essential. Saat animasi dikurangi tidak ada pop dan tidak ada titik, dan aria-pressed menyimpan statusnya." },
 
 "badge-bump": { name: "Badge memantul",
   use: "Jumlah belum dibaca di notifikasi, inbox, keranjang.",
@@ -468,6 +489,9 @@ demo: {
   "Fewer months": "Kurangi bulan", "More months": "Tambah bulan",
   "Save draft": "Simpan draf", "Draft saved": "Draf tersimpan", "Undo": "Urungkan",
   "Bank:": "Bank:", "Choose": "Pilih", "Choose bank": "Pilih bank",
+  "Play": "Putar", "Pause": "Jeda", "Reading your loan agreement": "Membaca perjanjian pinjamanmu",
+  "Add": "Tambah", "New page": "Halaman baru", "File": "File", "Link": "Link", "Nothing added yet": "Belum ada yang ditambahkan",
+  "Added a new page": "Halaman baru ditambahkan", "Added a file": "File ditambahkan", "Added a link": "Link ditambahkan",
   "Sort:": "Urutkan:", "Newest": "Terbaru", "Highest return": "Imbal hasil tertinggi", "Shortest tenor": "Tenor terpendek",
   "How is the platform fee calculated?": "Bagaimana biaya platform dihitung?",
   "1% of each repayment you receive, taken before it reaches your account. No fee on principal you have not yet received.": "1% dari setiap cicilan yang kamu terima, dipotong sebelum masuk ke akun kamu. Tidak ada biaya untuk pokok yang belum kamu terima.",
